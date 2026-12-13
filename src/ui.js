@@ -8,13 +8,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- formularz danych urodzenia ---- */
 function profForm(id,key,title,withName){
  const p=S.prof[key]||{};
- const opts=CITIES.map(c=>`<option value="${e(c.n)}">`).join('');
  return `<form class="setup pf" id="${id}" data-key="${key}"><div><h3>${title}</h3>
  ${withName?`<label class="l" for="${id}-n">Imię i nazwisko${withName=='req'?'':' (opcjonalnie)'}</label><input id="${id}-n" class="inp" value="${e(p.name||'')}" autocomplete="name" ${withName=='req'?'required':''}>`:''}
  <div class="row" style="margin-top:10px"><div><label class="l" for="${id}-d">Data urodzenia</label><input id="${id}-d" class="inp" type="date" required value="${e(p.date||'')}" min="1900-01-01" max="2099-12-31"></div>
  <div><label class="l" for="${id}-t">Godzina</label><input id="${id}-t" class="inp" type="time" value="${e(p.time||'')}"></div></div>
  <label class="tog"><input type="checkbox" id="${id}-nt" ${p.noTime?'checked':''}> <span>Nie znam godziny urodzenia</span></label></div>
- <div><label class="l" for="${id}-c">Miejsce urodzenia</label><input id="${id}-c" class="inp" list="${id}-cl" value="${e(p.place||'')}" placeholder="Zacznij pisać, np. Kraków" autocomplete="off"><datalist id="${id}-cl">${opts}</datalist>
+ <div><label class="l" for="${id}-c">Miejsce urodzenia</label><div class="ac"><input id="${id}-c" class="inp" data-ac="1" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-cl" value="${e(p.place||'')}" placeholder="Zacznij pisać, np. Kraków" autocomplete="off" autocapitalize="words" spellcheck="false"><ul class="acl" id="${id}-cl" role="listbox" hidden></ul></div>
  <details style="margin-top:8px"${p.manual?' open':''}><summary class="small mut">Miejsca nie ma na liście? Podaj współrzędne</summary><div class="row" style="margin-top:8px"><input id="${id}-la" class="inp sm" placeholder="Szer. np. 50.06" inputmode="decimal" value="${p.manual?p.lat:''}"><input id="${id}-lo" class="inp sm" placeholder="Dł. np. 19.94" inputmode="decimal" value="${p.manual?p.lon:''}"><select id="${id}-tz" class="inp sm">${[...new Set(CITIES.map(c=>c.tz))].map(z=>`<option${p.tz==z?' selected':''}>${z}</option>`).join('')}</select></div><p class="small mut">Szerokość północna i długość wschodnia dodatnie. Strefa czasowa uwzględnia historyczny czas letni.</p></details>
  <div class="go" style="margin-top:12px"><button class="btn" type="submit">Oblicz</button></div></div></form>`;
 }
@@ -26,12 +25,33 @@ function readForm(f){
  const [h,mi]=(v('t')||'12:00').split(':').map(Number);
  let lat,lon,tz,place=v('c').trim(),manual=false;
  const la=parseFloat(v('la').replace(',','.')),lo=parseFloat(v('lo').replace(',','.'));
- if(!isNaN(la)&&!isNaN(lo)){lat=la;lon=lo;tz=v('tz');manual=true}
- else{const c=CITIES.find(c=>c.n.toLowerCase()==place.toLowerCase())||CITIES.find(c=>c.n.toLowerCase().startsWith(place.toLowerCase())&&place.length>=3);
-  if(!c){W.toast('Wybierz miejsce z listy albo podaj współrzędne');return null}lat=c.lat;lon=c.lon;tz=c.tz;place=c.n}
+ const q=fold(place),c=q&&(CITIES.find(c=>fold(c.n)==q)||(q.length>=3&&CITIES.find(c=>fold(c.n).startsWith(q))));
+ if(c){lat=c.lat;lon=c.lon;tz=c.tz;place=c.n;['la','lo'].forEach(k=>{const x=$('#'+id+'-'+k);if(x)x.value=''})}
+ else if(!isNaN(la)&&!isNaN(lo)&&!q){if(Math.abs(la)>90||Math.abs(lo)>180){W.toast('Sprawdź współrzędne');return null}lat=la;lon=lo;tz=v('tz');manual=true;place=''}
+ else if(!isNaN(la)&&!isNaN(lo)){lat=la;lon=lo;tz=v('tz');manual=true}
+ else{W.toast(q?'Nie znam miejscowości „'+place+'”. Wybierz z listy albo podaj współrzędne':'Podaj miejsce urodzenia');return null}
  const p={name:v('n').trim(),date,time:noTime?'':v('t'),noTime,place,lat,lon,tz,manual,y,m,d,h,mi};
  S.prof[f.dataset.key]=p;W.save();return p;
 }
+/* ---- podpowiedzi miejscowości (własna lista, działa tak samo w Safari, Chrome i na telefonie) ---- */
+function fold(t){return (t||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+function acMatches(t){const q=fold(t);if(!q)return CITIES.slice(0,8);
+ const a=[],b=[];CITIES.forEach(c=>{const n=fold(c.n);if(n.startsWith(q))a.push(c);else if(fold(c.n.split(' (')[0]).includes(q))b.push(c)});return a.concat(b).slice(0,8)}
+function acShow(inp){const ul=document.getElementById(inp.getAttribute('aria-controls'));if(!ul)return;const m=acMatches(inp.value);
+ if(!m.length){ul.innerHTML=`<li class="none">Brak na liście. Podaj współrzędne poniżej.</li>`}
+ else ul.innerHTML=m.map((c,i)=>`<li role="option" id="${ul.id}-${i}" data-city="${e(c.n)}" aria-selected="false">${e(c.n)}<span>${c.n.includes('(')?'':e(c.r||'')}</span></li>`).join('');
+ ul.hidden=false;inp.setAttribute('aria-expanded','true');inp._ai=-1}
+function acHide(inp){const ul=document.getElementById(inp.getAttribute('aria-controls'));if(ul)ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')}
+function acPick(inp,name){inp.value=name;acHide(inp);const f=inp.form;if(f){['la','lo'].forEach(k=>{const x=document.getElementById(f.id+'-'+k);if(x)x.value=''})}}
+document.addEventListener('focusin',ev=>{const t=ev.target;if(t.dataset&&t.dataset.ac){acShow(t);if(t.value)t.select();if(innerWidth<700)setTimeout(()=>t.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}),350)}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.ac)acShow(t);
+ const m=/^(.*)-(la|lo)$/.exec(t.id||'');if(m&&t.value.trim()){const c=document.getElementById(m[1]+'-c');if(c)c.value=''}});
+document.addEventListener('focusout',ev=>{const t=ev.target;if(t.dataset&&t.dataset.ac)setTimeout(()=>{if(document.activeElement!==t)acHide(t)},150)});
+document.addEventListener('pointerdown',ev=>{const li=ev.target.closest&&ev.target.closest('.acl li[data-city]');if(!li)return;ev.preventDefault();acPick(li.closest('.ac').querySelector('input'),li.dataset.city)});
+document.addEventListener('keydown',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ac)return;const ul=document.getElementById(t.getAttribute('aria-controls'));if(!ul)return;const items=[...ul.querySelectorAll('li[data-city]')];
+ if(ev.key=='ArrowDown'||ev.key=='ArrowUp'){ev.preventDefault();if(ul.hidden)acShow(t);if(!items.length)return;t._ai=((t._ai??-1)+(ev.key=='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((li,i)=>li.setAttribute('aria-selected',i==t._ai));t.setAttribute('aria-activedescendant',items[t._ai].id);items[t._ai].scrollIntoView({block:'nearest'})}
+ else if(ev.key=='Enter'&&!ul.hidden&&items.length){const i=t._ai>=0?t._ai:(fold(items[0].dataset.city).startsWith(fold(t.value))&&t.value?0:-1);if(i>=0){ev.preventDefault();acPick(t,items[i].dataset.city)}}
+ else if(ev.key=='Escape')acHide(t)});
 const pkey=p=>[p.date,p.time,p.lat,p.lon,p.name||''].join('|');
 function unlock(key,cost,label,fn){
  if(S.sub||S.unl[key]||cost==0){fn();return}

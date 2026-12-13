@@ -214,6 +214,12 @@ footer ul{padding-left:18px;margin:0}
 [hidden]{display:none!important}
 .inp{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1a060d;padding:8px 12px;font-size:16px;color:var(--ink);color-scheme:dark}
 .inp.sm{width:auto;flex:1 1 110px}
+.ac{position:relative}.ac input{scroll-margin-top:84px}
+.acl{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:#22070f;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);max-height:320px;overflow:auto}
+.acl li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.acl li span{font-size:13px;color:var(--mut)}
+.acl li:hover,.acl li[aria-selected=true]{background:rgba(226,191,110,.16)}
+.acl li.none{cursor:default;color:var(--mut);font-size:14px}
 .row>div{flex:1 1 150px}
 .tabs{margin:14px 0 4px}
 details summary{cursor:pointer;min-height:32px}
@@ -422,7 +428,7 @@ details summary{cursor:pointer;min-height:32px}
    <h3>Na czym opieramy znaczenia</h3>
    <ul>
     <li>Tarot: A.E. Waite, <a href="https://sacred-texts.com/tarot/pkt/pktcont.htm">The Pictorial Key to the Tarot</a> (1911): znaczenia proste i odwrócone, Krzyż Celtycki („an ancient Celtic method”), powtarzające się karty w rozkładzie. Współczesne odczytania tam, gdzie praktyka odeszła od Waite’a (np. Gwiazda jako nadzieja).</li>
-    <li>Astrologia: położenia planet z biblioteki <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (dokładność do ok. 1′, sprawdzona ze Swiss Ephemeris), domy Placidusa, historyczne strefy czasowe.</li>
+    <li>Astrologia: położenia planet z biblioteki <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (dokładność do ok. 1′, sprawdzona ze Swiss Ephemeris), domy Placidusa, historyczne strefy czasowe. Lista miejscowości: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) i city-timezones (MIT).</li>
     <li>Cztery Filary: kalendarz słoneczny (Li Chun, 12 węzłów słonecznych), cykl 60 dni, prawdziwy czas słoneczny. I Ching: kolejność heksagramów króla Wena, metoda trzech monet; opisy na podstawie przekładu J. Legge’a (<a href="https://sacred-texts.com/ich/">1882</a>).</li>
     <li>Runy: Starszy Futhark i <a href="https://en.wikisource.org/wiki/Rune_poems">poematy runiczne</a>. Numerologia: system pitagorejski z liczbami mistrzowskimi.</li>
     <li>Kartomancja: M. Ali, C.B. Case, <a href="https://gutenberg.org/ebooks/42008">Telling Fortunes by Cards</a> (1914): znaczenia 32 kart, karta osoby, kombinacje, metody gwiazdy i podkowy; tradycja talii pikietowej (<a href="https://theuncrossedpath.squarespace.com/blog/from-the-piquet-deck-to-divination-functions-of-the-32-playing-cards">przegląd</a>) i polska tradycja talii 24 kart.</li>
@@ -1033,7 +1039,7 @@ window.W={S,save,esc,toast,plural,openPay,updWallet,today,route,modal:h=>{$('#md
 sigOpts();renderHome();renderPricing();updWallet();route();
 }
 </script>
-<script src="astronomy.browser.min.js"></script>
-<script src="wiedza.js"></script>
+<script src="astronomy.browser.min.js?v=2"></script>
+<script src="wiedza.js?v=2"></script>
 </body>
 </html>
