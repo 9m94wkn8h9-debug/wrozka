@@ -97,7 +97,7 @@ function hd_naglowek($o) {
   echo '</head>
 <body>
 <header><div class="hd"><a class="logo" href="' . $r . '"><svg viewBox="0 0 40 40" fill="none" stroke="#e2bf6e" stroke-width="2"><circle cx="20" cy="20" r="16"/><path d="M26 8a13 13 0 1 0 0 24a10 10 0 1 1 0-24Z" fill="#e2bf6e"/><path d="M12 13l1 2 2 .5-2 .7-1 2-.7-2-2-.7 2-.5Z" fill="#e2bf6e" stroke="none"/></svg><span>Horoskop</span></a>
-<nav aria-label="Główne"><a href="' . $r . 'dzienny/" class="on">Na dziś</a><a href="' . $r . '#znaki">Rok 2027</a><a href="' . $r . '#chinski">Chiński</a><a href="' . $r . '../wrozka/">Wróżka</a><a href="' . $r . '../sennik/">Sennik</a><a href="' . $r . '../ksiezyc/">Księżyc</a><a href="' . $r . '../zgodnosc/">Zgodność</a><a href="' . $r . '../taknie/">Tak czy nie</a></nav></div></header>
+<nav aria-label="Główne"><a href="' . $r . 'dzienny/" class="on">Na dziś</a><a href="' . $r . '#znaki">Rok 2027</a><a href="' . $r . '#chinski">Chiński</a><a href="' . $r . '../wrozka/">Wróżka</a><a href="' . $r . '../sennik/">Sennik</a><a href="' . $r . '../ksiezyc/">Księżyc</a><a href="' . $r . '../zgodnosc/">Zgodność</a><a href="' . $r . '../taknie/">Tak czy nie</a><a href="' . $r . '../wrozby/">Wróżby</a></nav></div></header>
 <main>
 ';
 }
@@ -105,7 +105,7 @@ function hd_naglowek($o) {
 function hd_stopka($r) {
   echo '</main>
 <footer><p>Horoskop dzienny liczony z rzeczywistych pozycji Księżyca i planet na każdy dzień (biblioteka Astronomy Engine), metodą domów słonecznych. Wszystkie opisy są autorskie. Horoskop służy refleksji i rozrywce, nie zastępuje porady lekarza, prawnika ani doradcy finansowego.</p>
-<p><a href="' . $r . 'dzienny/">Horoskop dzienny</a> · <a href="' . $r . '">Horoskop 2027</a> · <a href="' . $r . '../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="' . $r . '../sennik/">Sennik</a> · <a href="' . $r . '../ksiezyc/">Kalendarz księżycowy</a> · <a href="' . $r . '../liczby/">Godziny lustrzane</a> · <a href="' . $r . '../imiona/">Imiennik</a> · <a href="' . $r . '../zgodnosc/">Zgodność w parze</a> · <a href="' . $r . '../taknie/">Tak czy nie</a></p></footer>
+<p><a href="' . $r . 'dzienny/">Horoskop dzienny</a> · <a href="' . $r . '">Horoskop 2027</a> · <a href="' . $r . '../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="' . $r . '../sennik/">Sennik</a> · <a href="' . $r . '../ksiezyc/">Kalendarz księżycowy</a> · <a href="' . $r . '../liczby/">Godziny lustrzane</a> · <a href="' . $r . '../imiona/">Imiennik</a> · <a href="' . $r . '../zgodnosc/">Zgodność w parze</a> · <a href="' . $r . '../taknie/">Tak czy nie</a> · <a href="' . $r . '../wrozby/">Wróżby na andrzejki i sylwestra</a></p></footer>
 <script src="' . $r . 'dzienny/app.js?v=' . HD_V . '" defer></script>
 </body>
 </html>

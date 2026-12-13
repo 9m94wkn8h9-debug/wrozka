@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanie wosku online: wylej wosk i odczytaj cień na ścianie</title>
+<meta name="description" content="Lanie wosku przez klucz, jak w andrzejki: wosk stygnie w wodzie, a potem obracasz go przy świecy i czytasz cień. 40 kształtów ze znaczeniem dla miłości, pracy i nowego roku.">
+<link rel="canonical" href="https://platform.expert/wrozby/lanie-wosku.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanie wosku online: co pokaże twój cień?">
+<meta property="og:description" content="Lanie wosku przez klucz, jak w andrzejki: wosk stygnie w wodzie, a potem obracasz go przy świecy i czytasz cień. 40 kształtów ze znaczeniem dla miłości, pracy i nowego roku.">
+<meta property="og:image" content="https://platform.expert/wrozby/og.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="theme-color" content="#0b0d24">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1028;--bg2:#141838;--panel:#1a1f47;--line:#2d3470;--ink:#f3f1ff;--mut:#aeb2dc;--gold:#f4cf7a;--gold2:#ffe7ae;--acc:#86e3d3;--rose:#ffb3a7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(900px 520px at 50% -120px,#2a2f6e 0,transparent 70%) no-repeat;color:var(--ink);font:18px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .35em;color:var(--gold2)}
+p{margin:0 0 .8em}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:15px}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:#0d1028ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hd{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:6px max(4vw,14px)}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 11px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.waskie{max-width:820px;margin-inline:auto}
+/* wyszukiwarka */
+.szukaj{position:relative;max-width:720px;margin:0 auto}
+.sbox{display:flex;align-items:center;background:#fffdf6;color:#1a1740;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 12px 44px #0009,0 0 0 1px #fff3}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 12px 44px #0009}
+.sbox input{flex:1;border:0;background:transparent;color:#1a1740;font-size:clamp(22px,4.6vw,30px);font-weight:500;letter-spacing:.02em;padding:10px 6px;outline:none;min-height:56px;font-variant-numeric:tabular-nums}
+.sbox input::placeholder{color:#8a85b6;font-weight:400;letter-spacing:0}
+.sbox button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:transparent;color:#4b4583;font-size:26px;display:grid;place-items:center}
+.sbox button:hover{background:#efeaff}
+.sbox .go{background:var(--gold);color:#2b1d00}
+.sbox .go:hover{background:var(--gold2)}
+.sbox svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.podp{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:10;background:#fffdf6;color:#1a1740;border-radius:18px;padding:6px;box-shadow:0 14px 34px #000a}
+.podp button{display:flex;width:100%;gap:14px;align-items:baseline;text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 14px;min-height:46px;color:#1a1740;font-size:17px}
+.podp button:hover,.podp button.on{background:#efeaff}
+.podp b{font-size:21px;min-width:3.6em;font-variant-numeric:tabular-nums}
+.podp span{color:#5d5893;font-size:15px}
+/* odpowiedź */
+.odp{background:linear-gradient(180deg,#1d2250,#171b40);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,36px);margin:22px 0}
+.glowa{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,30px);align-items:center;margin-bottom:14px}
+.cyf{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(64px,13vw,124px);line-height:.9;letter-spacing:.01em;background:linear-gradient(180deg,#fff4cf,#f4cf7a 55%,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums;text-shadow:0 0 40px #f4cf7a33}
+.cyf.dl{font-size:clamp(40px,8vw,72px);word-break:break-all}
+.typ{color:var(--acc);font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.kr{font-family:"Cormorant Garamond",serif;font-size:clamp(25px,3.6vw,38px);line-height:1.15;color:var(--gold2);margin:0;font-weight:700}
+.pz{font-size:clamp(18px,2vw,20px);max-width:52em}
+.pola{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.pole{background:#0d1028aa;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.pole h2,.pole h3{display:flex;align-items:center;gap:8px;font-size:24px;margin-bottom:4px}
+.pole svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pole p{margin:0;font-size:17px}
+.zrob{background:var(--gold2);color:#221a35;border-radius:20px;padding:16px 20px 12px;margin:6px 0 16px}
+.zrob h2,.zrob h3{color:#221a35;font-size:26px}
+.zrob ol{margin:0 0 10px;padding-left:1.3em}.zrob li{margin:4px 0;font-size:18px}.zrob li::marker{font-weight:700;color:#a3701a}
+.zrob .un{font-size:16px;margin:0;color:#4b3c55}.zrob b{color:#221a35}
+.pyt{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--gold2);border-left:3px solid var(--acc);padding-left:16px;margin:18px 0}
+.dod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.mini{border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.mini h2,.mini h3{font-size:21px;color:var(--rose);margin-bottom:4px}
+.mini p{font-size:16.5px;margin:0 0 6px}.mini b{color:var(--gold2);font-weight:500}
+.sklad h2,.sklad h3,.pod h2,.pod h3{font-size:24px;margin-top:14px}
+.sklad ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sklad li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.sklad b{color:var(--gold2);font-weight:500}
+.kulka{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2b1d00;font-weight:700;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px;padding:16px;border-radius:18px;background:#0d1028aa;border:1px dashed var(--line)}
+.cta p{flex-basis:100%;margin:0 0 2px}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:#2b1d00;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;border:0}
+.btn:hover{background:var(--gold2)}
+.btn2{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:999px;padding:10px 18px;min-height:46px;background:transparent}
+.btn2:hover{border-color:var(--mut)}
+.pod p a,.wszystkie a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.pod p a:hover,.wszystkie a:hover{border-color:var(--gold);color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,14px);color:var(--mut);font-size:15px;text-align:center}
+footer a{color:var(--mut)}
+@media(min-width:640px){.pola{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){nav{display:none}.glowa{grid-template-columns:1fr;gap:6px}.cyf{font-size:clamp(72px,22vw,110px)}}
+
+.karta{background:linear-gradient(180deg,#1d2250,#171b40);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,32px);margin:6px 0 18px}
+.karta .q{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,28px);line-height:1.2;color:var(--gold2);border-left:3px solid var(--acc);padding-left:14px;margin:0 0 14px}
+.karta .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:15px;margin:0 0 12px}
+.karta .meta b{color:var(--ink);font-weight:500}
+.karta .zn{font-size:clamp(19px,2.2vw,21px);margin:0 0 12px}
+.karta .rd{background:var(--gold2);color:#221a35;border-radius:16px;padding:12px 16px;margin:0 0 12px;font-size:18px}
+.karta .rd b{color:#7a5310}
+.karta .uw{border:1px solid #86e3d366;background:#86e3d312;border-radius:14px;padding:10px 14px;font-size:16px;margin:0 0 12px}
+.karta .ten{font-size:15px;color:var(--mut);margin:0}
+.dalej{display:grid;gap:10px;margin:16px 0 0}
+.dalej a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:18px;padding:14px 16px;min-height:60px}
+.dalej .glowny{background:var(--gold);color:#2b1d00}
+.dalej .glowny:hover{background:var(--gold2)}
+.dalej .drugi{border:1px solid var(--line);color:var(--ink)}
+.dalej .drugi:hover{border-color:var(--mut)}
+.dalej b{display:block;font-size:19px}
+.dalej span span{display:block;font-size:15.5px;opacity:.85}
+.dalej svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.dalej .str{margin-left:auto;width:22px;height:22px}
+.akcje{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.akcje button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:16px}
+.akcje button:hover{border-color:var(--mut)}
+.link{background:transparent;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;font-size:15px}
+.tresc{max-width:820px;margin:40px auto 0}
+.tresc h2{font-size:clamp(26px,3.4vw,34px);margin-top:28px}
+.tresc p,.tresc li{font-size:18px}
+.info{display:grid;grid-template-columns:1fr;gap:18px;margin:46px 0 20px}
+.info section{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.info h2{font-size:27px}
+.info p{font-size:17px;margin:0}
+.pytania h2{font-size:30px;margin-top:30px}
+.pytania p a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink)}
+.pytania p a:hover{border-color:var(--gold);color:var(--gold2)}
+.okr{font-size:15px;color:var(--mut);margin:0 0 -10px}.okr a{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold2);color:#221a35;border-radius:999px;padding:10px 20px;font-weight:500;box-shadow:0 8px 24px #0008;z-index:50}
+@media(min-width:760px){.info{grid-template-columns:1fr 1fr}}
+
+:root{--bg:#0b0d24;--bg2:#14163a;--panel:#1b1d4a;--line:#2f3170;--ogien:#ffb867}
+body{background:var(--bg) radial-gradient(900px 560px at 50% -140px,#3a2a5e 0,transparent 70%) no-repeat}
+.hero{text-align:center;padding:clamp(24px,5vw,56px) 0 4px}
+.hero h1{font-size:clamp(36px,6.4vw,68px);margin-bottom:.15em}
+.hero .lead{color:var(--mut);font-size:clamp(18px,2.2vw,21px);max-width:36em;margin:0 auto 16px}
+.okr{font-size:15px;color:var(--mut);margin:0 0 8px}.okr a{color:var(--mut)}
+.btn.duzy{font-size:19px;padding:13px 28px;min-height:54px}
+.btn2{cursor:pointer;font-size:16px}
+.w-tekst{margin:0 0 10px;font-size:17.5px}
+.small{font-size:15px}
+/* osoby przy stole */
+.gracze{max-width:760px;margin:0 auto 14px;text-align:center}
+.g-lab{color:var(--mut);font-size:15.5px;margin-bottom:6px}
+.g-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.g{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#0b0d24aa}
+.g button{background:transparent;border:0;color:var(--ink);padding:6px 4px 6px 14px;min-height:40px;font-size:16px}
+.g button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:7px}
+.g .x{padding:6px 12px 6px 4px;color:var(--mut)}.g .x::before{display:none}
+.g.on{border-color:var(--k);box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 40%,transparent)}
+.g.on button:first-child{font-weight:700}
+.g-dod{display:inline-flex;gap:4px;border:1px dashed var(--line);border-radius:999px;padding:3px 3px 3px 12px}
+.g-dod input{background:transparent;border:0;color:var(--ink);width:8.5em;font-size:16px;outline:none}
+.g-dod button{border:0;border-radius:999px;background:var(--panel);color:var(--gold2);padding:6px 14px;min-height:36px;font-size:15px}
+.g-uw{color:var(--rose);font-size:15px;margin:8px 0 0}
+/* płótno wosku */
+.w-scena{position:relative;max-width:560px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #000a,0 0 0 1px #ffffff14}
+.w-scena canvas{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:crosshair}
+.w-scena canvas:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.w-podp{position:absolute;left:0;right:0;bottom:12px;transition:top .3s;text-align:center;font-size:16px;color:#fff;text-shadow:0 1px 8px #000,0 0 2px #000;pointer-events:none;padding:0 14px}
+.w-podp b{color:var(--gold2)}
+.panel{max-width:620px;margin:16px auto 0;text-align:center;min-height:60px}
+.kolory{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.kolory button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#0b0d24aa;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;font-size:16px}
+.kolory i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px #0004}
+.kolory [aria-checked="true"]{border-color:var(--gold);color:var(--gold2)}
+.obrot{display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0 12px}
+.obrot .okr{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:#0b0d24aa;color:var(--gold2);font-size:30px;line-height:1;margin:0;cursor:pointer}
+.obrot .okr:hover{border-color:var(--gold)}
+.inne{text-align:left;margin:8px auto 0;max-width:620px}
+.inne summary{cursor:pointer;color:var(--gold);text-align:center;padding:8px;list-style:none}
+.inne summary::-webkit-details-marker{display:none}
+.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:8px}
+.siatka button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:#0b0d24aa;color:var(--ink);border-radius:14px;padding:8px 4px;font-size:14.5px}
+.siatka button:hover{border-color:var(--gold);color:var(--gold2)}
+.siatka svg{width:40px;height:40px;color:var(--gold2)}
+/* wynik */
+#wynik{max-width:760px;margin:18px auto 0;scroll-margin-top:70px}
+.karta{background:linear-gradient(180deg,#1d1f52,#15173f);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,32px);margin:6px 0 18px;transition:transform .9s,opacity .9s}
+.karta h2{font-size:clamp(34px,5.4vw,52px);margin:0 0 .1em}
+.karta .typ{color:var(--acc);font-size:14.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin:0 0 4px}
+.karta .kr{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,28px);line-height:1.2;color:var(--gold2);margin:0 0 12px}
+.karta .zn{font-size:clamp(18px,2.1vw,20px)}
+.kto{display:inline-block;background:var(--gold2);color:#221a35;font-weight:700;border-radius:999px;padding:3px 14px;margin:0 0 10px}
+.w-glowa{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:10px}
+.w-glowa svg{width:clamp(84px,16vw,120px);height:clamp(84px,16vw,120px);color:var(--gold2);filter:drop-shadow(0 0 18px #f4cf7a44)}
+.pola{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.pole{background:#0b0d24aa;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.pole h3{font-size:23px;margin-bottom:4px;color:var(--rose)}
+.pole p{margin:0;font-size:17px}
+.rada{background:var(--gold2);color:#221a35;border-radius:16px;padding:12px 16px;margin:12px 0;font-size:18px}
+.rada b{color:#7a5310}
+.inne-strony{font-size:16.5px;color:var(--mut)}.inne-strony b{color:var(--ink);font-weight:500}
+.akcje{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.akcje .btn{border:0;cursor:pointer;font-size:17px;background:var(--gold);color:#2b1d00;font-weight:700}
+.akcje .btn:hover{background:var(--gold2)}
+/* buty */
+.korytarz{max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;background:#2b1d2e;box-shadow:0 16px 44px #0009}
+.korytarz svg{display:block;width:100%;height:auto}
+.korytarz .pusto{padding:60px 20px;text-align:center;color:var(--mut)}
+.cele{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:760px;margin:0 auto 14px}
+.cele button{border:1px solid var(--line);background:#0b0d24aa;color:var(--ink);border-radius:999px;padding:7px 14px;min-height:42px;font-size:15.5px}
+.cele [aria-checked="true"]{border-color:var(--gold);color:var(--gold2);background:#f4cf7a14}
+.buty-wynik h2{font-size:clamp(44px,8vw,72px)}
+/* kubki */
+.stol{position:relative;max-width:760px;margin:0 auto;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#3d6b4a,#1d3a27 70%);box-shadow:inset 0 0 60px #0008,0 16px 44px #0009;overflow:hidden;transition:height .3s}
+.miejsce{position:absolute;left:0;top:0;transition:transform .26s ease-in-out;display:grid;place-items:center;aspect-ratio:1/1.1;padding:8%}
+.przedmiot{position:absolute;inset:auto 0 12% 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold2);font-size:14px;font-weight:500;text-shadow:0 1px 4px #000}
+.przedmiot svg{width:52%;height:auto}
+.kubek{position:relative;z-index:2;width:78%;border:0;background:transparent;padding:0;transition:transform .45s cubic-bezier(.3,1.4,.6,1),opacity .4s;cursor:pointer;filter:drop-shadow(0 10px 10px #0008)}
+.kubek:disabled{cursor:default}
+.kubek svg{display:block;width:100%}
+.kubek.uniesiony{transform:translateY(-62%) rotate(-8deg)}
+.kubek.reszta{opacity:.55}
+.miejsce.wybrany .przedmiot{animation:blysk 1.4s ease-out}
+.kubek:not(:disabled):hover{transform:translateY(-6px)}
+@keyframes blysk{0%{filter:drop-shadow(0 0 0 #f4cf7a)}40%{filter:drop-shadow(0 0 22px #f4cf7a)}100%{filter:none}}
+/* winogrona */
+.zegar-w{position:relative;max-width:440px;margin:0 auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#24275a,#14163a 70%);box-shadow:0 0 0 2px #f4cf7a55,0 18px 50px #000a}
+.tarcza{position:absolute;inset:0}
+.grono{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d9f0a8,#7fae4a 55%,#3f6a22);box-shadow:inset 0 -4px 8px #0005,0 4px 10px #0006;color:#203410;font-weight:700;font-size:15px;transition:transform .2s,filter .3s,opacity .3s}
+.grono span{position:relative;top:1px}
+.grono.teraz{transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 0 4px #f4cf7a,0 0 30px #f4cf7a}
+.grono.zjedzone{opacity:.25;transform:translate(-50%,-50%) scale(.7)}
+.grono.kwasne{filter:grayscale(.6) hue-rotate(40deg) brightness(.7)}
+.srodek{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle,#2d2560,#1b1d4a);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.srodek b{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,9vw,64px);line-height:1}
+.srodek span{font-size:15px;color:var(--mut);padding:0 8px}
+.srodek:disabled{cursor:default}
+.dz{display:block;margin:10px auto 0;background:transparent;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px}
+.miesiace{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.miesiace li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15.5px;display:flex;flex-direction:column}
+.miesiace .mn{color:var(--mut);font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+.miesiace b{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold2);line-height:1.1}
+.miesiace li.sl{border-color:#86e3d355;background:#86e3d30d}
+.miesiace li.kw b{color:var(--rose)}
+/* życzenie */
+.zycz{max-width:620px;margin:0 auto}
+.zycz form{display:flex;flex-direction:column;gap:10px}
+.zycz textarea{width:100%;min-height:96px;border-radius:20px;border:0;background:#fffdf6;color:#1a1740;padding:14px 18px;font:500 20px/1.4 "Alegreya Sans",sans-serif;resize:vertical}
+.zycz textarea:focus{outline:3px solid var(--acc)}
+.zycz .btn{align-self:center;border:0;cursor:pointer}
+.zycz .btn:disabled{opacity:.5;cursor:default}
+.kartka-scena{max-width:560px;margin:18px auto 0;aspect-ratio:560/360;position:relative}
+.kartka-scena canvas{width:100%;height:100%;display:block;border-radius:6px;filter:drop-shadow(0 14px 22px #000a)}
+.prywatnie{display:flex;gap:8px;align-items:flex-start;color:var(--acc);font-size:15px;margin:0}
+/* los */
+.pudlo{position:relative;width:min(220px,50vw);margin:10px auto 0;aspect-ratio:1/1.5}
+.pudlo .bok{position:absolute;inset:12% 10% 0;background:linear-gradient(90deg,#5c3418,#a8672f 40%,#7a4520);border-radius:10px 10px 6px 6px;box-shadow:inset 0 0 0 3px #3a1f0c,0 18px 40px #000a}
+.pudlo .bok::before{content:"";position:absolute;left:18%;right:18%;top:22%;bottom:22%;background:#fbf3df;border-radius:4px}
+.pudlo .bok::after{content:"LOS";position:absolute;left:0;right:0;top:40%;text-align:center;font:700 clamp(28px,7vw,40px) "Cormorant Garamond",serif;color:#b3242f;letter-spacing:.12em}
+.pudlo .wieko{position:absolute;left:6%;right:6%;top:6%;height:10%;background:#3a1f0c;border-radius:8px}
+.pudlo .patyk{position:absolute;left:50%;top:8%;width:14px;height:44%;margin-left:-7px;background:linear-gradient(90deg,#e8c98f,#f6e2b6,#c9a56a);border-radius:3px;transform:translateY(20%);opacity:0;transition:transform .7s cubic-bezier(.2,1.5,.4,1),opacity .3s;color:#b3242f;font-weight:700;font-size:13px;writing-mode:vertical-rl;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;z-index:-1}
+.pudlo.wypadl .patyk{opacity:1;transform:translateY(-58%)}
+.pudlo.trzesie{animation:trzes .13s 10 alternate ease-in-out}
+@keyframes trzes{from{transform:rotate(-12deg) translateX(-6px)}to{transform:rotate(12deg) translateX(6px)}}
+.los-kartka{background:linear-gradient(180deg,#fbf3df,#efe0bd);color:#2a2140;border:0;border-top:14px solid #b3242f}
+.los-kartka h2.stopien{color:#b3242f}
+.los-kartka .typ{color:#7a5a2c}.los-kartka .kr{color:#4b3c55}.los-kartka .mut{color:#5a4a3a}
+.los-kartka .rada{background:#2a2140;color:#ffe7ae}.los-kartka .rada b{color:#f4cf7a}
+.los-kartka .btn2{color:#2a2140;border-color:#2a214055}
+.los-kartka .dalej .drugi{color:#2a2140;border-color:#2a214033}
+.los-kartka .kto{background:#2a2140;color:#ffe7ae}
+.sprawy{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0}
+.sprawy div{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-top:1px solid #2a214022;padding:8px 0;font-size:17px}
+.sprawy dt{font-weight:700;color:#7a5a2c}.sprawy dd{margin:0}
+.sprawy .p2 dt::after{content:" ●";color:#2f8a5a;font-size:11px;vertical-align:middle}
+.sprawy .p0 dt::after{content:" ●";color:#b3242f;font-size:11px;vertical-align:middle}
+.zawiazana{transform:scale(.2) translateY(-120%) rotate(-20deg);opacity:0}
+.galaz svg{width:100%;max-width:340px;display:block;margin:0 auto 6px}
+/* strona główna */
+.odliczanie{display:inline-flex;flex-direction:column;align-items:center;border:1px solid #f4cf7a55;border-radius:22px;padding:10px 26px;background:#0b0d24aa;margin:4px auto 0}
+.odliczanie b{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,6vw,50px);line-height:1;color:var(--gold2)}
+.odliczanie b.zegar{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.odliczanie span{color:var(--mut);font-size:15.5px}
+.razem{max-width:760px;margin:26px auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.razem h2{font-size:26px;text-align:center}
+.razem .gracze{margin-bottom:0}
+.wieczor{max-width:760px;margin:18px auto 0;background:linear-gradient(180deg,#2a2250,#1b1d4a);border:1px solid #f4cf7a55;border-radius:22px;padding:16px 18px}
+.wieczor h2{font-size:28px}
+.wieczor ol{list-style:none;padding:0;margin:0 0 10px}
+.wieczor li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0;font-size:16.5px}
+.wkto{font-weight:700;color:var(--gold2);min-width:5em}.wco{color:var(--mut);font-size:14.5px}.wop{flex-basis:100%;color:var(--mut);font-size:15px}
+.kafle{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:14px 0}
+.kafel{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#1d1f52,#15173f);border:1px solid var(--line);border-radius:22px;padding:16px 18px;transition:transform .2s,border-color .2s}
+.kafel:hover{transform:translateY(-3px);border-color:var(--gold)}
+.kafel svg{width:64px;height:64px;margin-bottom:8px}
+.kafel h3{font-size:27px;margin:0 0 4px}
+.kafel p{margin:0;color:var(--mut);font-size:16px;flex:1}
+.kafel .tag{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.kafel.duzy{grid-column:1/-1;flex-direction:row;gap:18px;align-items:center;background:linear-gradient(120deg,#3a2448,#1d1f52 60%);border-color:#f4cf7a55}
+.kafel.duzy svg{width:110px;height:110px;flex:none}
+.kafel.duzy h3{font-size:34px}
+.wszystkie-wr{margin-top:46px}
+.wszystkie-wr h2{font-size:clamp(28px,3.6vw,36px)}
+.tresc{max-width:820px;margin:40px auto 0}
+.tresc h2{font-size:clamp(26px,3.4vw,34px);margin-top:30px}
+.tresc h3{font-size:24px;margin-top:20px;color:var(--rose)}
+.tresc p,.tresc li{font-size:18px}
+.tresc li{margin:4px 0}
+.slownik{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.haslo{display:grid;grid-template-columns:72px 1fr;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;scroll-margin-top:70px}
+.haslo svg{width:72px;height:72px;color:var(--gold2)}
+.haslo h3{margin:0 0 2px;color:var(--gold2);font-size:26px}
+.haslo p{margin:0 0 4px;font-size:16.5px}
+.haslo .k{color:var(--ink);font-weight:500}
+.haslo b{color:var(--rose);font-weight:500}
+.spis{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.spis a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink);font-size:15.5px}
+.spis a:hover{border-color:var(--gold);color:var(--gold2)}
+.uwaga{border:1px solid #86e3d366;background:#86e3d312;border-radius:16px;padding:12px 16px;font-size:17px}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:500;font-size:18px;color:var(--gold2)}
+.faq p{margin:8px 0 0}
+.cta-w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0;padding:16px 18px;border-radius:18px;background:#0b0d24aa;border:1px dashed var(--line)}
+.cta-w p{flex-basis:100%;margin:0}
+body.sylwester .hero h1{text-shadow:0 0 40px #f4cf7a33}
+@media(min-width:640px){.pola{grid-template-columns:1fr 1fr}.slownik{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.kafel.duzy{flex-direction:column;align-items:flex-start}.w-scena{border-radius:20px}.sprawy div{grid-template-columns:6.2em 1fr;font-size:16px}}
+.w-podp.gora{bottom:auto;top:12px}
+.zakryte .przedmiot{opacity:0}
+.przedmiot{transition:opacity .3s}
+@media(max-width:560px){.miesiace{grid-template-columns:1fr 1fr}.miesiace li{font-size:14.5px}.miesiace b{font-size:21px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jak lać wosk online?","acceptedAnswer":{"@type":"Answer","text":"Dotknij wody w misce i przytrzymaj palec: wosk leje się przez oczko klucza tam, gdzie trzymasz. Gdy zastygnie, wyjmij go i zapal świecę. Obracaj wosk palcem w bok, a na ścianie zobaczysz trzy różne cienie. Wybierz ten, w którym coś widzisz."}},{"@type":"Question","name":"Dlaczego wosk leje się przez klucz?","acceptedAnswer":{"@type":"Answer","text":"Dawniej wierzono, że klucz otwiera drogę do przyszłości, a przy okazji wąskie oczko klucza sprawia, że wosk leci cienką strugą i tworzy ciekawsze, bardziej rozgałęzione kształty."}},{"@type":"Question","name":"Czy liczy się kształt wosku, czy jego cień?","acceptedAnswer":{"@type":"Answer","text":"Według tradycji cień. Wosk obraca się przy świecy albo lampie, a z cienia na ścianie odczytuje się przyszłość. Ten sam kawałek z różnych stron może przypominać zupełnie różne rzeczy, i to jest część zabawy."}},{"@type":"Question","name":"Co jeśli widzę coś, czego nie ma na liście?","acceptedAnswer":{"@type":"Answer","text":"Wybierz „Widzę coś innego” i przejrzyj 40 kształtów. Jeśli nic nie pasuje, najważniejsze jest pierwsze skojarzenie: tradycja mówi, że wróżba należy do tego, kto ją widzi."}},{"@type":"Question","name":"Ile razy można lać wosk?","acceptedAnswer":{"@type":"Answer","text":"Zwyczajowo raz na wieczór, bo pierwsza wróżba jest ta prawdziwa. Każda kolejna osoba przy stole leje swój własny wosk."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wróżby andrzejkowe i sylwestrowe","item":"https://platform.expert/wrozby/"},{"@type":"ListItem","position":2,"name":"Lanie wosku","item":"https://platform.expert/wrozby/lanie-wosku.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lanie wosku online","url":"https://platform.expert/wrozby/lanie-wosku.html","applicationCategory":"GameApplication","inLanguage":"pl","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
+</head>
+<body data-w="wosk">
+<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Wróżby</a>
+<nav><a href="../wrozka/">Wróżka</a><a href="../horoskop/">Horoskop</a><a href="../sennik/">Sennik</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../imiona/">Imiona</a><a href="../zgodnosc/">Zgodność</a><a href="../taknie/">Tak czy nie</a></nav></div></header>
+<main>
+<section class="hero">
+<p class="okr"><a href="./">Wróżby andrzejkowe i sylwestrowe</a> · Lanie wosku</p><h1>Lanie wosku</h1>
+<p class="lead">Lej wosk przez oczko klucza, a gdy zastygnie, obróć go przy świecy. Co zobaczysz w cieniu na ścianie?</p>
+</section>
+<div class="gracze" id="gracze"></div><section class="w-scena"><canvas id="cw" width="720" height="720" tabindex="0" aria-label="Miska z wodą. Przytrzymaj, żeby lać wosk. Później strzałki obracają wosk."></canvas><div class="w-podp" id="podp" aria-live="polite"></div></section>
+<div class="panel" id="panel" aria-live="polite"><noscript>Lanie wosku działa po włączeniu JavaScriptu. Znaczenia kształtów znajdziesz w <a href="znaczenie-ksztaltow-z-wosku.html">słowniku</a>.</noscript></div><div id="wynik" aria-live="polite"></div>
+<section class="tresc">
+<h2>Jak wróżyć z wosku w domu</h2>
+<ol>
+<li><b>Przygotuj wosk.</b> Najlepiej świece bez zapachu albo gotowy wosk do wróżb. Pokrusz go do starej łyżki, metalowego kubka albo małego garnuszka.</li>
+<li><b>Roztop go powoli</b> nad małym płomieniem albo w kąpieli wodnej. Wosk ma być płynny, ale nie dymiący.</li>
+<li><b>Nalej zimnej wody</b> do miski. Im zimniejsza, tym szybciej wosk zastygnie i tym więcej będzie miał wypustek.</li>
+<li><b>Lej przez oczko klucza</b> trzymanego nad wodą, cienką strugą i jednym ruchem.</li>
+<li><b>Wyjmij zastygły wosk</b>, zgaś światło i obracaj go przy świecy, aż cień na ścianie coś ci przypomni.</li>
+</ol>
+<p class="uwaga"><b>Bezpiecznie:</b> gorący wosk parzy jak wrzątek. Nie zostawiaj go na ogniu bez opieki, nie wlewaj wody do gorącego wosku i nie pozwalaj dzieciom lać samym. Jeśli wosk się zapali, przykryj naczynie pokrywką, nigdy nie gaś go wodą.</p>
+<h2>Skąd się wziął ten zwyczaj</h2>
+<p>Ludzie od wieków próbowali czytać przyszłość z przypadkowych kształtów: z dymu, z fusów, z chmur. Lanie roztopionego wosku lub metalu do wody było popularne w całej Europie. W Polsce zadomowiło się w andrzejki, w Niemczech, Austrii i Szwajcarii stało się zabawą sylwestrową. Tam dawniej lano ołów, ale zestawy z ołowiem są w Unii Europejskiej zakazane, więc i tam wrócono do wosku.</p>
+<p>Wszystkie znaczenia kształtów, także tych, które możesz zobaczyć we własnym wosku, znajdziesz w <a href="znaczenie-ksztaltow-z-wosku.html">słowniku kształtów z wosku</a>.</p>
+<div class="cta-w"><p><b>Chcesz zajrzeć głębiej w nadchodzący rok?</b> Rozkład „Rok przed tobą” to dwanaście kart tarota, po jednej na każdy miesiąc, z pełnym odczytem.</p><a class="btn" href="../wrozka/#rok">Rok przed tobą we Wróżce</a><a class="btn2" href="../horoskop/">Horoskop na 2027</a></div>
+<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Jak lać wosk online?</summary><p>Dotknij wody w misce i przytrzymaj palec: wosk leje się przez oczko klucza tam, gdzie trzymasz. Gdy zastygnie, wyjmij go i zapal świecę. Obracaj wosk palcem w bok, a na ścianie zobaczysz trzy różne cienie. Wybierz ten, w którym coś widzisz.</p></details><details><summary>Dlaczego wosk leje się przez klucz?</summary><p>Dawniej wierzono, że klucz otwiera drogę do przyszłości, a przy okazji wąskie oczko klucza sprawia, że wosk leci cienką strugą i tworzy ciekawsze, bardziej rozgałęzione kształty.</p></details><details><summary>Czy liczy się kształt wosku, czy jego cień?</summary><p>Według tradycji cień. Wosk obraca się przy świecy albo lampie, a z cienia na ścianie odczytuje się przyszłość. Ten sam kawałek z różnych stron może przypominać zupełnie różne rzeczy, i to jest część zabawy.</p></details><details><summary>Co jeśli widzę coś, czego nie ma na liście?</summary><p>Wybierz „Widzę coś innego” i przejrzyj 40 kształtów. Jeśli nic nie pasuje, najważniejsze jest pierwsze skojarzenie: tradycja mówi, że wróżba należy do tego, kto ją widzi.</p></details><details><summary>Ile razy można lać wosk?</summary><p>Zwyczajowo raz na wieczór, bo pierwsza wróżba jest ta prawdziwa. Każda kolejna osoba przy stole leje swój własny wosk.</p></details></section>
+</section>
+<section class="wszystkie-wr">
+<h2>Inne wróżby na andrzejki i sylwestra</h2>
+<div class="kafle"><a class="kafel" href="wrozba-z-butami.html"><svg viewBox="0 0 78 44" aria-hidden="true"><path d="M4 34C2 26 6 22 12 22L30 22L34 8L46 8L48 22C60 22 70 25 74 31L74 36L4 36Z" fill="#ff9f8a"/><path d="M4 36L74 36L74 40L4 40Z" fill="#7a3b2e"/></svg><div><h3>Wróżba z butami</h3><p>Każdy stawia but, ostatni idzie na przód. Czyj pierwszy przekroczy próg?</p><span class="tag">Andrzejki · w kilka osób</span></div></a><a class="kafel" href="wrozba-z-kubkow.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 12h32l7 44H9z" fill="#e9765a"/><ellipse cx="32" cy="56" rx="23" ry="4" fill="#8e2f20"/><circle cx="32" cy="32" r="4" fill="#f4cf7a"/></svg><div><h3>Wróżba z kubków</h3><p>Pod kubkami obrączka, moneta, klucz i listek. Kubki się tasują, a ty wybierasz.</p><span class="tag">Andrzejki</span></div></a><a class="kafel" href="12-winogron.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c2 4 6 6 10 5" stroke="#7fae4a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="18" r="6" fill="#9cc760"/><circle cx="32" cy="18" r="6" fill="#9cc760"/><circle cx="42" cy="18" r="6" fill="#9cc760"/><circle cx="27" cy="28" r="6" fill="#9cc760"/><circle cx="37" cy="28" r="6" fill="#9cc760"/><circle cx="47" cy="28" r="6" fill="#9cc760"/><circle cx="17" cy="28" r="6" fill="#9cc760"/><circle cx="22" cy="38" r="6" fill="#9cc760"/><circle cx="32" cy="38" r="6" fill="#9cc760"/><circle cx="42" cy="38" r="6" fill="#9cc760"/><circle cx="27" cy="48" r="6" fill="#9cc760"/><circle cx="37" cy="48" r="6" fill="#9cc760"/></svg><div><h3>12 winogron o północy</h3><p>Hiszpański zwyczaj: z każdym uderzeniem dzwonu jedno winogrono i wróżba na jeden miesiąc.</p><span class="tag">Sylwester</span></div></a><a class="kafel" href="spalone-zyczenie.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14h40v28l-6 6-4-4-6 8-5-6-6 6-4-6-5 4-4-6z" fill="#fbf3df"/><path d="M18 22h28M18 29h22" stroke="#c9b38a" stroke-width="2"/><path d="M26 58c-4-6 0-10 6-14 2 4 8 6 6 12" fill="#ffb867"/></svg><div><h3>Spalone życzenie</h3><p>Napisz życzenie na kartce i spal je na ekranie. Tekst nie wychodzi poza twój telefon.</p><span class="tag">Sylwester</span></div></a><a class="kafel" href="noworoczny-los.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="29" y="2" width="6" height="26" rx="2" fill="#f6e2b6"/><rect x="16" y="20" width="32" height="40" rx="5" fill="#a8672f"/><rect x="22" y="30" width="20" height="18" rx="2" fill="#fbf3df"/><text x="32" y="43" font-size="9" font-weight="700" fill="#b3242f" text-anchor="middle" font-family="serif">LOS</text></svg><div><h3>Noworoczny los</h3><p>Potrząśnij pudełkiem jak w japońskiej świątyni i wylosuj kartkę z wróżbą na cały rok.</p><span class="tag">Nowy Rok</span></div></a><a class="kafel" href="wrozby-andrzejkowe.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C14 42 8 32 9 23c1-9 13-12 23 0 10-12 22-9 23 0 1 9-5 19-23 31z" fill="#ff9f8a"/><path d="M14 12l36 36" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Wróżby andrzejkowe</h3><p>Wszystkie tradycyjne wróżby na wieczór 29 listopada i jak je przygotować w domu.</p><span class="tag">Poradnik</span></div></a><a class="kafel" href="wrozby-sylwestrowe.html"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="30" x2="54.0" y2="30.0" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="47.6" y2="45.6" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="32.0" y2="52.0" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="16.4" y2="45.6" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="10.0" y2="30.0" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="16.4" y2="14.4" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="32.0" y2="8.0" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="30" x2="47.6" y2="14.4" stroke="#f4cf7a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="30" r="5" fill="#ffe7ae"/></svg><div><h3>Wróżby sylwestrowe</h3><p>Polskie i światowe zwyczaje na północ: od winogron po walizkę wokół bloku.</p><span class="tag">Poradnik</span></div></a><a class="kafel" href="znaczenie-ksztaltow-z-wosku.html"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="8 60 92 60 78 82 22 82" fill="#f4cf7a"/><line x1="50" y1="14" x2="50" y2="62" stroke="#f4cf7a" stroke-width="5" stroke-linecap="round"/><polygon points="53 16 53 56 82 56" fill="#f4cf7a"/><polygon points="47 22 47 56 26 56" fill="#f4cf7a"/></svg><div><h3>Znaczenie kształtów z wosku</h3><p>Słownik 40 kształtów: serce, obrączka, łódź, ptak, klucz i inne.</p><span class="tag">Słownik</span></div></a></div>
+</section>
+</main>
+<footer>Teksty autorskie, do zabawy i refleksji. Nic, co wpisujesz, nie jest wysyłane na serwer. <a href="./">Wróżby andrzejkowe i sylwestrowe</a> · <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../horoskop/">Horoskop</a> · <a href="../sennik/">Sennik</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../imiona/">Imiennik</a> · <a href="../zgodnosc/">Zgodność w parze</a> · <a href="../taknie/">Tak czy nie</a></footer>
+<script src="dane.js?v=1"></script>
+<script src="wspolne.js?v=1"></script>
+<script src="wosk.js?v=1"></script>
+</body>
+</html>
