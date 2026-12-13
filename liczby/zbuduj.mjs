@@ -14,7 +14,7 @@ const esc = S.esc;
 const css = fs.readFileSync(dir + 'src/styl.css', 'utf8');
 const naglowek = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
-const stopka = `<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a></footer>`;
+const stopka = `<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../imiona/">Imiennik</a></footer>`;
 const godz = L.wpisy.filter(w => w.godz), licz = L.wpisy.filter(w => !w.godz);
 const grupa = (t, l) => `<h3>${t}</h3><p>${l.map(w => `<a href="${w.id}.html">${w.k}</a>`).join('')}</p>`;
 const podw = godz.filter(w => w.d.slice(0, 2) === w.d.slice(2)), odw = godz.filter(w => !podw.includes(w));
@@ -54,7 +54,7 @@ ${naglowek}
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Godziny lustrzane</a>
-<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a></nav></div></header>
+<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../imiona/">Imiona</a></nav></div></header>
 <main>
 <form class="szukaj mala" action="./" role="search"><div class="sbox"><input name="q" type="text" inputmode="decimal" placeholder="Sprawdź inną godzinę lub liczbę" aria-label="Godzina lub liczba" maxlength="20"><button type="submit" class="go" aria-label="Pokaż znaczenie"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div></form>
 <p class="okr"><a href="./">Godziny lustrzane i liczby anielskie</a> · ${w.godz ? 'Godzina ' : 'Liczba '}${w.k}</p>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imiennik: znaczenie imion, imieniny i liczba imienia</title>
+<meta name="description" content="Wpisz imię, zdrobnienie albo datę i od razu zobacz: co znaczy imię, skąd pochodzi, kiedy są imieniny, charakter, zdrobnienia, numerologia i gotowe życzenia imieninowe.">
+<link rel="canonical" href="https://platform.expert/imiona/">
+<meta property="og:title" content="Co znaczy Twoje imię i kiedy są imieniny?">
+<meta property="og:description" content="Wpisz imię albo datę. Znaczenie, pochodzenie, imieniny, charakter i liczba imienia od razu.">
+<meta name="theme-color" content="#0d1028">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1028;--bg2:#141838;--panel:#1a1f47;--line:#2d3470;--ink:#f3f1ff;--mut:#aeb2dc;--gold:#f4cf7a;--gold2:#ffe7ae;--acc:#86e3d3;--rose:#ffb3a7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(900px 520px at 50% -120px,#2a2f6e 0,transparent 70%) no-repeat;color:var(--ink);font:18px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .35em;color:var(--gold2)}
+p{margin:0 0 .8em}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:15px}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:#0d1028ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hd{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:6px max(4vw,14px)}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 11px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.waskie{max-width:820px;margin-inline:auto}
+/* wyszukiwarka */
+.szukaj{position:relative;max-width:720px;margin:0 auto}
+.sbox{display:flex;align-items:center;background:#fffdf6;color:#1a1740;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 12px 44px #0009,0 0 0 1px #fff3}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 12px 44px #0009}
+.sbox input{flex:1;border:0;background:transparent;color:#1a1740;font-size:clamp(22px,4.6vw,30px);font-weight:500;letter-spacing:.01em;padding:10px 6px;outline:none;min-height:56px}
+.sbox input::placeholder{color:#8a85b6;font-weight:400;letter-spacing:0}
+.sbox button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:transparent;color:#4b4583;font-size:26px;display:grid;place-items:center}
+.sbox button:hover{background:#efeaff}
+.sbox .go{background:var(--gold);color:#2b1d00}
+.sbox .go:hover{background:var(--gold2)}
+.sbox svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.podp{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:10;background:#fffdf6;color:#1a1740;border-radius:18px;padding:6px;box-shadow:0 14px 34px #000a}
+.podp button{display:flex;width:100%;gap:14px;align-items:baseline;text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 14px;min-height:46px;color:#1a1740;font-size:17px}
+.podp button:hover,.podp button.on{background:#efeaff}
+.podp b{font-size:20px;min-width:5.5em}
+.podp span{color:#5d5893;font-size:15px}
+/* odpowiedź */
+.odp{background:linear-gradient(180deg,#1d2250,#171b40);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,36px);margin:22px 0}
+.glowa{display:grid;grid-template-columns:1fr auto;gap:clamp(14px,3vw,30px);align-items:center;margin-bottom:14px}
+.cyf{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(64px,13vw,124px);line-height:.9;letter-spacing:.01em;background:linear-gradient(180deg,#fff4cf,#f4cf7a 55%,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums;text-shadow:0 0 40px #f4cf7a33}
+.cyf.dl{font-size:clamp(40px,8vw,72px);word-break:break-all}
+.typ{color:var(--acc);font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.kr{font-family:"Cormorant Garamond",serif;font-size:clamp(25px,3.6vw,38px);line-height:1.15;color:var(--gold2);margin:0;font-weight:700}
+.pz{font-size:clamp(18px,2vw,20px);max-width:52em}
+.pola{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.pole{background:#0d1028aa;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.pole h2,.pole h3{display:flex;align-items:center;gap:8px;font-size:24px;margin-bottom:4px}
+.pole svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pole p{margin:0;font-size:17px}
+.zrob{background:var(--gold2);color:#221a35;border-radius:20px;padding:16px 20px 12px;margin:6px 0 16px}
+.zrob h2,.zrob h3{color:#221a35;font-size:26px}
+.zrob ol{margin:0 0 10px;padding-left:1.3em}.zrob li{margin:4px 0;font-size:18px}.zrob li::marker{font-weight:700;color:#a3701a}
+.zrob .un{font-size:16px;margin:0;color:#4b3c55}.zrob b{color:#221a35}
+.pyt{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--gold2);border-left:3px solid var(--acc);padding-left:16px;margin:18px 0}
+.dod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.mini{border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.mini h2,.mini h3{font-size:21px;color:var(--rose);margin-bottom:4px}
+.mini p{font-size:16.5px;margin:0 0 6px}.mini b{color:var(--gold2);font-weight:500}
+.sklad h2,.sklad h3,.pod h2,.pod h3{font-size:24px;margin-top:14px}
+.sklad ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sklad li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.sklad b{color:var(--gold2);font-weight:500}
+.kulka{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2b1d00;font-weight:700;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px;padding:16px;border-radius:18px;background:#0d1028aa;border:1px dashed var(--line)}
+.cta p{flex-basis:100%;margin:0 0 2px}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:#2b1d00;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;border:0}
+.btn:hover{background:var(--gold2)}
+.btn2{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:999px;padding:10px 18px;min-height:46px;background:transparent}
+.btn2:hover{border-color:var(--mut)}
+.pod p a,.wszystkie a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.pod p a:hover,.wszystkie a:hover{border-color:var(--gold);color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,14px);color:var(--mut);font-size:15px;text-align:center}
+footer a{color:var(--mut)}
+@media(min-width:640px){.pola{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){nav{display:none}.glowa{grid-template-columns:1fr;gap:6px}.cyf{font-size:clamp(72px,22vw,110px)}}
+
+/* imiennik */
+.imie{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(56px,11vw,108px);line-height:.95;margin:0 0 6px;background:linear-gradient(180deg,#fff4cf,#f4cf7a 55%,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.imbox{background:var(--gold2);color:#221a35;border-radius:20px;padding:14px 18px;min-width:200px;align-self:start}
+.iml{display:flex;align-items:center;gap:6px;font-weight:700;margin:0 0 2px;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#6b4d12}
+.iml svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.imd{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.15;font-weight:700;margin:0 0 6px}
+.za{margin:0;font-size:15.5px;color:#4b3c55}.za b{color:#221a35}
+.uwaga{background:#0d1028aa;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;color:var(--mut)}
+.uwaga b{color:var(--ink)}.uwaga a{color:var(--gold)}
+.zdr h2,.zdr h3,.zycz h2,.zycz h3{font-size:24px;margin-top:6px}
+.zdr p:first-of-type{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.zdr span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:17px;background:#0d1028aa}
+.num p{font-size:16.5px}
+.zycz{margin:16px 0}
+.zy{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:#0d1028aa}
+.zy p{margin:0;flex:1;font-size:16.5px}
+.kopiuj{flex:none;border:1px solid var(--line);background:transparent;color:var(--acc);border-radius:999px;padding:7px 14px;min-height:40px;font-size:15px}
+.kopiuj:hover{border-color:var(--acc)}
+.lista-im{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:14px 0}
+.lista-im a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:#0d1028aa}
+.lista-im a:hover{border-color:var(--gold)}
+.lista-im b{display:block;font-size:21px;color:var(--gold2)}.lista-im span{font-size:15px;color:var(--mut)}
+.hero{text-align:center;padding:clamp(34px,7vw,80px) 0 10px}
+.hero h1{font-size:clamp(40px,7vw,74px);margin-bottom:.2em}
+.hero .lead{color:var(--mut);font-size:clamp(18px,2.2vw,21px);max-width:34em;margin:0 auto 26px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0;max-width:760px}
+.chips button,.dzis button{border:1px solid var(--line);background:#0d1028aa;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;font-size:17px}
+.chips button:hover,.dzis button:hover{border-color:var(--gold);color:var(--gold2)}
+.dzis{max-width:760px;margin:22px auto 0;text-align:center;color:var(--mut);font-size:16px}
+.dzis p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin:0 0 8px}
+.dzis .et{color:var(--acc);font-weight:500}
+.akcje{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.akcje button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-size:16px}
+.akcje button:hover{border-color:var(--mut)}
+.akcje button:disabled{color:var(--acc);border-color:var(--acc);cursor:default}
+.bliscy{margin:30px 0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.bliscy h2{font-size:30px;margin-bottom:2px}
+.bliscy .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:12px 0}
+.bl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 4px;background:var(--panel)}
+.bn{flex:1;display:flex;flex-direction:column;align-items:flex-start;background:transparent;border:0;color:var(--ink);padding:6px 10px;text-align:left;min-height:44px}
+.bn b{font-size:19px;color:var(--gold2)}.bn span{font-size:14.5px;color:var(--mut)}
+.bz{font-size:15px;color:var(--mut);white-space:nowrap}.bz.blisko{color:var(--acc);font-weight:700}
+.usun{border:0;background:transparent;color:var(--mut);font-size:22px;width:40px;height:40px;border-radius:50%}
+.usun:hover{background:#ffffff14;color:var(--ink)}
+.ics{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:9px 18px;min-height:44px;font-size:16px}
+.puste{text-align:center;color:var(--mut);margin:34px auto;max-width:36em}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:46px 0 20px}
+.info section{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.info h2{font-size:28px}.info p{font-size:17px}
+.wszystkie{margin-top:30px}
+.wszystkie summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:var(--gold2);min-height:44px;display:flex;align-items:center}
+.wszystkie h3{font-size:22px;color:var(--rose);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold2);color:#221a35;border-radius:999px;padding:10px 20px;font-weight:500;box-shadow:0 8px 24px #0008;z-index:50}
+@media(max-width:560px){.imbox{min-width:0}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Imiennik: znaczenie imion i imieniny","url":"https://platform.expert/imiona/","applicationCategory":"LifestyleApplication","inLanguage":"pl","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Imiennik</a>
+<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a></nav></div></header>
+<main>
+<section class="hero">
+<h1>Co znaczy Twoje imię?</h1>
+<p class="lead">Wpisz imię, zdrobnienie albo datę. Znaczenie, imieniny i liczba imienia pojawią się od razu.</p>
+<form class="szukaj" id="form" action="./" role="search" autocomplete="off">
+<div class="sbox"><input id="q" name="q" type="text" placeholder="np. Zosia, Kuba albo 15 maja" aria-label="Imię, zdrobnienie albo data" maxlength="40" autocapitalize="words" spellcheck="false" autofocus>
+<button type="button" id="czysc" class="hidden" aria-label="Wyczyść"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="submit" class="go" aria-label="Pokaż"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+<div class="podp hidden" id="podp" role="listbox"></div>
+</form>
+<div class="chips" id="chips"></div>
+<div class="dzis" id="dzis"></div>
+</section>
+<div id="wynik" aria-live="polite"></div>
+<section class="bliscy hidden" id="bliscy"><h2>Imieniny bliskich</h2><p class="mut small">Zapisane tylko w tej przeglądarce. Najbliższe na górze.</p><div class="lista" id="bliscyLista"></div><button type="button" class="ics" id="ics">Dodaj do kalendarza w telefonie (.ics)</button></section>
+<div class="info">
+<section><h2>Co tu znajdziesz?</h2><p>Przy każdym imieniu: znaczenie i pochodzenie, daty imienin z odliczaniem do najbliższych, charakter, miłość i talenty, zdrobnienia, odpowiedniki w innych językach, liczbę imienia z numerologii i gotowe życzenia do skopiowania.</p></section>
+<section><h2>Jak szukać?</h2><p>Pisz bez polskich liter i bez obaw o literówki: „malgosia”, „katazyna” czy „Kuba” też zadziałają. Wpisz datę („6 grudnia”, „24.12”, „jutro”), a zobaczysz, kto obchodzi imieniny.</p></section>
+<section><h2>Skąd te opisy?</h2><p>Pochodzenie imion i daty imienin to fakty z tradycji i językoznawstwa. Opisy charakteru są autorskie i mają charakter rozrywkowy: to podpowiedź, nie wyrocznia.</p></section>
+</div>
+<details class="wszystkie"><summary>Wszystkie imiona (245)</summary>
+<div class="pod"><h3>Imiona żeńskie</h3><p><a href="ada.html">Ada</a><a href="adrianna.html">Adrianna</a><a href="agata.html">Agata</a><a href="agnieszka.html">Agnieszka</a><a href="aleksandra.html">Aleksandra</a><a href="alicja.html">Alicja</a><a href="alina.html">Alina</a><a href="amelia.html">Amelia</a><a href="aneta.html">Aneta</a><a href="angelika.html">Angelika</a><a href="aniela.html">Aniela</a><a href="anita.html">Anita</a><a href="anna.html">Anna</a><a href="antonina.html">Antonina</a><a href="aurelia.html">Aurelia</a><a href="barbara.html">Barbara</a><a href="beata.html">Beata</a><a href="blanka.html">Blanka</a><a href="bozena.html">Bożena</a><a href="celina.html">Celina</a><a href="danuta.html">Danuta</a><a href="daria.html">Daria</a><a href="diana.html">Diana</a><a href="dominika.html">Dominika</a><a href="dorota.html">Dorota</a><a href="edyta.html">Edyta</a><a href="eliza.html">Eliza</a><a href="elzbieta.html">Elżbieta</a><a href="emilia.html">Emilia</a><a href="emma.html">Emma</a><a href="ewa.html">Ewa</a><a href="ewelina.html">Ewelina</a><a href="felicja.html">Felicja</a><a href="gabriela.html">Gabriela</a><a href="gaja.html">Gaja</a><a href="genowefa.html">Genowefa</a><a href="grazyna.html">Grażyna</a><a href="halina.html">Halina</a><a href="hanna.html">Hanna</a><a href="helena.html">Helena</a><a href="ida.html">Ida</a><a href="iga.html">Iga</a><a href="ilona.html">Ilona</a><a href="irena.html">Irena</a><a href="iwona.html">Iwona</a><a href="izabela.html">Izabela</a><a href="jadwiga.html">Jadwiga</a><a href="jagoda.html">Jagoda</a><a href="janina.html">Janina</a><a href="joanna.html">Joanna</a><a href="jolanta.html">Jolanta</a><a href="jozefa.html">Józefa</a><a href="julia.html">Julia</a><a href="justyna.html">Justyna</a><a href="kalina.html">Kalina</a><a href="kamila.html">Kamila</a><a href="karolina.html">Karolina</a><a href="katarzyna.html">Katarzyna</a><a href="kinga.html">Kinga</a><a href="klara.html">Klara</a><a href="klaudia.html">Klaudia</a><a href="kornelia.html">Kornelia</a><a href="krystyna.html">Krystyna</a><a href="laura.html">Laura</a><a href="lena.html">Lena</a><a href="leokadia.html">Leokadia</a><a href="leonia.html">Leonia</a><a href="lidia.html">Lidia</a><a href="liliana.html">Liliana</a><a href="lucyna.html">Lucyna</a><a href="ludmila.html">Ludmiła</a><a href="lucja.html">Łucja</a><a href="magdalena.html">Magdalena</a><a href="maja.html">Maja</a><a href="malgorzata.html">Małgorzata</a><a href="marcelina.html">Marcelina</a><a href="maria.html">Maria</a><a href="marianna.html">Marianna</a><a href="marta.html">Marta</a><a href="martyna.html">Martyna</a><a href="marzena.html">Marzena</a><a href="matylda.html">Matylda</a><a href="michalina.html">Michalina</a><a href="milena.html">Milena</a><a href="miroslawa.html">Mirosława</a><a href="monika.html">Monika</a><a href="nadia.html">Nadia</a><a href="natalia.html">Natalia</a><a href="nikola.html">Nikola</a><a href="nina.html">Nina</a><a href="oliwia.html">Oliwia</a><a href="patrycja.html">Patrycja</a><a href="paulina.html">Paulina</a><a href="pola.html">Pola</a><a href="regina.html">Regina</a><a href="renata.html">Renata</a><a href="roksana.html">Roksana</a><a href="rozalia.html">Rozalia</a><a href="roza.html">Róża</a><a href="sabina.html">Sabina</a><a href="stanislawa.html">Stanisława</a><a href="stefania.html">Stefania</a><a href="sylwia.html">Sylwia</a><a href="tamara.html">Tamara</a><a href="teresa.html">Teresa</a><a href="urszula.html">Urszula</a><a href="wanda.html">Wanda</a><a href="weronika.html">Weronika</a><a href="wieslawa.html">Wiesława</a><a href="wiktoria.html">Wiktoria</a><a href="wioletta.html">Wioletta</a><a href="zofia.html">Zofia</a><a href="zuzanna.html">Zuzanna</a></p><h3>Imiona męskie</h3><p><a href="adam.html">Adam</a><a href="adrian.html">Adrian</a><a href="alan.html">Alan</a><a href="albert.html">Albert</a><a href="aleksander.html">Aleksander</a><a href="andrzej.html">Andrzej</a><a href="antoni.html">Antoni</a><a href="arkadiusz.html">Arkadiusz</a><a href="artur.html">Artur</a><a href="bartlomiej.html">Bartłomiej</a><a href="bartosz.html">Bartosz</a><a href="benedykt.html">Benedykt</a><a href="blazej.html">Błażej</a><a href="bogdan.html">Bogdan</a><a href="boguslaw.html">Bogusław</a><a href="boleslaw.html">Bolesław</a><a href="borys.html">Borys</a><a href="bronislaw.html">Bronisław</a><a href="bruno.html">Bruno</a><a href="cezary.html">Cezary</a><a href="czeslaw.html">Czesław</a><a href="damian.html">Damian</a><a href="daniel.html">Daniel</a><a href="dariusz.html">Dariusz</a><a href="dawid.html">Dawid</a><a href="dominik.html">Dominik</a><a href="edmund.html">Edmund</a><a href="edward.html">Edward</a><a href="emil.html">Emil</a><a href="ernest.html">Ernest</a><a href="eryk.html">Eryk</a><a href="eugeniusz.html">Eugeniusz</a><a href="fabian.html">Fabian</a><a href="feliks.html">Feliks</a><a href="filip.html">Filip</a><a href="franciszek.html">Franciszek</a><a href="fryderyk.html">Fryderyk</a><a href="gabriel.html">Gabriel</a><a href="grzegorz.html">Grzegorz</a><a href="gustaw.html">Gustaw</a><a href="henryk.html">Henryk</a><a href="hieronim.html">Hieronim</a><a href="hubert.html">Hubert</a><a href="ignacy.html">Ignacy</a><a href="igor.html">Igor</a><a href="ireneusz.html">Ireneusz</a><a href="iwo.html">Iwo</a><a href="jacek.html">Jacek</a><a href="jakub.html">Jakub</a><a href="jan.html">Jan</a><a href="janusz.html">Janusz</a><a href="jaroslaw.html">Jarosław</a><a href="jeremi.html">Jeremi</a><a href="jerzy.html">Jerzy</a><a href="jozef.html">Józef</a><a href="julian.html">Julian</a><a href="juliusz.html">Juliusz</a><a href="kacper.html">Kacper</a><a href="kajetan.html">Kajetan</a><a href="kamil.html">Kamil</a><a href="karol.html">Karol</a><a href="kazimierz.html">Kazimierz</a><a href="konrad.html">Konrad</a><a href="kornel.html">Kornel</a><a href="krystian.html">Krystian</a><a href="krzysztof.html">Krzysztof</a><a href="ksawery.html">Ksawery</a><a href="lech.html">Lech</a><a href="leon.html">Leon</a><a href="leonard.html">Leonard</a><a href="leszek.html">Leszek</a><a href="lucjan.html">Lucjan</a><a href="ludwik.html">Ludwik</a><a href="lukasz.html">Łukasz</a><a href="maciej.html">Maciej</a><a href="maksymilian.html">Maksymilian</a><a href="marcel.html">Marcel</a><a href="marcin.html">Marcin</a><a href="marek.html">Marek</a><a href="marian.html">Marian</a><a href="mariusz.html">Mariusz</a><a href="mateusz.html">Mateusz</a><a href="michal.html">Michał</a><a href="mieczyslaw.html">Mieczysław</a><a href="mikolaj.html">Mikołaj</a><a href="milosz.html">Miłosz</a><a href="miroslaw.html">Mirosław</a><a href="natan.html">Natan</a><a href="nataniel.html">Nataniel</a><a href="nikodem.html">Nikodem</a><a href="norbert.html">Norbert</a><a href="olaf.html">Olaf</a><a href="oliwier.html">Oliwier</a><a href="oskar.html">Oskar</a><a href="patryk.html">Patryk</a><a href="pawel.html">Paweł</a><a href="piotr.html">Piotr</a><a href="przemyslaw.html">Przemysław</a><a href="radoslaw.html">Radosław</a><a href="rafal.html">Rafał</a><a href="remigiusz.html">Remigiusz</a><a href="robert.html">Robert</a><a href="roman.html">Roman</a><a href="ryszard.html">Ryszard</a><a href="sebastian.html">Sebastian</a><a href="seweryn.html">Seweryn</a><a href="slawomir.html">Sławomir</a><a href="stanislaw.html">Stanisław</a><a href="stefan.html">Stefan</a><a href="sylwester.html">Sylwester</a><a href="szczepan.html">Szczepan</a><a href="szymon.html">Szymon</a><a href="tadeusz.html">Tadeusz</a><a href="teodor.html">Teodor</a><a href="tobiasz.html">Tobiasz</a><a href="tomasz.html">Tomasz</a><a href="tymon.html">Tymon</a><a href="tymoteusz.html">Tymoteusz</a><a href="waclaw.html">Wacław</a><a href="waldemar.html">Waldemar</a><a href="walenty.html">Walenty</a><a href="wawrzyniec.html">Wawrzyniec</a><a href="wieslaw.html">Wiesław</a><a href="wiktor.html">Wiktor</a><a href="wincenty.html">Wincenty</a><a href="witold.html">Witold</a><a href="wladyslaw.html">Władysław</a><a href="wojciech.html">Wojciech</a><a href="zbigniew.html">Zbigniew</a><a href="zdzislaw.html">Zdzisław</a><a href="zenon.html">Zenon</a><a href="zygmunt.html">Zygmunt</a></p></div>
+</details>
+</main>
+<footer>Pochodzenie i daty imienin: tradycja i językoznawstwo. Opisy autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a></footer>
+<script src="dane.js?v=1"></script>
+<script src="silnik.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

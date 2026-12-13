@@ -103,7 +103,7 @@ ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).re
 ${tresc}
 </main>
 <footer><p>Horoskop oparty na rzeczywistych pozycjach planet w ${ROK} roku, policzonych biblioteką Astronomy Engine. Wszystkie opisy są autorskie. Horoskop służy refleksji i rozrywce, nie zastępuje porady lekarza, prawnika ani doradcy finansowego.</p>
-<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a></p></footer>
+<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a></p></footer>
 </body>
 </html>
 `;

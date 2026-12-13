@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imiennik: znaczenie imion, imieniny i liczba imienia</title>
+<meta name="description" content="Wpisz imię, zdrobnienie albo datę i od razu zobacz: co znaczy imię, skąd pochodzi, kiedy są imieniny, charakter, zdrobnienia, numerologia i gotowe życzenia imieninowe.">
+<link rel="canonical" href="https://platform.expert/imiona/">
+<meta property="og:title" content="Co znaczy Twoje imię i kiedy są imieniny?">
+<meta property="og:description" content="Wpisz imię albo datę. Znaczenie, pochodzenie, imieniny, charakter i liczba imienia od razu.">
+<meta name="theme-color" content="#0d1028">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Imiennik</a>
+{{NAV}}</div></header>
+<main>
+<section class="hero">
+<h1>Co znaczy Twoje imię?</h1>
+<p class="lead">Wpisz imię, zdrobnienie albo datę. Znaczenie, imieniny i liczba imienia pojawią się od razu.</p>
+<form class="szukaj" id="form" action="./" role="search" autocomplete="off">
+<div class="sbox"><input id="q" name="q" type="text" placeholder="np. Zosia, Kuba albo 15 maja" aria-label="Imię, zdrobnienie albo data" maxlength="40" autocapitalize="words" spellcheck="false" autofocus>
+<button type="button" id="czysc" class="hidden" aria-label="Wyczyść"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="submit" class="go" aria-label="Pokaż"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+<div class="podp hidden" id="podp" role="listbox"></div>
+</form>
+<div class="chips" id="chips"></div>
+<div class="dzis" id="dzis"></div>
+</section>
+<div id="wynik" aria-live="polite"></div>
+<section class="bliscy hidden" id="bliscy"><h2>Imieniny bliskich</h2><p class="mut small">Zapisane tylko w tej przeglądarce. Najbliższe na górze.</p><div class="lista" id="bliscyLista"></div><button type="button" class="ics" id="ics">Dodaj do kalendarza w telefonie (.ics)</button></section>
+<div class="info">
+<section><h2>Co tu znajdziesz?</h2><p>Przy każdym imieniu: znaczenie i pochodzenie, daty imienin z odliczaniem do najbliższych, charakter, miłość i talenty, zdrobnienia, odpowiedniki w innych językach, liczbę imienia z numerologii i gotowe życzenia do skopiowania.</p></section>
+<section><h2>Jak szukać?</h2><p>Pisz bez polskich liter i bez obaw o literówki: „malgosia”, „katazyna” czy „Kuba” też zadziałają. Wpisz datę („6 grudnia”, „24.12”, „jutro”), a zobaczysz, kto obchodzi imieniny.</p></section>
+<section><h2>Skąd te opisy?</h2><p>Pochodzenie imion i daty imienin to fakty z tradycji i językoznawstwa. Opisy charakteru są autorskie i mają charakter rozrywkowy: to podpowiedź, nie wyrocznia.</p></section>
+</div>
+<details class="wszystkie"><summary>Wszystkie imiona ({{ILE}})</summary>
+{{WSZYSTKIE}}
+</details>
+</main>
+{{STOPKA}}
+<script src="dane.js?v={{V}}"></script>
+<script src="silnik.js?v={{V}}"></script>
+<script src="app.js?v={{V}}"></script>
+</body>
+</html>
