@@ -1,0 +1,43 @@
+// Pieniądze i praca. Treści autorskie serwisu.
+S('Pieniądze','pieniadze','pieniadz,pieniadze,pieniedzy,pieniedz,kasa,kasy,kase,banknot,gotowk,forsa,forsy,zlotych,euro,dolar',
+'Ludowy sennik mówi przewrotnie: znalezione pieniądze to wydatki, papierowe pieniądze zysk, a monety drobne kłopoty. Dawanie pieniędzy wróży hojność losu.',
+'Pieniądze to poczucie wartości, bezpieczeństwo i energia, którą wymieniamy ze światem.',
+'Pieniądze w dłoni z radością to rosnąca pewność siebie i powodzenie.',
+'Brak pieniędzy lub ich utrata to obawa o bezpieczeństwo lub poczucie, że brakuje ci poczucia własnej wartości.',
+'Na ile cenisz siebie we własnych oczach?',
+'Znalezienie pieniędzy|niespodziewana szansa;Zgubienie pieniędzy|lęk przed stratą;Liczenie pieniędzy|kontrola, ostrożność;Pożyczanie|zależność lub zaufanie');
+S('Monety','pieniadze','monet,moneta,monety,grosz,groszy,bilon',
+'Monety wróżyły drobne zmartwienia i plotki, złote monety zysk.',
+'Monety to drobne sprawy, które się sumują, i wartość czasem niedoceniana.',
+'Błyszczące monety to drobne radości.',
+'Rozsypane monety to rozproszenie i drobne straty.',
+'Co drobnego składa się na coś dużego?',
+'');
+S('Złoto','pieniadze','zlot,zloto,zlota,zlote,zlotem,zlotych sztab,sztab',
+'Złoto wróżyło bogactwo, ale też zazdrość. Znalezienie złota zysk, zgubienie stratę.',
+'Złoto to najwyższa wartość, sukces i coś, co w sobie cenimy.',
+'Złoto w rękach to uznanie i sukces.',
+'Fałszywe złoto to rozczarowanie.',
+'Co jest twoim złotem?',
+'');
+S('Portfel','pieniadze','portfel,portfela,portmonetk,sakiewk',
+'Pełny portfel wróżył dostatek, pusty lub zgubiony kłopot.',
+'Portfel to tożsamość, bezpieczeństwo i zasoby.',
+'Pełen portfel to poczucie bezpieczeństwa.',
+'Kradzież portfela to naruszenie tożsamości.',
+'Co cię zabezpiecza?',
+'');
+S('Wygrana i loteria','pieniadze','wygr,wygral,wygrala,wygrana,wygrane,lotto,totolot,loteri,los na loterii,kumulacj,zdrapk,kasyno',
+'Wygrana we śnie wróżyła ostrożność, bo łatwy zysk na jawie bywa złudny, ale też wiarę w szczęście.',
+'Wygrana to marzenie o zmianie losu bez wysiłku lub potrzeba uznania.',
+'Radość z wygranej to optymizm i otwartość na szczęście.',
+'Przegrana to lęk przed ryzykiem.',
+'Na co stawiasz, gdy nie ma w tobie strachu?',
+'');
+S('Bank i dług','pieniadze','bank,banku,bankiem,kredyt,dlug,dlugu,dlugi,pozycz,pozyczk,rachunk,rachunek,komornik',
+'Bank zapowiadał troskę o finanse, dług ostrożność w wydatkach.',
+'Dług to zobowiązania, także emocjonalne, i poczucie winy.',
+'Spłacony dług to ulga.',
+'Rosnący dług to przytłaczające zobowiązania.',
+'Komu coś zawdzięczasz, a kto zawdzięcza coś tobie?',
+'');
