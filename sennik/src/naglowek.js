@@ -27,3 +27,15 @@ function S(n, k, r, t, p, j, l, q, w) {
     w: w ? w.split(';').map(function (x) { return x.split('|'); }) : []
   });
 }
+// Szczegółowe znaczenia hasła w grupach (od najczęstszych do bardziej szczegółowych).
+function W(id, grupa, s) {
+  var h = window.SENNIK.hasla.filter(function (x) { return x.id === id; })[0];
+  if (!h) throw new Error('W: nie ma hasła ' + id);
+  if (!h.g) { h.g = []; h.w = []; }
+  var lista = s.split(';').map(function (x) { return x.split('|'); });
+  h.g.push([grupa, lista]);
+  h.w = h.w.concat(lista.map(function (x) { return [x[0], x[1], grupa]; }));
+}
+function domknij() {
+  window.SENNIK.hasla.forEach(function (h) { if (!h.g) h.g = h.w.length ? [['Najczęściej', h.w]] : []; });
+}

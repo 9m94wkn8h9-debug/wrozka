@@ -27,6 +27,18 @@ function S(n, k, r, t, p, j, l, q, w) {
     w: w ? w.split(';').map(function (x) { return x.split('|'); }) : []
   });
 }
+// Szczegółowe znaczenia hasła w grupach (od najczęstszych do bardziej szczegółowych).
+function W(id, grupa, s) {
+  var h = window.SENNIK.hasla.filter(function (x) { return x.id === id; })[0];
+  if (!h) throw new Error('W: nie ma hasła ' + id);
+  if (!h.g) { h.g = []; h.w = []; }
+  var lista = s.split(';').map(function (x) { return x.split('|'); });
+  h.g.push([grupa, lista]);
+  h.w = h.w.concat(lista.map(function (x) { return [x[0], x[1], grupa]; }));
+}
+function domknij() {
+  window.SENNIK.hasla.forEach(function (h) { if (!h.g) h.g = h.w.length ? [['Najczęściej', h.w]] : []; });
+}
 
 // Sny typowe: najczęstsze scenariusze. Treści autorskie serwisu.
 S('Spadanie','sny','spad,spadl,spadn,upad,upadl,upadn,leci w dol,przepasc,przepasci',
@@ -1450,3 +1462,268 @@ S('Liczby','kolory','liczb,liczba,cyfr,numer,numery',
 'Liczby, które się mieszają, to chaos myśli.',
 'Co ta liczba ci przypomina?',
 '');
+
+// Szczegółowe znaczenia: sny typowe. Kolejność: od najczęstszych do bardziej szczegółowych.
+W('spadanie','Najczęściej','Spadanie w przepaść|nagła utrata kontroli nad ważną sprawą;Spadanie bez końca|długotrwała niepewność, brak oparcia;Szarpnięcie i przebudzenie|zmęczenie ciała, napięcie dnia;Spadanie z łóżka|lęk przed utratą bezpieczeństwa w domu');
+W('spadanie','Skąd spadasz','Z wysokiego budynku|obawa o stanowisko lub prestiż;Z drabiny|zbyt szybki awans, chwiejne podstawy;Ze schodów|cofnięcie się w sprawach, drobna porażka;Z dachu|ryzyko, podejmowane bez zabezpieczenia;Z góry lub skały|ambicje przerastają siły;Z mostu|niepewność w okresie przejściowym;Z konia|utrata kontroli nad własną energią;Z samolotu|zawiedzione wielkie plany');
+W('spadanie','Gdzie lądujesz','Miękkie lądowanie|sprawa skończy się lepiej, niż się boisz;Lądowanie w wodzie|uczucia przyjmą cię łagodnie;Upadek na ziemię z bólem|bolesna lekcja, która cię wzmocni;Spadanie w ciemność|lęk przed nieznanym;Upadek zamienia się w lot|kryzys zmieni się w szansę');
+W('spadanie','Kto spada','Spada dziecko|troska o kogoś bezbronnego;Spada partner|obawa o związek;Ktoś cię popycha|czujesz, że ktoś działa na twoją szkodę;Ratujesz spadającego|chcesz kogoś ochronić przed błędem');
+W('latanie','Najczęściej','Lot wysoko nad ziemią|duże ambicje i przypływ odwagi;Lot nisko nad ziemią|powolny, ale pewny postęp;Unoszenie się w powietrzu|lekkość, odpoczynek od trosk;Nie można wystartować|coś blokuje twój rozwój');
+W('latanie','Jak lecisz','Lot jak ptak, z rękami|wolność i radość życia;Lot z trudem|wysiłek wbrew przeciwnościom;Lot bez kontroli|sprawy wymykają się z rąk;Lot z kimś za rękę|wspólny plan z bliską osobą;Lot i nagły upadek|ostrożnie z nadmiernym optymizmem');
+W('latanie','Nad czym','Nad miastem|szerszy ogląd spraw codziennych;Nad wodą lub morzem|uczucia pod kontrolą;Nad lasem|odkrywanie głębi siebie;Nad domem rodzinnym|tęsknota lub spojrzenie na rodzinę z dystansu;W kosmos lub do gwiazd|wielkie marzenia');
+W('ucieczka-i-poscig','Najczęściej','Ucieczka przed kimś|unikasz rozmowy lub decyzji;Nogi jak z waty|bezradność wobec problemu;Udana ucieczka|sprawa przestanie cię gnębić;Ukrywanie się|potrzeba odpoczynku od presji');
+W('ucieczka-i-poscig','Kto goni','Goni cię nieznajomy|nieznana część ciebie domaga się uwagi;Goni cię zwierzę|tłumione instynkty lub złość;Goni cię policja|poczucie winy;Goni cię potwór|lęk, któremu nadajesz zbyt wielką moc;Goni cię ktoś bliski|konflikt w rodzinie lub związku;Goni cię były partner|przeszłość, której nie zamknięto');
+W('ucieczka-i-poscig','Jak się kończy','Ktoś cię dogania|sprawa, której nie unikniesz;Odwracasz się i stajesz do walki|odzyskujesz siłę;Ty kogoś gonisz|pogoń za celem albo osobą, która się oddala;Uciekasz z kimś|wspólna troska z bliskim');
+W('wypadajace-zeby','Najczęściej','Wypada jeden ząb|jedna konkretna strata lub zmiana;Wypadają wszystkie zęby|wielkie przeciążenie, lęk o wizerunek;Ząb wypada bez krwi|ludowo: wieść o dalszym krewnym;Ząb wypada z krwią|ludowo: troska o kogoś bliskiego');
+W('wypadajace-zeby','Jak wypadają','Kruszące się zęby|wyczerpanie i napięcie;Zęby w dłoni|chęć zachowania tego, co się kończy;Wypluwanie zębów|słowa, których żałujesz;Ząb chwiejący się|niepewna sytuacja, decyzja w zawieszeniu;Wyrywanie zęba|świadome, bolesne rozstanie');
+W('wypadajace-zeby','Które zęby','Przednie zęby|obawa o wygląd i ocenę innych;Trzonowce|troska o podstawy bytu;Mleczny ząb|koniec etapu, dojrzewanie;Odrasta nowy ząb|odnowa po stracie');
+W('nagosc-w-miejscu-publicznym','Najczęściej','Nikt nie zwraca uwagi|obawy są przesadzone;Wszyscy patrzą|lęk przed oceną;Wszyscy się śmieją|obawa przed kompromitacją;Szukasz ubrania|próba odzyskania kontroli nad wizerunkiem');
+W('nagosc-w-miejscu-publicznym','Gdzie','W pracy|poczucie nieprzygotowania zawodowego;W szkole|stare kompleksy;Na ulicy|otwartość, która cię przeraża;Na plaży bez wstydu|swoboda i akceptacja siebie;W kościele|poczucie winy lub szczerość wobec siebie');
+W('egzamin','Najczęściej','Egzamin zdany|uznanie i gotowość na próbę;Egzamin oblany|perfekcjonizm i lęk przed oceną;Pusta kartka|obawa, że czegoś nie umiesz;Spóźnienie na egzamin|obawa, że okazja ucieknie');
+W('egzamin','Szczegóły','Matura jako dorosły|niedokończona sprawa z przeszłości;Egzamin z nieznanego przedmiotu|zaskoczenie nowym wyzwaniem;Brak długopisu|brak narzędzi do działania;Ściąganie|wątpliwość, czy wystarczysz sam sobie;Egzamin na prawo jazdy|chęć samodzielności;Pomylona sala|zagubienie w kierunku');
+W('spoznienie','Najczęściej','Spóźnienie na pociąg lub autobus|obawa przed utratą szansy;Spóźnienie do pracy|przeciążenie obowiązkami;Spóźnienie na ślub|wątpliwości co do zobowiązania;Spóźnienie na samolot|odkładane marzenie');
+W('spoznienie','Szczegóły','Zegar biegnie za szybko|zmęczenie, życie w pędzie;Nie można się ubrać|przeszkody we własnych nawykach;Ktoś cię zatrzymuje|inni zabierają ci czas;Zdążasz w ostatniej chwili|poradzisz sobie mimo stresu');
+W('zgubienie-drogi','Najczęściej','Błądzenie po obcym mieście|nowy etap bez mapy;Zgubienie w znanym miejscu|codzienność przestała być oczywista;Pytanie o drogę|gotowość do przyjęcia pomocy;Labirynt|złożona sytuacja wymagająca cierpliwości');
+W('zgubienie-drogi','Szczegóły','Zgubienie w lesie|zagubienie w uczuciach;Ślepy zaułek|decyzja prowadząca donikąd;Znalezienie drogi do domu|powrót do siebie;Mapa, która nie działa|stare sposoby zawodzą');
+W('paraliz-senny','Najczęściej','Nie można się ruszyć|ciało jeszcze śpi, umysł już czuwa;Nie można krzyczeć|tłumione słowa;Ucisk na piersi|ludowo: zmora, dziś zmęczenie;Postać przy łóżku|lęk przybiera kształt');
+W('sen-powtarzajacy-sie','Najczęściej','Ten sam dom|sprawa rodzinna lub tożsamość;Ten sam człowiek|niezamknięta relacja;Ten sam koszmar|nierozwiązany lęk;Sen kończy się coraz lepiej|postęp w sprawie');
+W('swiadomy-sen','Najczęściej','Latanie w świadomym śnie|poczucie wolności;Zmienianie snu|sprawczość na jawie;Nie można się obudzić|zmęczenie, warto skupić się na oddechu');
+W('koszmar','Najczęściej','Potwór|lęk, któremu nadajesz zbyt wielką moc;Potwór o znajomej twarzy|konflikt z bliską osobą;Potwór pod łóżkiem|ukryty niepokój w domu;Pokonanie potwora|odzyskanie siły;Koszmar z dzieciństwa|stare lęki wróciły przy nowej sytuacji;Krzyk przy przebudzeniu|silne napięcie');
+
+// Szczegółowe znaczenia: zwierzęta.
+W('kot','Najczęściej','Kot łasi się do ciebie|ktoś zabiega o twoje względy, sprawdź intencje;Kot drapie|kłótnia z kimś bliskim lub obmowa;Kot syczy|ukryta złość, twoja lub cudza;Kot ucieka|intryga sama się rozwieje;Kot mruczy na kolanach|potrzeba czułości i odpoczynku');
+W('kot','Jaki był','Czarny kot|przesąd, który w tobie straszy, albo silna intuicja;Biały kot|złudnie miła sytuacja, przyjrzyj się szczegółom;Rudy kot|figlarna, zmysłowa energia, flirt;Szary kot|sprawa niejasna, trudno ją rozgryźć;Pręgowany kot|zmienny nastrój kogoś w otoczeniu;Chudy kot|zaniedbana potrzeba, także twoja;Gruby kot|wygoda, która rozleniwia;Ranny kot|zraniona kobieca strona lub krzywda bliskiej osoby');
+W('kot','Ile i skąd','Kocięta|drobne sprawy wymagające czułości;Wiele kotów|wiele drobnych intryg lub plotek;Kot w domu|sprawa rodzinna, czasem nieszczera osoba blisko;Obcy kot w domu|ktoś nowy wchodzi w twoje sprawy;Własny kot|troska o bezpieczeństwo bliskich');
+W('kot','Co się stało','Kot gryzie|zdrada drobna, ale bolesna;Martwy kot|koniec zależności lub intrygi;Zabicie kota|ludowo: pokonanie wroga, ale też poczucie winy;Karmienie kota|dbasz o relację, która tego potrzebuje;Kot przynosi mysz|ktoś chce się wykazać przed tobą;Kot rodzi kocięta|płodny czas dla pomysłów');
+W('pies','Najczęściej','Pies łasi się|wierny przyjaciel lub sprzymierzeniec;Pies szczeka|kłótnia albo ostrzeżenie;Pies gryzie|zdrada lub zranienie przez kogoś bliskiego;Pies goni|tłumiona złość albo lęk przed konfrontacją;Pies broni cię|lojalność, na którą możesz liczyć');
+W('pies','Jaki był','Czarny pies|smutek lub lęk, który się przyczepił;Biały pies|szczera przyjaźń, dobry znak;Brązowy pies|codzienna, stała przyjaźń;Duży pies|silny opiekun lub silny przeciwnik;Mały piesek|drobna radość, czasem drobna złośliwość;Wściekły pies|niekontrolowana złość w otoczeniu;Chory pies|przyjaźń wymaga troski;Bezpański pies|samotność, poczucie porzucenia');
+W('pies','Co robił','Pies gryzie w rękę|zawód w pracy lub od kogoś, komu pomagasz;Pies gryzie w nogę|przeszkoda w drodze do celu;Pies wyje|smutna wieść lub tęsknota;Pies merda ogonem|dobre wieści;Pies kopie dół|ktoś szuka twoich tajemnic;Psy się gryzą|kłótnia w otoczeniu');
+W('pies','Ty i pies','Głaskanie psa|troska o przyjaźń;Karmienie psa|lojalność zostanie odwzajemniona;Spacer z psem|wierność sobie i swoim nawykom;Zgubiony pies|lęk przed utratą przyjaciela;Szczeniak w prezencie|nowa przyjaźń, świeże uczucie;Własny pies, którego już nie ma|tęsknota i wdzięczność;Martwy pies|koniec przyjaźni lub dawnego oparcia');
+W('kon','Najczęściej','Jazda konno|panujesz nad swoją siłą i sprawami;Koń w galopie|szybkie zmiany;Upadek z konia|utrata kontroli nad sprawą;Koń ponosi|energia, która wymknęła się spod kontroli;Koń kopie|bolesny cios od kogoś silnego');
+W('kon','Jaki był','Biały koń|dobra nowina, czysta intencja;Czarny koń|tajemnica, niespodziewany zwycięzca;Gniady lub brązowy koń|stabilna praca, pewny zysk;Siwy koń|mądrość i dojrzałość;Źrebak|młodzieńcza energia, nowy początek;Chudy koń|przepracowanie;Piękny, zadbany koń|powodzenie i godność;Skrzydlaty koń|natchnienie, twórczy wzlot');
+W('kon','Co się działo','Koń ciągnie wóz|ciężka, ale owocna praca;Koń pasie się|spokój i odpoczynek;Konie w stadzie|wspólnota, rodzina;Karmienie konia|inwestujesz w swoją siłę;Podkowa|szczęście;Martwy koń|koniec pewnego wysiłku');
+W('waz','Najczęściej','Ukąszenie węża|zranienie słowem lub zdradą;Zabicie węża|pokonanie lęku lub przeciwnika;Wąż atakuje|zagrożenie, które czujesz, ale którego nie nazywasz;Wąż ucieka|niebezpieczeństwo minie;Wąż zrzuca skórę|odnowa i przemiana');
+W('waz','Jaki był','Czarny wąż|ukryty lęk, smutek;Zielony wąż|zazdrość lub uzdrowienie, zależnie od nastroju snu;Żółty wąż|fałsz ukryty pod uprzejmością;Czerwony wąż|namiętność, gniew;Biały wąż|mądrość i oczyszczenie;Złoty wąż|zysk, ale ostrożnie;Wielki wąż|przytłaczająca sprawa;Mały wąż|drobna złośliwość;Jadowity wąż|osoba toksyczna w otoczeniu;Martwy wąż|koniec zagrożenia');
+W('waz','Gdzie i jak','Wąż w domu|napięcie w rodzinie;Wąż w łóżku|kłopot w związku, zazdrość;Wąż w wodzie|uczucia, które cię niepokoją;Wąż na drzewie|pokusa;Wiele węży|przytłaczające obawy;Wąż owinięty wokół ciała|relacja, która dusi;Wąż gryzie w rękę|krzywda od kogoś, komu pomagasz;Wąż gryzie w nogę|przeszkoda w drodze;Trzymanie węża w rękach|panujesz nad lękiem');
+W('pajak','Najczęściej','Pająk spuszcza się z sufitu|ludowo: list lub pieniądze;Pająk tka sieć|cierpliwa, owocna praca;Zabicie pająka|ludowo: strata, dziś pozbycie się natręctwa;Lęk przed pająkiem|sytuacja, która cię oplata');
+W('pajak','Jaki był','Duży pająk|silna, kontrolująca osoba;Mały pająk|drobne sprawy, które się mnożą;Czarny pająk|niepokój, ktoś knuje;Włochaty pająk, tarantula|przerażająca, ale niegroźna sprawa;Wiele pająków|natłok drobnych zmartwień');
+W('pajak','Gdzie','Pająk na ciele|natrętna myśl;Pająk we włosach|ktoś miesza ci w głowie;Pająk w łóżku|zazdrość w związku;Pajęczyna w domu|zaniedbane sprawy;Wpadnięcie w pajęczynę|zależność, z której trudno się wyplątać;Pajęczyna z rosą|piękno w cierpliwości');
+W('mysz','Najczęściej','Mysz w domu|drobne zmartwienia, które gryzą po cichu;Wiele myszy|drobiazgi urosły w kłopot;Mysz ucieka|kłopot sam minie;Złapanie myszy|rozwiązanie drobnej sprawy;Biała mysz|nieśmiała, ale życzliwa osoba;Mysz w jedzeniu|ktoś podbiera twoje zasoby');
+W('szczur','Najczęściej','Szczur atakuje|ktoś cię wykorzystuje lub obgaduje;Szczur ucieka|nieuczciwy człowiek odejdzie;Zabicie szczura|wygrana z nieuczciwością;Biały szczur|zaskakujący sojusznik;Wiele szczurów|poczucie zagrożenia z wielu stron;Szczur w domu|nieszczerość wśród bliskich;Szczur gryzie|zdrada');
+W('ryba','Najczęściej','Złapanie dużej ryby|sukces, dobra wiadomość, często o dziecku;Ryba się wymyka|zaprzepaszczona szansa;Śnięta ryba|rozczarowanie;Łowienie ryb|cierpliwe zabieganie o cel;Jedzenie ryby|przyswojenie nowej wiedzy');
+W('ryba','Jaka była','Złota rybka|spełnienie życzenia;Karp|świąteczny dostatek;Szczupak|ktoś drapieżny w interesach;Wiele ryb w wodzie|obfitość pomysłów;Ryba w akwarium|uczucia zamknięte w ciasnej przestrzeni;Ryba bez wody|nie na swoim miejscu;Smażona ryba|owoc pracy do skosztowania;Ryba w rękach kobiety|ludowo: zapowiedź ciąży w otoczeniu');
+W('ptak','Najczęściej','Śpiewające ptaki|dobre wieści i lekkość;Ptak wlatuje do domu|nowina;Ptak w klatce|poczucie uwięzienia;Ranny ptak|zranione marzenia;Martwy ptak|porzucony plan;Gniazdo|dom i rodzina');
+W('ptak','Szczegóły','Gniazdo z jajkami|nowe sprawy w rodzinie;Karmienie ptaków|hojność wróci;Wypuszczenie ptaka|uwolnienie się od ograniczeń;Stado ptaków|zmiana, wiele wiadomości;Ptak dziobie|przykre słowa;Kolorowy ptak|radość, wyjątkowa osoba');
+W('golab','Najczęściej','Biały gołąb|pojednanie, czysta intencja;Para gołębi|udany związek;Gołąb pocztowy|wiadomość od ukochanej osoby;Spłoszone gołębie|kruchy spokój;Karmienie gołębi|hojność i spokój ducha');
+W('kruk-i-wrona','Najczęściej','Kruk kracze nad domem|ludowo: smutna wieść;Stado wron|plotki i obawy;Kruk mówi|mądrość z trudnego doświadczenia;Kruk siada na ramieniu|przemiana pod opieką;Odpędzanie wron|odsuwasz złe myśli');
+W('sowa','Najczęściej','Sowa patrzy na ciebie|zaufaj wiedzy, którą masz;Pohukiwanie w nocy|niepokój, bezsenne myśli;Biała sowa|mądra rada;Sowa w locie|intuicja w działaniu');
+W('orzel','Najczęściej','Szybujący orzeł|wzlot i spełnienie ambicji;Ranny orzeł|urażona duma;Orzeł atakuje|ktoś silniejszy zagraża twojej pozycji;Orzeł w gnieździe|bezpieczna pozycja');
+W('bocian','Najczęściej','Bocian na dachu|szczęście i spokój w domu;Bocian w gnieździe|rodzinne szczęście;Bocian przylatuje|nowina, często o dziecku;Bocian odlatuje|pożegnanie z ważnym etapem;Wiele bocianów|radosne wydarzenia');
+W('kura-i-kogut','Najczęściej','Kogut pieje|czas się obudzić i działać;Kura wysiaduje jaja|cierpliwość się opłaci;Kurczęta|drobne nowe sprawy;Kury gdaczą|plotki sąsiedzkie;Zbieranie jajek od kur|drobny zysk;Kogut walczy|rywalizacja i zarozumiałość');
+W('krowa','Najczęściej','Dojenie krowy|korzyść z cierpliwej pracy;Tłusta krowa|dobre lata, dostatek;Chuda krowa|wyczerpanie zasobów;Krowa z cielęciem|macierzyństwo, troska;Krowa goni|nadmiar obowiązków;Stado krów|stabilność i obfitość');
+W('byk','Najczęściej','Szarżujący byk|gniew, swój lub cudzy;Spokojny byk|siła pod kontrolą;Ujarzmienie byka|pokonanie silnego przeciwnika;Czarny byk|upór, który szkodzi;Byk na pastwisku|stabilność');
+W('swinia','Najczęściej','Świnie w zagrodzie|ludowo: zysk i obfitość;Tłusta świnia|dobre interesy;Prosięta|drobne zyski;Brudna świnia|wstyd lub nieczyste sprawy;Karmienie świń|inwestycja, która się zwróci;Świnia ucieka|okazja może przepaść');
+W('owca-i-baran','Najczęściej','Białe owce na pastwisku|spokój i dostatek;Zagubiona owca|poczucie odosobnienia;Strzyżenie owiec|zysk z pracy;Czarna owca|ktoś odstaje od rodziny, może ty;Baran bodzie|upór w sporze;Jagnię|łagodne uczucie');
+W('koza','Najczęściej','Koza wspina się|wytrwałe pięcie się w górę;Kozioł bodzie|konflikt z kimś upartym;Dojenie kozy|drobny, pewny zysk;Biała koza|przekora, ale przyjazna');
+W('wilk','Najczęściej','Wilk atakuje|zagrożenie ze strony kogoś drapieżnego;Wilk przyjazny|zaufanie instynktowi;Wycie wilka|samotność, tęsknota;Wataha|wspólnota lub presja grupy;Biały wilk|opiekun, przewodnik;Czarny wilk|lęk i ukryta agresja;Ucieczka przed wilkiem|wyjście z kłopotów');
+W('niedzwiedz','Najczęściej','Atak niedźwiedzia|przytłaczająca siła;Spokojny niedźwiedź|potrzeba odpoczynku;Niedźwiedzica z młodymi|opiekuńczość, nie zbliżaj się do cudzych spraw;Biały niedźwiedź|chłód uczuć;Niedźwiedź śpi|regeneracja, zimowy odpoczynek');
+W('lis','Najczęściej','Lis kradnie|ktoś chce cię przechytrzyć;Lis bawi się|zręczność w trudnej sprawie;Rudy lis w lesie|spryt, który warto w sobie obudzić;Złapanie lisa|zdemaskowanie oszusta');
+W('lew-i-tygrys','Najczęściej','Lew u twego boku|odwaga i przywództwo;Lew atakuje|ktoś dominuje;Ryk lwa|ważna wiadomość lub rozkaz;Tygrys w klatce|opanowana namiętność;Tygrys atakuje|gniew lub niebezpieczeństwo;Lwica z młodymi|ochrona bliskich');
+W('slon','Najczęściej','Spokojny słoń|stabilizacja i mądre decyzje;Rozzłoszczony słoń|stłumiona złość;Jazda na słoniu|poparcie wpływowych ludzi;Słoniątko|delikatny, ale trwały początek;Biały słoń|rzadkie szczęście');
+W('malpa','Najczęściej','Wesoła małpa|zabawa i luz;Małpa przedrzeźnia|ktoś cię kopiuje;Małpa kradnie|pochlebca z ukrytym celem;Goryl|silna, prymitywna emocja');
+W('zajac-i-krolik','Najczęściej','Biały królik|płodność, szczęście w rodzinie;Wiele królików|obfitość, nowe pomysły;Uciekający zając|lęk i unikanie;Królik w kapeluszu|niespodzianka;Zając przebiega drogę|ludowo: zmiana planów');
+W('jez','Najczęściej','Przyjazny jeż|ktoś szorstki okaże się dobry;Ukłucie jeża|drażliwość;Jeż zwinięty w kulkę|obrona, wycofanie;Jeż w ogrodzie|drobna ochrona domu');
+W('motyl','Najczęściej','Kolorowy motyl|radosna zmiana;Motyl siada na tobie|dobre wieści;Złapanie motyla|ulotne szczęście;Biały motyl|niewinność, wiadomość od bliskiego;Ćma w świetle|zauroczenie, które może sparzyć;Gąsienica|początek przemiany');
+W('pszczola-i-osa','Najczęściej','Pracujące pszczoły|owocna praca zespołowa;Użądlenie|przykre słowo lub zazdrość;Ul pełen miodu|dobrobyt z wytrwałej pracy;Rój|natłok spraw;Osa atakuje|złośliwość;Szerszeń|zagrożenie, którego nie lekceważ;Trzmiel|łagodna pracowitość');
+W('owady-i-robaki','Najczęściej','Robaki w jedzeniu|coś cię niepokoi i budzi wstręt;Robaki na ciele|natrętne myśli;Wszy we włosach|ludowo: pieniądze;Muchy|natrętni ludzie;Karaluchy|problem trudny do wyplenienia;Kleszcz|ktoś żeruje na twojej energii;Komary|drobne irytacje;Pozbycie się robaków|uwolnienie od zmartwień');
+W('zaba','Najczęściej','Żaba w czystym stawie|odnowa;Rechot żab|plotki;Ropucha|coś odpychającego, ale ważnego;Pocałowanie żaby|przemiana, ukryta wartość w kimś;Skacząca żaba|nagła zmiana');
+W('zolw','Najczęściej','Idący żółw|wytrwałość, która wygra;Żółw w skorupie|wycofanie;Żółw w wodzie|spokój emocji;Wielki żółw|długie życie, mądrość');
+W('krokodyl','Najczęściej','Krokodyl na brzegu|zagrożenie pod kontrolą;Atak krokodyla|coś może cię nagle pochłonąć;Krokodyl w wodzie|ukryte niebezpieczeństwo w uczuciach;Ucieczka przed krokodylem|wyjście z opresji');
+W('delfin-i-wieloryb','Najczęściej','Pływanie z delfinami|radość i harmonia;Delfin ratuje|pomoc w trudnej sprawie;Wieloryb|głębokie uczucia, wielka sprawa;Rekin krąży|wrogość blisko;Atak rekina|agresja, nagłe zagrożenie');
+W('labedz','Najczęściej','Para łabędzi|trwałe uczucie;Biały łabędź|elegancja, czysta miłość;Czarny łabędź|niespodziewane zdarzenie;Łabędź na jeziorze|spokój i godność');
+
+// Szczegółowe znaczenia: ludzie i relacje.
+W('matka','Najczęściej','Uśmiechnięta matka|bezpieczeństwo i wsparcie;Rozmowa z matką|potrzebujesz rady;Kłótnia z matką|potrzeba niezależności;Matka płacze|poczucie winy lub troska o nią;Przytulanie matki|tęsknota za opieką');
+W('matka','Szczegóły','Zmarła matka we śnie|tęsknota, ludowo błogosławieństwo lub ostrzeżenie;Matka chora|lęk o bliskich;Matka młoda|wspomnienia z dzieciństwa;Matka gniewna|niespełnione oczekiwania;Matka daje prezent|wsparcie w ważnej sprawie;Śmierć matki we śnie|zmiana w relacji, nie przepowiednia;Matka w ciąży|nowe sprawy w rodzinie');
+W('ojciec','Najczęściej','Rozmowa z ojcem|dojrzałość w decyzjach;Surowy ojciec|wewnętrzny krytyk;Kłótnia z ojcem|bunt wobec autorytetu;Ojciec pomaga|wsparcie w sprawach materialnych;Ojciec płacze|odsłonięta wrażliwość');
+W('ojciec','Szczegóły','Zmarły ojciec|potrzeba wsparcia lub zamknięcie dawnej sprawy;Ojciec chory|lęk o oparcie;Ojciec odchodzi|samodzielność, która przeraża;Ojciec daje pieniądze|pomoc w finansach');
+W('dziecko','Najczęściej','Roześmiane dziecko|udany początek i radość;Płaczące dziecko|zaniedbana potrzeba;Zagubione dziecko|utracona część siebie;Dziecko na rękach|troska o coś kruchego;Cudze dziecko|nowy projekt lub obowiązek');
+W('dziecko','Jakie było','Chłopiec|energia, nowe działanie;Dziewczynka|wrażliwość, delikatny plan;Chore dziecko|projekt wymaga troski;Brudne dziecko|zaniedbanie siebie;Dziecko mówiące jak dorosły|mądrość intuicji;Własne dziecko jako małe|tęsknota za dawnym czasem');
+W('dziecko','Co się działo','Dziecko w niebezpieczeństwie|naturalny lęk rodzica, nie przepowiednia;Ratowanie dziecka|ochrona tego, co ważne;Zabawa z dzieckiem|radość i spontaniczność;Karmienie dziecka|pielęgnujesz plan;Dziecko tonie|lęk o bliskich;Dziecko upada|obawa o czyjś rozwój');
+W('niemowle','Najczęściej','Spokojne niemowlę|pomyślny początek;Płaczące niemowlę|niezaspokojona potrzeba;Zapomniane niemowlę|coś ważnego nie jest pielęgnowane;Karmienie niemowlęcia|troska o nowe;Niemowlę mówi|zaskakująca intuicja;Niemowlę na rękach obcej osoby|ktoś przejmuje twój projekt');
+W('babcia-i-dziadek','Najczęściej','Rozmowa z babcią|rada i wsparcie;Babcia gotuje|ciepło rodzinnego domu;Zmarła babcia|tęsknota, ludowo czuwanie nad rodziną;Zmarły dziadek|wspomnienie, rada z przeszłości;Smutni dziadkowie|zaniedbana tradycja rodzinna;Dziadkowie młodzi|odkrywanie rodzinnej historii');
+W('brat-i-siostra','Najczęściej','Zgoda z rodzeństwem|wsparcie i solidarność;Kłótnia z bratem lub siostrą|stara rywalizacja;Brat pomaga|silne oparcie;Siostra płacze|troska o bliską osobę;Rodzeństwo w dzieciństwie|tęsknota za dawną bliskością');
+W('byly-partner','Najczęściej','Powrót do byłego|tęsknota za dawnym poczuciem, nie zawsze za osobą;Rozmowa z byłym|potrzeba domknięcia;Kłótnia z byłym|niewypowiedziane słowa;Były przeprasza|pragnienie uznania krzywdy;Były z nową osobą|pożegnanie');
+W('byly-partner','Szczegóły','Pocałunek z byłym|wspomnienie bliskości, niekoniecznie chęć powrotu;Ślub z byłym|tęsknota za dawną wersją siebie;Były ignoruje|potrzeba spokoju;Były w ciąży lub z dzieckiem|jego życie toczy się dalej, twoje też;Były na pogrzebie|ostateczne zamknięcie;Były ucieka|przeszłość już cię nie trzyma');
+W('partner-i-ukochana-osoba','Najczęściej','Czułość z partnerem|bliskość i zaufanie;Partner odchodzi|lęk przed odrzuceniem;Partner zdradza|lęk przed utratą, nie przepowiednia;Kłótnia z partnerem|niewypowiedziane pretensje;Ślub z partnerem|chęć głębszego zobowiązania');
+W('partner-i-ukochana-osoba','Szczegóły','Partner obcy, inny niż zwykle|zmiana w związku;Partner umiera|koniec pewnego etapu związku;Partner płacze|jego wrażliwość lub twoja troska;Nowa miłość|otwartość na uczucie;Partner się śmieje|lekkość w relacji');
+W('nieznajomy','Najczęściej','Życzliwy nieznajomy|pomoc z niespodziewanej strony;Groźny nieznajomy|lęk przed nieznanym;Nieznajomy mężczyzna|działanie, siła;Nieznajoma kobieta|intuicja, uczucia;Zakochanie w nieznajomym|tęsknota za cechą, którą w nim widzisz;Nieznajomy w domu|nowa część ciebie wchodzi do życia');
+W('przyjaciel','Najczęściej','Wspólna zabawa|dobre relacje;Kłótnia z przyjacielem|przestroga przed pochopnym słowem;Zdrada przyjaciela|obawa przed rozczarowaniem;Przyjaciel z dawnych lat|tęsknota za młodością;Przyjaciel w kłopocie|troska o niego');
+W('szef-i-praca','Najczęściej','Pochwała od szefa|uznanie;Szef krzyczy|przeciążenie i lęk przed oceną;Zwolnienie przez szefa|niepewność, nie przepowiednia;Romans z szefem|chęć władzy lub uznania;Ty jesteś szefem|dojrzewasz do odpowiedzialności');
+W('nauczyciel-i-szkola','Najczęściej','Powrót do szkoły jako dorosły|niedokończona sprawa z przeszłości;Nieprzygotowanie do lekcji|obawa przed oceną;Dobry nauczyciel|mądry przewodnik w życiu;Kara w szkole|poczucie winy;Dawni koledzy z klasy|porównywanie się z innymi');
+W('lekarz','Najczęściej','Lekarz pomaga|uzdrowienie i rozwiązanie;Zła diagnoza|lęk, nie stan zdrowia;Dentysta|naprawa czegoś zaniedbanego;Pielęgniarka|potrzeba opieki;Operacja|radykalna zmiana');
+W('policja','Najczęściej','Pomoc policji|ochrona i porządek;Ucieczka przed policją|poczucie winy;Aresztowanie|ograniczenie, kara wymierzana sobie;Przesłuchanie|wewnętrzny rachunek sumienia;Mandat|drobna przestroga');
+W('zlodziej','Najczęściej','Kradzież portfela|obawa o bezpieczeństwo;Włamanie do domu|naruszenie granic;Złapanie złodzieja|odzyskanie kontroli;Ty kradniesz|brak czegoś, czego pragniesz;Kradzież auta|utrata niezależności;Kradzież biżuterii|lęk o wartość, uczucie');
+W('zmarly','Najczęściej','Zmarły uśmiechnięty|pocieszenie, ludowo pomyślność;Rozmowa ze zmarłym|potrzeba pożegnania;Zmarły coś daje|ludowo błogosławieństwo;Zmarły coś zabiera|ludowa przestroga, ostrożność;Zmarły smutny|żałoba potrzebuje czasu');
+W('zmarly','Szczegóły','Zmarły żyje we śnie|tęsknota;Zmarły woła cię|ludowo: nie idź, przestroga przed ryzykiem;Zmarły przytula|ukojenie;Zmarły prosi o modlitwę|pamięć i wdzięczność;Zmarły w trumnie|domknięcie żałoby;Zmarły je|ludowo: zmiana pogody lub dostatek');
+W('ksiadz','Najczęściej','Błogosławieństwo księdza|spokój sumienia;Spowiedź|potrzeba wyznania;Zakonnica|czystość intencji, wyrzeczenie;Papież|wielki autorytet, ważna decyzja');
+W('tesciowa','Najczęściej','Zgoda z teściową|harmonia w rodzinie;Kłótnia z teściową|potrzeba granic;Teściowa w twoim domu|ktoś wchodzi w twoje sprawy;Teściowa pomaga|wsparcie rodziny partnera');
+W('znana-osoba','Najczęściej','Rozmowa z gwiazdą|rosnąca pewność siebie;Romans ze sławną osobą|pragnienie uznania;Król lub królowa|władza nad własnym życiem;Księżniczka|marzenia, delikatność;Ignorowanie przez sławę|poczucie bycia niedocenionym;Prezydent|autorytet, decyzja z góry');
+
+// Szczegółowe znaczenia: ciało i zdrowie.
+W('zeby','Najczęściej','Wypadające zęby|lęk o wizerunek lub bliskich;Ból zęba|drobny, uporczywy problem;Białe, zdrowe zęby|pomyślność i pewność siebie;Zepsute zęby|zaniedbana sprawa;Mycie zębów|dbanie o wizerunek');
+W('zeby','Szczegóły','Krzywe zęby|kompleksy;Złoty ząb|zysk, choć nie bez kosztu;Sztuczna szczęka|udawana pewność;Dziura w zębie|luka, którą trzeba wypełnić;Aparat na zębach|korekta w życiu;Krew z dziąseł|wyczerpanie;Ostre kły|agresja lub obrona');
+W('wlosy','Najczęściej','Obcinanie włosów|odcięcie się od przeszłości;Wypadanie włosów|utrata energii, stres;Długie, piękne włosy|siła i atrakcyjność;Czesanie włosów|porządkowanie myśli;Siwe włosy|mądrość lub lęk przed upływem czasu');
+W('wlosy','Szczegóły','Farbowanie włosów|zmiana wizerunku;Rude włosy|namiętność;Blond włosy|lekkość, beztroska;Czarne włosy|tajemnica, siła;Splątane włosy|zamęt w myślach;Warkocz|łączenie spraw, tradycja;Łysienie|obawa o siłę;Włosy w jedzeniu|coś psuje przyjemność;Ktoś obcina ci włosy|ktoś ogranicza twoją siłę');
+W('krew','Najczęściej','Krew z rany|emocjonalne zranienie;Krew z nosa|przejściowy kłopot;Krew na rękach|poczucie winy;Krew na ubraniu|kłopot, który widać;Dużo krwi|wyczerpanie lub silne przeżycie');
+W('krew','Szczegóły','Krew w wodzie|niepokój w uczuciach;Krwawienie u kobiety|cykl, przemiana;Picie krwi|czerpanie cudzej energii;Oddawanie krwi|poświęcenie, hojność;Cudza krew|konflikt w rodzinie lub z krewnymi');
+W('ciaza','Najczęściej','Radosna ciąża|dojrzewanie dobrego planu;Ciąża z lękiem|obawa przed odpowiedzialnością;Pozytywny test ciążowy|nowa szansa;Nieplanowana ciąża|zaskakujący obrót spraw;Ciąża bliskiej osoby|zmiana w jej życiu');
+W('ciaza','Szczegóły','Ciąża mężczyzny|nowy projekt;Ciąża bliźniacza|podwójne wyzwanie lub korzyść;Duży brzuch ciążowy|plan blisko realizacji;Utrata ciąży|lęk przed porażką projektu;Ciąża byłej partnerki|zamknięty rozdział;Ciąża w starszym wieku|późne, ale szczęśliwe spełnienie');
+W('porod','Najczęściej','Szczęśliwy poród|sukces po wysiłku;Trudny poród|zmiana z oporem;Poród bliźniąt|podwójna radość;Poród w nieoczekiwanym miejscu|zaskakujący finał sprawy;Przyjmowanie porodu|pomagasz komuś w przemianie');
+W('nogi-i-stopy','Najczęściej','Lekki krok|postęp;Złamana noga|zatrzymanie planów;Ranna stopa|przeszkoda w drodze;Bose stopy|prostota, bliskość natury;Mycie nóg|pokora i oczyszczenie;Nogi jak z waty|lęk przed działaniem;Brudne stopy|zmęczenie drogą');
+W('rece-i-dlonie','Najczęściej','Splecione dłonie|bliskość i współpraca;Związane ręce|bezsilność;Mycie rąk|chęć zdjęcia odpowiedzialności;Brudne ręce|nieczysta sprawa;Ranna ręka|trudność w działaniu;Uścisk dłoni|zgoda;Obcięty palec|strata lub zerwanie;Długie paznokcie|ostrożność wobec ludzi;Połamane paznokcie|drobne niepowodzenia');
+W('oczy','Najczęściej','Jasne spojrzenie|zrozumienie;Ślepota|coś przed tobą umyka;Ból oczu|nie chcesz czegoś widzieć;Niebieskie oczy|szczerość;Czarne oczy|tajemnica;Trzecie oko|intuicja;Łzawiące oczy|smutek do wypłakania');
+W('brzuch','Najczęściej','Ból brzucha|coś, czego nie możesz przetrawić;Duży brzuch|dostatek;Płaski brzuch|kontrola, dyscyplina;Rana na brzuchu|zranione poczucie bezpieczeństwa');
+W('choroba','Najczęściej','Wyzdrowienie|koniec trudnego etapu;Ciężka choroba|lęk i potrzeba odpoczynku;Gorączka|silne emocje;Szpital|potrzeba opieki;Choroba bliskiej osoby|lęk o nią;Odwiedziny w szpitalu|troska o innych');
+W('rana','Najczęściej','Gojąca się rana|przeszłość przestaje boleć;Krwawiąca rana|świeże zranienie;Blizna|doświadczenie, które zostawiło ślad;Opatrywanie rany|troska o siebie;Rana zadana nożem|zdrada');
+W('smierc-wlasna','Najczęściej','Spokojna śmierć|odnowa;Obserwowanie własnego pogrzebu|koniec starego etapu;Śmierć i powrót do życia|odrodzenie;Ktoś cię zabija|czujesz się stłamszony;Śmierć w wypadku|nagła zmiana');
+W('lustro-i-odbicie','Najczęściej','Ładne odbicie|akceptacja siebie;Obce odbicie|kryzys tożsamości;Stłuczone lustro|rozbity obraz siebie;Brak odbicia|poczucie bycia niewidzialnym;Starsze odbicie|lęk przed upływem czasu;Ktoś za tobą w lustrze|przeszłość, która ci towarzyszy');
+W('pocalunek','Najczęściej','Pocałunek z ukochaną osobą|bliskość;Pocałunek z nieznajomym|nowa cecha w tobie;Pocałunek z byłym|wspomnienie;Pocałunek z przyjacielem|ciepło przyjaźni, niekoniecznie romans;Niechciany pocałunek|przekroczone granice;Pocałunek w czoło|opieka i szacunek;Pocałunek w rękę|uznanie');
+W('intymnosc','Najczęściej','Z partnerem|potrzeba bliskości;Z nieznajomym|odkrywanie nowej strony siebie;Z byłym|tęsknota za dawnym czasem;Z kimś znajomym|podziw dla jego cech;Z poczuciem winy|konflikt pragnień i zasad');
+
+// Szczegółowe znaczenia: dom i przedmioty.
+W('dom','Najczęściej','Nowy dom|nowy etap, inna wersja ciebie;Stary dom|wspomnienia i przyzwyczajenia;Dom z dzieciństwa|korzenie, tęsknota;Walący się dom|kłopot w rodzinie lub wyczerpanie;Remont domu|praca nad sobą;Przeprowadzka|duża zmiana życiowa');
+W('dom','Jaki był','Duży dom|rosnące możliwości;Mały domek|skromne, ale bezpieczne życie;Pusty dom|samotność;Ciemny dom|smutek, lęk;Jasny dom|spokój ducha;Brudny dom|zaniedbane sprawy;Dom w ogniu|silne emocje w rodzinie;Zalany dom|przytłoczenie uczuciami;Nieznane pokoje w domu|odkrywanie nowych możliwości');
+W('dom','Co się działo','Budowanie domu|tworzysz trwałe podstawy;Sprzątanie domu|porządek w myślach;Włamanie do domu|naruszenie granic;Kupno domu|stabilizacja;Sprzedaż domu|rozstanie z dawnym życiem;Zgubienie się we własnym domu|niepewność, kim jesteś');
+W('drzwi','Najczęściej','Otwierające się drzwi|nowa szansa;Zamknięte drzwi|bariera lub odrzucenie;Pukanie do drzwi|wiadomość lub odwiedziny;Drzwi bez klamki|sytuacja bez wyjścia;Wiele drzwi|wybór');
+W('drzwi','Szczegóły','Wyważone drzwi|ktoś narusza twoje granice;Zamykanie drzwi na klucz|potrzeba ochrony;Drzwi otwarte na oścież|gościnność lub nieostrożność;Złote drzwi|wyjątkowa okazja;Drzwi do piwnicy|zejście w głąb siebie;Brama|ważne przejście w życiu');
+W('okno','Najczęściej','Szerokie okno z widokiem|jasna wizja przyszłości;Stłuczona szyba|naruszone poczucie bezpieczeństwa;Brudne okno|zamglone spojrzenie;Mycie okien|klarowanie spraw;Wyglądanie przez okno|czekanie;Ktoś zagląda przez okno|ktoś interesuje się twoim życiem');
+W('klucz','Najczęściej','Znaleziony klucz|rozwiązanie problemu;Zgubiony klucz|brak dostępu do czegoś ważnego;Pęk kluczy|wiele możliwości;Złoty klucz|wyjątkowa szansa;Złamany klucz|niewłaściwa metoda;Klucz nie pasuje|szukasz rozwiązania w złym miejscu');
+W('schody','Najczęściej','Wchodzenie po schodach|rozwój i ambicje;Schodzenie po schodach|powrót do podstaw lub spadek;Niekończące się schody|wysiłek bez widocznego efektu;Upadek ze schodów|drobna porażka;Kręte schody|okrężna droga do celu;Zepsute schody|niepewne podstawy');
+W('winda','Najczęściej','Winda w górę|awans;Winda w dół|zejście w głąb lub spadek;Zacięta winda|zastój;Spadająca winda|utrata kontroli;Winda pełna ludzi|presja otoczenia');
+W('lozko','Najczęściej','Czysta pościel|spokój i odpoczynek;Brudna pościel|kłopot w intymności;Puste łóżko|samotność;Obcy w łóżku|zmiana w związku;Łóżko pełne ludzi|brak prywatności;Słanie łóżka|porządkowanie życia osobistego');
+W('toaleta-i-lazienka','Najczęściej','Szukanie toalety|brak czasu i miejsca dla siebie;Brudna toaleta|wstyd, nieprzyjemna sprawa;Toaleta bez drzwi|brak prywatności;Zatkana toaleta|tłumione emocje;Kąpiel w wannie|odprężenie;Prysznic|szybkie oczyszczenie');
+W('odchody','Najczęściej','Wdepnięcie w odchody|niespodziewany zysk;Ubrudzenie się|ludowo większe pieniądze;Odchody w domu|kłopot w rodzinie, ale z zyskiem;Sprzątanie odchodów|porządkowanie trudnej sprawy;Odchody zwierząt|drobny dochód;Odchody dziecka|troska, która przyniesie radość');
+W('piwnica-i-strych','Najczęściej','Ciemna piwnica|lęki zepchnięte na dno;Zejście do piwnicy|zgłębianie siebie;Skarb na strychu|odzyskane talenty;Zagracony strych|nadmiar wspomnień;Zalana piwnica|emocje, których nie widać');
+W('kuchnia','Najczęściej','Gotowanie dla bliskich|troska i wspólnota;Przypalone jedzenie|pośpiech;Brudna kuchnia|zaniedbanie siebie;Pełna lodówka|dostatek;Pusta lodówka|poczucie braku;Pieczenie w piekarniku|cierpliwe dojrzewanie planu');
+W('telefon','Najczęściej','Telefon od bliskiej osoby|wiadomość;Nie można się dodzwonić|poczucie odcięcia;Zgubiony telefon|lęk przed utratą kontaktu;Rozbity ekran|zakłócone porozumienie;Telefon od zmarłego|tęsknota;Nieodebrane połączenie|przegapiona okazja');
+W('list','Najczęściej','Wesoły list|dobre wieści;Nieotwarty list|odkładana sprawa;List miłosny|uczucie;List z urzędu|obowiązek;Pisanie listu|potrzeba wypowiedzenia się;Spalony list|zerwanie z przeszłością');
+W('ksiazka','Najczęściej','Czytanie z przyjemnością|rozwój;Niezrozumiała książka|zagubienie;Stara księga|mądrość przodków;Pisanie książki|chęć opowiedzenia swojej historii;Biblioteka|zasób wiedzy, który masz');
+W('zegar','Najczęściej','Zegar wybija godzinę|właściwy moment;Zatrzymany zegar|zastój;Zegarek na ręce|kontrola czasu;Zgubiony zegarek|chaos w planach;Zegar biegnie wstecz|tęsknota za przeszłością;Zegar w prezencie|ludowo zła wróżba, dziś przypomnienie o czasie');
+W('swieca','Najczęściej','Jasny płomień|nadzieja;Zgasła świeca|wyczerpanie;Zapalanie świecy|modlitwa, intencja;Wiele świec|święto lub pamięć;Znicz na grobie|pamięć o bliskich');
+W('noz-i-bron','Najczęściej','Atak nożem|zdrada;Nóż w kuchni|zdecydowanie;Trzymasz broń|potrzeba obrony;Strzelanina|gwałtowna zmiana;Postrzał|nagłe zranienie;Miecz|siła i honor');
+W('prezent','Najczęściej','Radosny prezent|docenienie;Niechciany prezent|zobowiązanie;Dawanie prezentu|hojność;Pusty prezent|rozczarowanie;Prezent od zmarłego|błogosławieństwo');
+
+// Szczegółowe znaczenia: natura i pogoda.
+W('ogien','Najczęściej','Pożar domu|silne emocje w rodzinie lub wielka przemiana;Ognisko|wspólnota i rozmowa;Ogień w piecu lub kominku|ciepło domu i miłość;Gaszenie ognia|tłumienie emocji lub opanowanie kryzysu;Poparzenie|nauczka po pochopnym działaniu');
+W('ogien','Szczegóły','Pożar lasu|niszczące emocje;Pożar w pracy|konflikt zawodowy;Płonące ubranie|wstyd lub namiętność;Ucieczka przed ogniem|unikanie silnych uczuć;Ogień bez dymu|czysta pasja;Gęsty dym|zamęt;Rozpalanie ognia|rozpoczynanie czegoś z zapałem;Popiół|koniec sprawy, nowy początek');
+W('deszcz','Najczęściej','Ciepły deszcz|oczyszczenie i wzrost;Ulewa|łzy lub nagłe zmartwienie;Moknięcie|poddanie się emocjom;Deszcz ze słońcem|radość po smutku;Deszcz za oknem|spokojny smutek');
+W('burza-i-piorun','Najczęściej','Burza z daleka|oczyszczenie atmosfery;Burza nad głową|narastający konflikt;Piorun uderza w dom|nagła zmiana w rodzinie;Piorun uderza w ciebie|olśnienie lub szok;Grzmot|ostrzeżenie;Ukrywanie się przed burzą|unikanie konfrontacji');
+W('snieg','Najczęściej','Świeży biały śnieg|czysty początek;Zamieć|chłód i izolacja;Lepienie bałwana|radość dziecka w tobie;Topniejący śnieg|odwilż w relacji;Śnieg latem|zaskoczenie;Brudny śnieg|rozczarowanie');
+W('lod','Najczęściej','Pękający lód|niepewny grunt;Jazda na łyżwach|umiejętność poruszania się w trudnej sytuacji;Wpadnięcie pod lód|nagłe zalanie emocjami;Lód w szklance|chłodny dystans;Sople|zamrożone łzy');
+W('slonce','Najczęściej','Jasne słońce|optymizm i powodzenie;Wschód słońca|nowy początek;Zachód słońca|zamknięcie;Zaćmienie|chwilowe zaciemnienie spraw;Upał|wyczerpanie lub namiętność;Dwa słońca|ważny wybór');
+W('ksiezyc','Najczęściej','Pełnia|spełnienie;Sierp|nowy początek;Czerwony księżyc|niepokój;Księżyc za chmurami|ukryte uczucia;Księżyc spada|koniec złudzeń;Księżyc w wodzie|marzenia, intuicja');
+W('gwiazdy','Najczęściej','Rozgwieżdżone niebo|nadzieja;Spadająca gwiazda|nagły dar;Zachmurzone niebo|brak kierunku;Jedna jasna gwiazda|przewodnik, cel;Gwiazdy spadają|zmiany na świecie lub w tobie');
+W('tecza','Najczęściej','Pełna tęcza|pomyślność;Znikająca tęcza|ulotna nadzieja;Podwójna tęcza|podwójne szczęście;Tęcza nad domem|zgoda w rodzinie');
+W('wiatr','Najczęściej','Łagodny wiatr|orzeźwienie;Huragan|chaos;Tornado|gwałtowna zmiana;Wiatr porywa rzeczy|utrata kontroli nad sprawami;Wiatr w żagle|pomyślny rozwój');
+W('trzesienie-ziemi','Najczęściej','Przetrwanie trzęsienia|odporność;Zawalony budynek|rozpad dawnego porządku;Pękająca ziemia|chwiejne podstawy;Ratowanie innych|ochrona bliskich w kryzysie');
+W('drzewo','Najczęściej','Zielone drzewo|zdrowie i rozwój;Uschnięte drzewo|wyczerpanie;Ścięte drzewo|utrata oparcia;Drzewo owocujące|zyski;Wspinanie na drzewo|ambicja;Korzenie|rodzina i przeszłość');
+W('drzewo','Szczegóły','Dąb|siła i trwałość;Brzoza|łagodność, smutek;Wierzba|płacz i elastyczność;Sosna lub świerk|wytrwałość;Choinka|rodzinne święto;Drzewo w kwiatach|nadzieja;Spadające liście|przemijanie;Upadek z drzewa|porażka ambicji');
+W('las','Najczęściej','Słoneczny las|odpoczynek;Ciemny las|zagubienie;Zgubienie w lesie|kłopot w uczuciach;Polana|chwila wytchnienia;Wyjście z lasu|koniec trudności;Zbieranie w lesie|czerpanie z natury');
+W('kwiaty','Najczęściej','Bukiet kwiatów|miłość i docenienie;Zwiędłe kwiaty|przemijające uczucia;Sadzenie kwiatów|nowe uczucie;Zrywanie kwiatów|szczęście, które trzeba uchwycić;Kwiaty na grobie|pamięć');
+W('kwiaty','Jakie','Czerwona róża|miłość i namiętność;Biała róża|czyste uczucie;Żółte kwiaty|radość lub zazdrość;Lilia|niewinność, smutek;Tulipan|nowa miłość;Mak|sen, zapomnienie;Słonecznik|radość, wierność;Stokrotka|prostota;Fiołki|skromność');
+W('gory','Najczęściej','Zdobyty szczyt|spełnienie ambicji;Wspinaczka|wysiłek;Upadek z góry|przeszkoda przerasta;Widok z góry|szeroka perspektywa;Ośnieżone szczyty|chłodny cel;Urwisko|ryzyko');
+W('trawa-i-laka','Najczęściej','Zielona trawa|zdrowie;Kwitnąca łąka|szczęście;Wyschnięta trawa|zmęczenie;Koszenie trawy|zbieranie plonów;Leżenie na trawie|odpoczynek;Dojrzałe zboże|urodzaj');
+W('owoce','Najczęściej','Słodkie, dojrzałe owoce|nagroda za trud;Zgniłe owoce|zmarnowana szansa;Zrywanie owoców|zbieranie plonów;Kwaśne owoce|przykrość');
+W('owoce','Jakie','Jabłko|pokusa, wiedza, zdrowie;Gruszka|łagodny zysk;Śliwki|przemijająca radość;Wiśnie i czereśnie|flirt;Truskawki|miłość i przyjemność;Maliny|słodka nagroda;Winogrona|obfitość;Cytryna|zazdrość;Pomarańcza|energia, radość;Banan|witalność;Arbuz|płodność, lato');
+W('grzyby','Najczęściej','Pełen kosz grzybów|obfitość;Muchomor|fałszywy przyjaciel;Zbieranie grzybów|cierpliwość nagrodzona;Jedzenie grzybów|ryzyko;Borowik|szczęście');
+W('kamien','Najczęściej','Kamień w bucie|drobny ciężar;Kamień na sercu|zmartwienie;Rzucanie kamieniami|złość;Kamień szlachetny|cenny dar;Ściana z kamienia|przeszkoda');
+W('bloto','Najczęściej','Grzęźnięcie w bagnie|stagnacja;Wyjście z błota|oczyszczenie;Ubłocone ubranie|plotki;Brudne ręce od błota|nieprzyjemna praca, która się opłaci');
+W('piasek-i-pustynia','Najczęściej','Ciepły piasek na plaży|odpoczynek;Pustynia bez końca|osamotnienie;Klepsydra|upływ czasu;Ruchome piaski|niepewny grunt;Oaza|ulga po trudnym czasie');
+
+// Szczegółowe znaczenia: woda.
+W('woda','Najczęściej','Czysta woda|zdrowie i spokój;Mętna woda|niepokój i chaos emocji;Picie wody|odnowa;Woda w domu|emocje zalewające życie rodzinne;Rozlana woda|ludowo łzy');
+W('woda','Szczegóły','Zimna woda|otrzeźwienie;Ciepła woda|ukojenie;Wrząca woda|wzburzone emocje;Wodospad|uwolnienie uczuć;Chodzenie po wodzie|wiara w siebie;Brudna woda w kranie|zatrute relacje;Woda z sufitu|kłopot, który przecieka;Studnia|głębokie źródło sił');
+W('morze-i-ocean','Najczęściej','Spokojne morze|wewnętrzny spokój;Wzburzone morze|przeciwności;Wielka fala|przytłaczająca zmiana;Tsunami|emocje grożące zalaniem;Plaża|odpoczynek;Kąpiel w morzu|oczyszczenie');
+W('rzeka','Najczęściej','Czysta rzeka|powodzenie;Przeprawa przez rzekę|zmiana etapu;Wezbrana rzeka|zmiany, które porywają;Wpadnięcie do rzeki|nagłe emocje;Most nad rzeką|pomoc w przejściu;Wyschnięta rzeka|wyczerpanie uczuć');
+W('jezioro-i-staw','Najczęściej','Czyste jezioro|spokój ducha;Ciemne jezioro|ukryte emocje;Kąpiel w jeziorze|odnowa;Zamarznięte jezioro|zamrożone uczucia;Łódka na jeziorze|spokojny czas');
+W('powodz','Najczęściej','Opadająca woda|koniec trudnego okresu;Zalany dom|przytłoczenie;Ucieczka przed powodzią|unikanie emocji;Ratowanie z powodzi|pomoc bliskim w kryzysie;Powódź w mieście|zbiorowy niepokój');
+W('toniecie','Najczęściej','Uratowanie się z wody|siła, by wyjść z trudności;Tonięcie bez ratunku|wyczerpanie;Ratujesz tonącego|troska o bliskich;Tonie dziecko|lęk o kogoś bezbronnego;Tonie partner|obawa o związek;Ktoś cię topi|czujesz się tłamszony');
+W('plywanie','Najczęściej','Swobodne pływanie|równowaga emocji;Pływanie z trudem|wysiłek, by utrzymać się na powierzchni;Basen|emocje w bezpiecznym miejscu;Nurkowanie|zaglądanie w głąb siebie;Pływanie pod prąd|walka z okolicznościami');
+W('kapiel','Najczęściej','Ciepła kąpiel|ulga i odnowa;Kąpiel w brudnej wodzie|nie można się oczyścić;Kąpiel z kimś|bliskość;Kąpiel w rzece|naturalne oczyszczenie;Kąpanie dziecka|troska o nowe');
+W('most','Najczęściej','Przejście przez most|udana zmiana;Zawalony most|zerwana relacja;Wąska kładka|ryzykowne przejście;Most nad przepaścią|odwaga w decyzji');
+W('statek-i-lodz','Najczęściej','Spokojny rejs|dobra passa;Tonący statek|zagrożony plan;Łódka bez wioseł|bezradność;Sterowanie łodzią|kontrola nad życiem;Statek w porcie|bezpieczna przystań;Jacht|luksus, przyjemność');
+
+// Szczegółowe znaczenia: jedzenie, miejsca, podróże, wydarzenia, pieniądze, sacrum, ubrania, kolory.
+W('jedzenie','Najczęściej','Smaczny posiłek z bliskimi|wspólnota;Głód|niezaspokojona potrzeba;Przejedzenie|nadmiar obowiązków;Uczta|świętowanie sukcesu;Zepsute jedzenie|rozczarowanie;Jedzenie w samotności|troski');
+W('chleb','Najczęściej','Świeży chleb|dostatek;Spleśniały chleb|obawa o byt;Pieczenie chleba|praca dla rodziny;Krojenie chleba|dzielenie się;Chleb upada na ziemię|ludowo strata, szacunek dla pracy');
+W('mieso','Najczęściej','Gotowane mięso|dostatek;Surowe mięso|surowe emocje;Krojenie mięsa|zdecydowanie;Zepsute mięso|zaniedbane zdrowie;Kiełbasa|drobna przyjemność');
+W('jajka','Najczęściej','Całe jajka|obietnica nowego;Stłuczone jajka|krucha nadzieja;Pisanki|radość i odrodzenie;Zgniłe jajko|zepsuta sprawa;Jajko z dwoma żółtkami|podwójna szansa;Zbieranie jajek|drobny zysk');
+W('ciasto-i-slodycze','Najczęściej','Tort urodzinowy|docenienie;Czekolada|potrzeba przyjemności;Pieczenie ciasta|troska o bliskich;Objadanie się słodyczami|szukanie pocieszenia;Lody|chwila beztroski;Cukierki|drobne pochlebstwa');
+W('alkohol','Najczęściej','Toast z bliskimi|świętowanie;Pijaństwo|ucieczka od problemu;Wino czerwone|namiętność;Szampan|sukces;Piwo|codzienny relaks;Pijany partner|utrata zaufania');
+W('mleko','Najczęściej','Picie mleka|opieka;Kwaśne mleko|rozczarowanie;Rozlane mleko|drobna strata;Ser|owoc cierpliwości;Masło|dostatek');
+W('kawa-i-herbata','Najczęściej','Wspólna kawa|dobra rozmowa;Wylana kawa|zakłócony spokój;Fusy|chęć poznania przyszłości;Gorąca herbata|ukojenie');
+W('warzywa','Najczęściej','Zbieranie warzyw|plony pracy;Zgniłe warzywa|zaniedbanie;Cebula|łzy, kolejne warstwy;Czosnek|ochrona;Ziemniaki|prosty dostatek;Ogórki|świeżość;Pomidory|miłość, zdrowie');
+W('cmentarz','Najczęściej','Spacer po cmentarzu|pogodzenie z przeszłością;Własny grób|koniec etapu;Świeży grób|niedawna strata;Zapalanie zniczy|pamięć;Kopanie grobu|zamykanie sprawy;Otwarty grób|niedokończona żałoba;Zgubienie się na cmentarzu|lęk przed przemijaniem');
+W('kosciol','Najczęściej','Jasny kościół|nadzieja;Zamknięty kościół|poczucie odrzucenia;Msza|wspólnota;Modlitwa w kościele|prośba o pomoc;Zrujnowany kościół|kryzys wiary');
+W('sklep-i-zakupy','Najczęściej','Udane zakupy|spełnione pragnienia;Brak pieniędzy przy kasie|poczucie niedostatku;Pusty sklep|niedostatek;Kolejka|cierpliwość;Targ|wymiana, ruch w interesach');
+W('hotel','Najczęściej','Luksusowy hotel|nagroda;Brak pokoju|nigdzie nie pasujesz;Zgubienie się w hotelu|tymczasowość męczy;Hotel nad morzem|potrzeba wakacji');
+W('wiezienie','Najczęściej','Uwolnienie|odzyskanie wolności;Bycie uwięzionym|zniewolenie przez obowiązki;Odwiedziny w więzieniu|troska o kogoś w trudzie;Ucieczka z więzienia|bunt');
+W('miasto-i-ulica','Najczęściej','Piękne miasto|otwartość na ludzi;Puste miasto|wyobcowanie;Nieznane miasto|nowe możliwości;Ruchliwa ulica|zgiełk spraw;Ciemna ulica|lęk');
+W('wies-i-ogrod','Najczęściej','Kwitnący ogród|rozwój i szczęście;Zarośnięty ogród|zaniedbane sprawy;Praca w ogrodzie|cierpliwa praca nad sobą;Sad|zbiory;Wieś z dzieciństwa|korzenie');
+W('labirynt-i-korytarz','Najczęściej','Światło w tunelu|nadzieja;Ciemny tunel|lęk;Długi korytarz|oczekiwanie;Wiele drzwi w korytarzu|wybór');
+W('praca-i-biuro','Najczęściej','Nowa praca|nowe możliwości;Zwolnienie|obawa, nie przepowiednia;Spóźnienie do pracy|przeciążenie;Awans|uznanie;Dawna praca|niedokończone sprawy;Kłótnia w pracy|napięcie w zespole');
+W('dom-rodzinny','Najczęściej','Ciepły dom rodzinny|zakorzenienie;Zniszczony dom dzieciństwa|rany z przeszłości;Obcy w domu rodzinnym|zmiany w rodzinie;Powrót do domu rodzinnego|tęsknota');
+W('samochod','Najczęściej','Pewna jazda|kontrola i postęp;Brak hamulców|pęd, którego nie da się zatrzymać;Jazda jako pasażer|oddanie decyzji innym;Nowe auto|nowy etap;Kradzież auta|utrata niezależności;Zepsute auto|przeszkoda;Nie można znaleźć auta na parkingu|zagubienie celu;Jazda tyłem|cofanie się');
+W('wypadek','Najczęściej','Wyjście bez szwanku|szczęście i ochrona;Wypadek bliskiej osoby|lęk o nią;Sprawca wypadku|poczucie winy;Wypadek na drodze|przestroga przed pośpiechem');
+W('pociag','Najczęściej','Wygodna podróż|płynny bieg spraw;Spóźnienie na pociąg|utracona okazja;Zły pociąg|błędny kierunek;Pociąg się wykoleja|plany zboczą z toru;Peron|czekanie na zmianę');
+W('samolot','Najczęściej','Spokojny lot|sukces;Katastrofa samolotu|lęk przed porażką;Spóźnienie na samolot|odkładane marzenie;Turbulencje|przejściowe kłopoty;Lotnisko|początek nowego');
+W('autobus','Najczęściej','Wygodna jazda|współpraca;Odjeżdżający autobus|stracona okazja;Zatłoczony autobus|presja grupy;Zły autobus|pomyłka w wyborze');
+W('rower','Najczęściej','Lekka jazda|harmonia;Upadek z roweru|utrata równowagi;Jazda pod górę|wysiłek;Kradzież roweru|utrata swobody');
+W('droga','Najczęściej','Prosta droga|pewność kierunku;Kręta droga|złożona sytuacja;Rozdroże|ważny wybór;Ślepa uliczka|utknięcie;Droga pod górę|wysiłek, który prowadzi do celu;Zablokowana droga|przeszkoda');
+W('podroz','Najczęściej','Przyjemna podróż|otwartość;Zgubiony bagaż|obawa przed zmianą;Podróż za granicę|nowe horyzonty;Podróż z bliskimi|wspólny cel;Podróż samotna|samodzielność');
+W('walizka-i-bagaz','Najczęściej','Spakowana walizka|gotowość do zmian;Za ciężki bagaż|przeszłość, która ciąży;Zgubiona walizka|zamęt;Pakowanie|przygotowanie');
+W('slub','Najczęściej','Własny ślub|ważna zmiana lub zobowiązanie;Cudzy ślub|radość i dobre wieści;Ślub z nieznajomym|połączenie z nową częścią siebie;Ślub z byłym|tęsknota za dawną wersją siebie;Ucieczka sprzed ołtarza|wątpliwości przed decyzją');
+W('slub','Szczegóły','Suknia ślubna|nowa rola;Zaręczyny|obietnica;Wesele|świętowanie, ludowo plotki;Odwołany ślub|zmiana planów;Ślub w czerni|smutek lub bunt;Obrączki|wierność;Panna młoda płacze|niepokój przed zmianą');
+W('pogrzeb','Najczęściej','Spokojny pogrzeb|zamknięcie rozdziału;Własny pogrzeb|lęk przed zapomnieniem lub koniec etapu;Pogrzeb bliskiej osoby|zmiana w relacji;Pusta trumna|lęk bez podstaw;Pogrzeb nieznajomego|koniec nawyku;Płacz na pogrzebie|uwolnienie żalu');
+W('smierc','Najczęściej','Spokojna śmierć|odnowa;Śmierć bliskiej osoby|zmiana w relacji lub lęk o nią;Morderstwo|gwałtowne odcięcie się;Ktoś cię zabija|stłamszenie;Śmierć zwierzęcia|koniec instynktownego nawyku');
+W('zdrada','Najczęściej','Partner zdradza|lęk przed utratą;Ty zdradzasz|poczucie winy lub tęsknota za nową energią;Zdrada przyjaciela|zawód;Przyłapanie na zdradzie|odkrycie prawdy');
+W('klotnia','Najczęściej','Kłótnia z partnerem|niewypowiedziane pretensje;Kłótnia z rodzicem|potrzeba niezależności;Kłótnia z obcym|wewnętrzny konflikt;Pogodzenie się|dojrzałe porozumienie;Krzyk bez głosu|stłumiona złość');
+W('bojka','Najczęściej','Wygrana walka|siła;Bycie bitym|bezbronność;Bicie kogoś|złość szukająca ujścia;Obrona kogoś|lojalność');
+W('placz','Najczęściej','Płacz z ulgą|oczyszczenie;Rozpaczliwy płacz|smutek wymaga uwagi;Ktoś płacze|empatia;Płacz dziecka|zaniedbana potrzeba');
+W('smiech-i-radosc','Najczęściej','Szczery śmiech|lekkość;Wyśmiewanie|lęk przed oceną;Śmiech z bliskimi|bliskość');
+W('taniec','Najczęściej','Lekki taniec|radość życia;Taniec z partnerem|harmonia w związku;Taniec z nieznajomym|nowa znajomość;Potykanie się w tańcu|brak zgrania;Bal|świętowanie');
+W('wojna','Najczęściej','Koniec wojny|wewnętrzny pokój;Ucieczka przed wojną|zagrożenie;Wybuch|nagłe uwolnienie emocji;Żołnierz|dyscyplina;Bombardowanie|przytłoczenie');
+W('rozwod-i-rozstanie','Najczęściej','Spokojne rozstanie|gotowość do zamknięcia;Bolesne rozstanie|lęk przed odrzuceniem;Rozwód rodziców|dawne rany;Własny rozwód|potrzeba zmiany w związku');
+W('urodziny-i-swieta','Najczęściej','Wigilia|rodzina i pojednanie;Własne urodziny|nowy etap;Nikt nie przyszedł|lęk przed samotnością;Wielkanoc|odrodzenie;Sylwester|zamknięcie roku, nowe plany');
+W('przeprowadzka','Najczęściej','Radosna przeprowadzka|gotowość na nowe;Chaotyczna przeprowadzka|lęk przed zmianą;Powrót do starego mieszkania|tęsknota');
+W('zgubienie-rzeczy','Najczęściej','Zgubiony portfel|tożsamość i bezpieczeństwo;Zgubione klucze|brak dostępu;Zgubiona obrączka|wątpliwości co do związku;Zgubione dziecko|troska;Odnalezienie|odzyskany spokój');
+W('pieniadze','Najczęściej','Znalezienie pieniędzy|niespodziewana szansa;Zgubienie pieniędzy|lęk przed stratą;Liczenie pieniędzy|kontrola;Dawanie pieniędzy|hojność losu;Pożyczanie|zależność lub zaufanie');
+W('pieniadze','Szczegóły','Banknoty|ludowo zysk;Dużo pieniędzy|poczucie mocy;Fałszywe pieniądze|złudzenie;Kradzież pieniędzy|wykorzystanie;Pieniądze od zmarłego|dziedzictwo, wsparcie');
+W('monety','Najczęściej','Błyszczące monety|drobne radości;Rozsypane monety|drobne straty;Złote monety|zysk;Zbieranie monet|cierpliwe oszczędzanie');
+W('zloto','Najczęściej','Znalezienie złota|zysk;Fałszywe złoto|rozczarowanie;Złoty łańcuch|więź lub zależność;Sztabki złota|stabilność');
+W('portfel','Najczęściej','Pełen portfel|bezpieczeństwo;Pusty portfel|niedostatek;Kradzież portfela|naruszenie tożsamości;Znaleziony cudzy portfel|uczciwość na próbie');
+W('wygrana-i-loteria','Najczęściej','Wygrana w lotto|marzenie o zmianie losu;Przegrana|lęk przed ryzykiem;Zdrapka|drobne szczęście;Kasyno|ryzyko');
+W('bank-i-dlug','Najczęściej','Spłacony dług|ulga;Rosnący dług|przytłaczające zobowiązania;Kredyt|zobowiązanie na lata;Komornik|lęk przed konsekwencjami');
+W('aniol','Najczęściej','Anioł obok|ochrona;Anioł mówi|ważna wiadomość;Anioł zasmucony|wyrzut sumienia;Skrzydła|wolność duchowa');
+W('diabel','Najczęściej','Pokonanie diabła|siła charakteru;Rozmowa z diabłem|walka z pokusą;Diabeł w domu|kłótnia;Pakt z diabłem|kompromis, którego żałujesz');
+W('bog-i-modlitwa','Najczęściej','Spokojna modlitwa|ukojenie;Modlitwa w rozpaczy|bezradność;Widzenie świętej postaci|łaska i ochrona;Różaniec|prośba o wsparcie');
+W('krzyz','Najczęściej','Krzyż w świetle|wiara;Ciężki krzyż|brzemię;Złoty krzyżyk|ochrona;Złamany krzyż|kryzys wiary');
+W('duch','Najczęściej','Przyjazny duch|pocieszenie;Straszący duch|lęk przed przeszłością;Duch bliskiej osoby|tęsknota;Nawiedzony dom|nierozwiązane sprawy rodzinne');
+W('czarownica-i-magia','Najczęściej','Dobra magia|wiara we własne moce;Klątwa|poczucie, że los nie sprzyja;Wróżka|ciekawość przyszłości;Czarownica|zawiść w otoczeniu;Zaklęcie|wpływ słów');
+W('ubranie','Najczęściej','Nowe ubranie|nowa rola;Podarte ubranie|zranione poczucie wartości;Za ciasne ubranie|rola, z której wyrastasz;Brudne ubranie|plotki;Przebieranie się|zmiana wizerunku;Cudze ubranie|życie cudzym życiem');
+W('suknia-i-sukienka','Najczęściej','Suknia ślubna|nowa rola;Czarna suknia|elegancja lub żałoba;Czerwona sukienka|namiętność;Podarta suknia|rozczarowanie;Przymierzanie sukni|wybór drogi');
+W('buty','Najczęściej','Nowe buty|nowa droga;Zgubione buty|dyskomfort sytuacji;Za ciasne buty|ograniczenie;Dziurawe buty|kłopot finansowy;Szpilki|pewność siebie;Bez butów|bezbronność');
+W('pierscionek-i-obraczka','Najczęściej','Otrzymanie pierścionka|obietnica;Zgubiona obrączka|obawa o związek;Pęknięty pierścionek|kryzys;Pierścionek z diamentem|trwałe uczucie;Zdejmowanie obrączki|chęć wolności');
+W('bizuteria','Najczęściej','Lśniące klejnoty|poczucie wartości;Zgubiona biżuteria|utracona okazja;Perły|łzy lub mądrość;Diament|niezniszczalna wartość;Naszyjnik|więź;Kolczyki|słuchanie rad');
+W('kapelusz-i-nakrycie-glowy','Najczęściej','Korona|sukces;Zgubiony kapelusz|utrata pozycji;Welon|tajemnica lub ślub;Czapka|ochrona myśli');
+W('torebka','Najczęściej','Pełna torebka|przygotowanie;Zgubiona torebka|obawa o tożsamość;Kradzież torebki|naruszenie prywatności');
+W('kolor-bialy','Najczęściej','Białe ubranie|czystość;Biały pokój|pustka lub spokój;Białe kwiaty|niewinność');
+W('kolor-czarny','Najczęściej','Czarne ubranie|żałoba lub elegancja;Czarne zwierzę|lęk, tajemnica;Czarny pokój|nieznane');
+W('kolor-czerwony','Najczęściej','Czerwone ubranie|namiętność;Czerwone niebo|ostrzeżenie;Czerwone kwiaty|miłość');
+W('kolor-zielony','Najczęściej','Zielone pole|nadzieja;Zielone ubranie|odnowa;Zielone światło|zgoda na działanie');
+W('kolor-niebieski','Najczęściej','Niebieskie niebo|spokój;Niebieska woda|harmonia;Niebieskie ubranie|zaufanie');
+W('kolor-zolty','Najczęściej','Żółte kwiaty|radość lub zazdrość;Żółte światło|ostrożność;Żółte ubranie|optymizm');
+W('liczby','Najczęściej','Liczba trzy|pełnia, rodzina;Liczba siedem|szczęście;Liczba trzynaście|przesąd lub przełom;Data|ważna rocznica;Liczby na tablicy|zadanie do rozwiązania');
+
+domknij();

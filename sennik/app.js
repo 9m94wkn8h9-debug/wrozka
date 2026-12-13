@@ -40,10 +40,10 @@ function analizuj(txt) {
 const STOP = new Set(['z','w','we','na','do','od','sie','ktos','cie','ty','twoj','twoja','przed','po','za','i','o','u','nad','pod','bez']);
 function warianty(h, toks) {
   return h.w.filter(([nazwa]) => {
-    const ws = norm(nazwa).split(/[^a-z0-9]+/).filter(x => x.length > 2 && !STOP.has(x));
-    if (ws.length < 2) return false;
-    return ws.every(x => { const p = x.slice(0, Math.max(3, Math.min(5, x.length - 2))); return toks.some(t => t.startsWith(p)); });
-  }).slice(0, 2);
+    const ws = norm(nazwa).split(/[^a-z0-9]+/).filter(x => x && !STOP.has(x));
+    if (!ws.length || ws.some(x => x.length < 3) || (ws.length === 1 && ws[0].length < 5)) return false;
+    return ws.every(x => { const p = x.slice(0, Math.max(3, Math.min(5, x.length - 2))); return toks.some(t => t.startsWith(p) || (p.length > 3 && t.includes(p))); });
+  }).sort((a, b) => b[0].length - a[0].length).slice(0, 3);
 }
 
 // ---------- nastrój, noc, księżyc, liczby ----------
@@ -128,7 +128,7 @@ function odczytaj(przyklad) {
     return `<article class="card"><div class="k">${esc(KAT[h.k][1])}</div><h3>${esc(h.n)}</h3>
       <p class="kto">W tradycji</p><p>${esc(h.t)}</p>
       <p class="kto">${lab}</p><p>${esc(tekst)}</p>
-      ${w.map(([a, b]) => `<p class="kto">Szczegół z twojego snu: ${esc(a.toLowerCase())}</p><p>${esc(b)}.</p>`).join('')}
+      ${w.map(([a, b, g]) => `<p class="kto">Szczegół z twojego snu: ${esc(a.toLowerCase())}</p><p>${esc(b)}.</p>`).join('')}
       <p class="zn">${esc(h.q)}</p><a href="#${h.id}">Całe hasło</a></article>`;
   }).join('');
   W.innerHTML = `
@@ -184,9 +184,9 @@ function pokazHaslo(h) {
   $('#pan').innerHTML = `<button class="x" type="button" aria-label="Zamknij" id="zamknij">×</button>
     <div class="mut">${esc(KAT[h.k][1])}</div><h2 id="h-n">${esc(h.n)}</h2>
     <section><h3>W tradycji ludowej</h3><p>${esc(h.t)}</p></section>
+    ${h.g.map(([g, l]) => `<section><h3>${g === 'Najczęściej' ? 'Najczęstsze sny o tym' : esc(g)}</h3><ul class="war">${l.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul></section>`).join('')}
     <section><h3>W psychologii snu</h3><p>${esc(h.p)}</p></section>
     <section class="duo"><div><h3>Gdy sen był przyjemny</h3><p>${esc(h.j)}</p></div><div><h3>Gdy sen budził niepokój</h3><p>${esc(h.l)}</p></div></section>
-    ${h.w.length ? `<section><h3>Szczegóły snu</h3><ul class="war">${h.w.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul></section>` : ''}
     <section><h3>Zapytaj siebie</h3><p class="pyt">${esc(h.q)}</p></section>
     <section><h3>Liczby</h3><div class="liczby">${nums.map(n => `<span>${n}</span>`).join('')}</div></section>
     <section><h3>Pokrewne symbole</h3><div class="pok">${pok.map(x => `<a href="#${x.id}">${esc(x.n)}</a>`).join('')}</div></section>

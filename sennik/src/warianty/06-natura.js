@@ -1,0 +1,26 @@
+// Szczegółowe znaczenia: natura i pogoda.
+W('ogien','Najczęściej','Pożar domu|silne emocje w rodzinie lub wielka przemiana;Ognisko|wspólnota i rozmowa;Ogień w piecu lub kominku|ciepło domu i miłość;Gaszenie ognia|tłumienie emocji lub opanowanie kryzysu;Poparzenie|nauczka po pochopnym działaniu');
+W('ogien','Szczegóły','Pożar lasu|niszczące emocje;Pożar w pracy|konflikt zawodowy;Płonące ubranie|wstyd lub namiętność;Ucieczka przed ogniem|unikanie silnych uczuć;Ogień bez dymu|czysta pasja;Gęsty dym|zamęt;Rozpalanie ognia|rozpoczynanie czegoś z zapałem;Popiół|koniec sprawy, nowy początek');
+W('deszcz','Najczęściej','Ciepły deszcz|oczyszczenie i wzrost;Ulewa|łzy lub nagłe zmartwienie;Moknięcie|poddanie się emocjom;Deszcz ze słońcem|radość po smutku;Deszcz za oknem|spokojny smutek');
+W('burza-i-piorun','Najczęściej','Burza z daleka|oczyszczenie atmosfery;Burza nad głową|narastający konflikt;Piorun uderza w dom|nagła zmiana w rodzinie;Piorun uderza w ciebie|olśnienie lub szok;Grzmot|ostrzeżenie;Ukrywanie się przed burzą|unikanie konfrontacji');
+W('snieg','Najczęściej','Świeży biały śnieg|czysty początek;Zamieć|chłód i izolacja;Lepienie bałwana|radość dziecka w tobie;Topniejący śnieg|odwilż w relacji;Śnieg latem|zaskoczenie;Brudny śnieg|rozczarowanie');
+W('lod','Najczęściej','Pękający lód|niepewny grunt;Jazda na łyżwach|umiejętność poruszania się w trudnej sytuacji;Wpadnięcie pod lód|nagłe zalanie emocjami;Lód w szklance|chłodny dystans;Sople|zamrożone łzy');
+W('slonce','Najczęściej','Jasne słońce|optymizm i powodzenie;Wschód słońca|nowy początek;Zachód słońca|zamknięcie;Zaćmienie|chwilowe zaciemnienie spraw;Upał|wyczerpanie lub namiętność;Dwa słońca|ważny wybór');
+W('ksiezyc','Najczęściej','Pełnia|spełnienie;Sierp|nowy początek;Czerwony księżyc|niepokój;Księżyc za chmurami|ukryte uczucia;Księżyc spada|koniec złudzeń;Księżyc w wodzie|marzenia, intuicja');
+W('gwiazdy','Najczęściej','Rozgwieżdżone niebo|nadzieja;Spadająca gwiazda|nagły dar;Zachmurzone niebo|brak kierunku;Jedna jasna gwiazda|przewodnik, cel;Gwiazdy spadają|zmiany na świecie lub w tobie');
+W('tecza','Najczęściej','Pełna tęcza|pomyślność;Znikająca tęcza|ulotna nadzieja;Podwójna tęcza|podwójne szczęście;Tęcza nad domem|zgoda w rodzinie');
+W('wiatr','Najczęściej','Łagodny wiatr|orzeźwienie;Huragan|chaos;Tornado|gwałtowna zmiana;Wiatr porywa rzeczy|utrata kontroli nad sprawami;Wiatr w żagle|pomyślny rozwój');
+W('trzesienie-ziemi','Najczęściej','Przetrwanie trzęsienia|odporność;Zawalony budynek|rozpad dawnego porządku;Pękająca ziemia|chwiejne podstawy;Ratowanie innych|ochrona bliskich w kryzysie');
+W('drzewo','Najczęściej','Zielone drzewo|zdrowie i rozwój;Uschnięte drzewo|wyczerpanie;Ścięte drzewo|utrata oparcia;Drzewo owocujące|zyski;Wspinanie na drzewo|ambicja;Korzenie|rodzina i przeszłość');
+W('drzewo','Szczegóły','Dąb|siła i trwałość;Brzoza|łagodność, smutek;Wierzba|płacz i elastyczność;Sosna lub świerk|wytrwałość;Choinka|rodzinne święto;Drzewo w kwiatach|nadzieja;Spadające liście|przemijanie;Upadek z drzewa|porażka ambicji');
+W('las','Najczęściej','Słoneczny las|odpoczynek;Ciemny las|zagubienie;Zgubienie w lesie|kłopot w uczuciach;Polana|chwila wytchnienia;Wyjście z lasu|koniec trudności;Zbieranie w lesie|czerpanie z natury');
+W('kwiaty','Najczęściej','Bukiet kwiatów|miłość i docenienie;Zwiędłe kwiaty|przemijające uczucia;Sadzenie kwiatów|nowe uczucie;Zrywanie kwiatów|szczęście, które trzeba uchwycić;Kwiaty na grobie|pamięć');
+W('kwiaty','Jakie','Czerwona róża|miłość i namiętność;Biała róża|czyste uczucie;Żółte kwiaty|radość lub zazdrość;Lilia|niewinność, smutek;Tulipan|nowa miłość;Mak|sen, zapomnienie;Słonecznik|radość, wierność;Stokrotka|prostota;Fiołki|skromność');
+W('gory','Najczęściej','Zdobyty szczyt|spełnienie ambicji;Wspinaczka|wysiłek;Upadek z góry|przeszkoda przerasta;Widok z góry|szeroka perspektywa;Ośnieżone szczyty|chłodny cel;Urwisko|ryzyko');
+W('trawa-i-laka','Najczęściej','Zielona trawa|zdrowie;Kwitnąca łąka|szczęście;Wyschnięta trawa|zmęczenie;Koszenie trawy|zbieranie plonów;Leżenie na trawie|odpoczynek;Dojrzałe zboże|urodzaj');
+W('owoce','Najczęściej','Słodkie, dojrzałe owoce|nagroda za trud;Zgniłe owoce|zmarnowana szansa;Zrywanie owoców|zbieranie plonów;Kwaśne owoce|przykrość');
+W('owoce','Jakie','Jabłko|pokusa, wiedza, zdrowie;Gruszka|łagodny zysk;Śliwki|przemijająca radość;Wiśnie i czereśnie|flirt;Truskawki|miłość i przyjemność;Maliny|słodka nagroda;Winogrona|obfitość;Cytryna|zazdrość;Pomarańcza|energia, radość;Banan|witalność;Arbuz|płodność, lato');
+W('grzyby','Najczęściej','Pełen kosz grzybów|obfitość;Muchomor|fałszywy przyjaciel;Zbieranie grzybów|cierpliwość nagrodzona;Jedzenie grzybów|ryzyko;Borowik|szczęście');
+W('kamien','Najczęściej','Kamień w bucie|drobny ciężar;Kamień na sercu|zmartwienie;Rzucanie kamieniami|złość;Kamień szlachetny|cenny dar;Ściana z kamienia|przeszkoda');
+W('bloto','Najczęściej','Grzęźnięcie w bagnie|stagnacja;Wyjście z błota|oczyszczenie;Ubłocone ubranie|plotki;Brudne ręce od błota|nieprzyjemna praca, która się opłaci');
+W('piasek-i-pustynia','Najczęściej','Ciepły piasek na plaży|odpoczynek;Pustynia bez końca|osamotnienie;Klepsydra|upływ czasu;Ruchome piaski|niepewny grunt;Oaza|ulga po trudnym czasie');

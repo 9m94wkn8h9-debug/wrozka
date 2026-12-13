@@ -5,7 +5,9 @@ import vm from 'node:vm';
 const dir = new URL('.', import.meta.url).pathname;
 const SITE = 'https://platform.expert/sennik/';
 const pliki = fs.readdirSync(dir + 'src/dane').filter(f => f.endsWith('.js')).sort();
-const dane = fs.readFileSync(dir + 'src/naglowek.js', 'utf8') + '\n' + pliki.map(f => fs.readFileSync(dir + 'src/dane/' + f, 'utf8')).join('\n');
+const war = fs.readdirSync(dir + 'src/warianty').filter(f => f.endsWith('.js')).sort();
+const dane = fs.readFileSync(dir + 'src/naglowek.js', 'utf8') + '\n' + pliki.map(f => fs.readFileSync(dir + 'src/dane/' + f, 'utf8')).join('\n')
+  + '\n' + war.map(f => fs.readFileSync(dir + 'src/warianty/' + f, 'utf8')).join('\n') + '\ndomknij();\n';
 fs.writeFileSync(dir + 'dane.js', dane);
 const ctx = { window: {} }; vm.runInNewContext(dane, ctx);
 const D = ctx.window.SENNIK, H = D.hasla, KAT = Object.fromEntries(D.kat.map(k => [k[0], k]));
@@ -40,9 +42,9 @@ for (const h of H) {
 <p class="mut"><a href="../#slownik">Słownik</a> · ${esc(KAT[h.k][1])}</p>
 <h1>${esc(h.n)}</h1>
 <p class="lead">${esc(h.t)}</p>
+${h.g.map(([g, l]) => `<h2>${g === 'Najczęściej' ? 'Najczęstsze sny o tym' : esc(g)}</h2><ul>${l.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}.</li>`).join('')}</ul>`).join('\n')}
 <h2>W psychologii snu</h2><p>${esc(h.p)}</p>
 <div class="duo"><div><h2>Gdy sen był przyjemny</h2><p>${esc(h.j)}</p></div><div><h2>Gdy sen budził niepokój</h2><p>${esc(h.l)}</p></div></div>
-${h.w.length ? `<h2>Szczegóły snu</h2><ul>${h.w.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}.</li>`).join('')}</ul>` : ''}
 <h2>Zapytaj siebie</h2><p class="pyt">${esc(h.q)}</p>
 <p class="cta"><a class="btn" href="../#start">Opisz cały sen i odczytaj wszystkie symbole</a></p>
 <h2>Pokrewne symbole</h2><p class="pok">${pok.map(x => `<a href="${x.id}.html">${esc(x.n)}</a>`).join('')}</p>
@@ -55,5 +57,6 @@ ${h.w.length ? `<h2>Szczegóły snu</h2><ul>${h.w.map(([a, b]) => `<li><b>${esc(
 }
 const sm = [SITE, ...H.map(h => SITE + 'sen/' + h.id + '.html')].map(u => `<url><loc>${u}</loc></url>`).join('\n');
 fs.writeFileSync(dir + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
+console.log(`znaczeń szczegółowych: ${H.reduce((a, h) => a + h.w.length, 0)}`);
 console.log(`dane.js: ${H.length} haseł, ${D.kat.length} działów; strony: ${H.length}; sitemap.xml gotowa`);
 for (const k of D.kat) console.log('  ' + k[1] + ': ' + H.filter(h => h.k === k[0]).length);
