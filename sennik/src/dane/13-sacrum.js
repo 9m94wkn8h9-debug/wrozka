@@ -1,0 +1,43 @@
+// Sacrum i tajemnica. Treści autorskie serwisu.
+S('Anioł','sacrum','aniol,aniola,anioly,aniolem,aniolek,aniolk,skrzydl',
+'Anioł we śnie to w tradycji opieka i dobra nowina, często od kogoś bliskiego, kto odszedł.',
+'Anioł to wewnętrzny przewodnik, poczucie ochrony i nadziei.',
+'Anioł obok ciebie to ochrona i spokój.',
+'Anioł zasmucony to wyrzut sumienia.',
+'Kto czuwa nad tobą?',
+'');
+S('Diabeł','sacrum','diabel,diabla,diably,diablem,szatan,demon,demona,demony,bies,czart',
+'Diabeł we śnie ostrzegał przed pokusą i nieuczciwym człowiekiem; przegnany diabeł wróżył zwycięstwo nad złem.',
+'Diabeł to cień: pokusa, wstyd, ukryte pragnienia lub wewnętrzny krytyk.',
+'Pokonanie diabła to siła charakteru.',
+'Rozmowa z diabłem to wewnętrzna walka z pokusą.',
+'Jakiej pokusie ulegasz?',
+'');
+S('Bóg i modlitwa','sacrum','bog,boga,bogu,bogiem,jezus,chrystus,maryj,matka boska,modl,modlitw,modlil,modlila,rozaniec',
+'Modlitwa we śnie to pocieszenie i spełnienie prośby, widzenie świętej postaci łaska i ochrona.',
+'Sen o sacrum to potrzeba sensu, przebaczenia i duchowego oparcia.',
+'Spokojna modlitwa to ukojenie.',
+'Modlitwa w rozpaczy to bezradność.',
+'O co się modlisz w sercu?',
+'');
+S('Krzyż','sacrum','krzyz,krzyza,krzyzyk,krucyfiks',
+'Krzyż wróżył próbę, ale też opiekę; noszenie krzyża ciężar.',
+'Krzyż to cierpienie, wiara i skrzyżowanie dróg.',
+'Krzyż w świetle to wiara i nadzieja.',
+'Ciężki krzyż to brzemię.',
+'Jaki krzyż dźwigasz?',
+'');
+S('Duch','sacrum','duch,ducha,duchy,zjaw,zjawa,widm,straszy,nawiedz',
+'Duch we śnie to wiadomość z przeszłości albo prośba o pamięć.',
+'Duch to wspomnienie, które nie daje spokoju, lub niedokończona sprawa.',
+'Przyjazny duch to pocieszenie.',
+'Straszący duch to lęk przed przeszłością.',
+'Co z przeszłości wciąż cię nawiedza?',
+'');
+S('Czarownica i magia','sacrum','czarow,wiedzm,wrozk,wrozb,magi,czary,zaklec,urok,klatw',
+'Czarownica wróżyła plotki lub zawiść, wróżka nowinę o przyszłości.',
+'Magia to moc przemiany i wpływ, jaki mamy lub chcielibyśmy mieć.',
+'Dobra magia to wiara we własne możliwości.',
+'Klątwa lub urok to poczucie, że los ci nie sprzyja.',
+'Jaką moc w sobie odkrywasz?',
+'');

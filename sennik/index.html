@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sennik</title>
+<meta name="claude:search" content="Sennik online po polsku z jednym dużym polem wyszukiwania: wpisujesz słowo albo cały sen, także głosem, a znaczenia i podpowiedzi pojawiają się od razu, z odczytem zależnym od nastroju snu. Ma 199 symboli w 15 działach z ponad 1300 szczegółowymi znaczeniami, tradycją ludową i psychologią snu, fazę Księżyca i dzień tygodnia nocy, liczby ze snu i prywatny dziennik snów. Nocna, granatowo-fioletowa oprawa z księżycem i różowym akcentem świtu.">
+<meta name="description" content="Sennik: opisz sen własnymi słowami, a znajdziemy w nim symbole i odczytamy je zależnie od tego, co czułeś. 199 haseł, tradycja ludowa i psychologia snu, dziennik snów.">
+<meta property="og:title" content="Sennik – co znaczy twój sen?">
+<meta property="og:description" content="Opisz sen, a odczytamy jego symbole. Tradycja ludowa i psychologia snu w jednym miejscu.">
+<meta name="theme-color" content="#16133a">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16133a;--bg2:#1e1a4a;--panel:#252058;--line:#3a3478;--ink:#f1ecff;--mut:#b9b1e0;--moon:#fff4d6;--acc:#ff9e8a;--acc2:#ffc4b6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .35em;color:var(--moon)}
+h1{font-size:clamp(44px,7vw,76px)}
+h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:25px}
+p{margin:0 0 .8em}
+a{color:var(--acc2)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+.hidden{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:#120f30f0;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:28px;color:var(--moon);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:flex-end}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 12px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--bg);background:var(--moon)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky svg{width:100%;height:100%}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:34em}
+.form{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,22px);display:grid;gap:12px}
+label{font-weight:500}
+textarea,input[type=search],input[type=date]{width:100%;background:#120f30;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;min-height:44px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:16px;color:var(--ink)}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--moon);color:var(--bg);border-color:var(--moon)}
+.chip b{font-weight:500;color:var(--mut);margin-left:4px}
+.chip[aria-pressed=true] b{color:#16133a99}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--acc);color:#2a0f14;border:0;border-radius:999px;padding:12px 24px;font-weight:700;min-height:48px;font-size:17px}
+.btn:hover{background:var(--acc2)}
+.btn2{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+.btn2:hover{border-color:var(--mut)}
+.art{display:block;width:100%;max-width:460px;margin-inline:auto}
+
+/* wyszukiwarka */
+.sbox{position:relative;display:flex;align-items:flex-start;gap:4px;background:#fffdf7;color:#1b1740;border-radius:28px;padding:8px 8px 8px 52px;box-shadow:0 10px 40px #0007;margin-top:6px}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 10px 40px #0007}
+.sbox .lupa{position:absolute;left:18px;top:17px;width:24px;height:24px;color:#6a6396}
+.sbox textarea{flex:1;border:0;background:transparent;color:#1b1740;font-size:20px;line-height:1.45;padding:9px 4px;min-height:48px;max-height:240px;resize:none;outline:none;overflow-y:auto}
+.sbox textarea::placeholder{color:#7a73a8}
+.ib{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#4a4380;font-size:26px;display:grid;place-items:center}
+.ib:hover{background:#efeaff}
+.ib svg{width:24px;height:24px}
+#mik.on{background:var(--acc);color:#2a0f14}
+.podp{background:#fffdf7;color:#1b1740;border-radius:18px;margin-top:8px;padding:6px;box-shadow:0 10px 30px #0006}
+.podp button{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;background:transparent;border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#1b1740;font-size:17px}
+.podp button:hover,.podp button:focus-visible{background:#efeaff;outline:none}
+.podp small{color:#6a6396;font-size:14px;margin-left:auto;flex:none}
+.podp mark{background:none;color:inherit;font-weight:700}
+.nastroj{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.odp{background:var(--moon);color:#1b1740;border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:16px}
+.odp .k{font-size:15px;color:#5a5390}
+.odp h3{color:#1b1740;font-size:clamp(28px,3.4vw,38px);margin:2px 0 6px}
+.odp p{font-size:19px;margin:0}
+.odp a{color:#9b3a2a;font-weight:500}
+.odps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:16px}
+.odps .odp{margin:0}
+.odps .odp h3{font-size:26px}
+.odps .odp p{font-size:17px}
+
+/* odczyt */
+.odczyt{background:var(--bg2)}
+.odh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px}
+.tag{display:inline-block;font-size:14px;color:var(--bg);background:var(--acc2);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle;font-family:"Alegreya Sans",sans-serif;font-weight:500}
+.mysl{font-family:"Cormorant Garamond",serif;font-size:clamp(23px,2.6vw,30px);line-height:1.25;color:var(--moon);max-width:46em;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin-bottom:6px}
+.card .k{font-size:14px;color:var(--mut);margin-bottom:8px}
+.card p{font-size:16.5px}
+.card .kto{font-size:14px;color:var(--acc2);font-weight:500;margin:10px 0 2px}
+.zn{font-style:italic;color:var(--mut)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.liczby{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.liczby span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--moon);color:var(--bg);font-weight:700;font-size:19px}
+.brak{border:1px dashed var(--line);border-radius:16px;padding:18px}
+
+/* słownik */
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0 18px}
+.az{display:flex;flex-wrap:wrap;gap:4px}
+.az button{width:40px;height:44px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font-weight:500}
+.az button:disabled{color:#5d568f;cursor:default}
+.az button[aria-pressed=true]{background:var(--moon);color:var(--bg)}
+.az button:not(:disabled):hover{border-color:var(--line)}
+.kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:22px}
+.kat{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;display:grid;gap:2px}
+.kat strong{font-size:17px}
+.kat span{font-size:14px;color:var(--mut)}
+.kat[aria-pressed=true]{background:var(--moon);color:var(--bg);border-color:var(--moon)}
+.kat[aria-pressed=true] span{color:#16133acc}
+.lista{columns:4 200px;column-gap:24px}.lista:empty{display:none}
+.lista h4{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--acc2);margin:8px 0 2px;break-after:avoid}
+.lista a{display:block;padding:6px 0;text-decoration:none;color:var(--ink);break-inside:avoid;border-bottom:1px solid #ffffff10}
+.lista a:hover{color:var(--acc2)}
+.lista small{color:var(--mut)}
+.popular{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.popular a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);font-size:16px}
+.popular a:hover{border-color:var(--acc)}
+
+/* hasło */
+.ov{position:fixed;inset:0;background:#0a0820cc;z-index:40;display:flex;justify-content:flex-end}
+.pan{width:min(720px,100%);height:100%;overflow-y:auto;background:var(--bg2);border-left:1px solid var(--line);padding:clamp(18px,3vw,36px);padding-bottom:60px}
+.pan .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.pan h2{font-size:clamp(38px,5vw,54px);margin-top:6px}
+.pan section{margin:18px 0}
+.pan h3{font-size:22px;color:var(--acc2);margin-bottom:4px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.duo>div{background:var(--panel);border-radius:14px;padding:14px 16px}
+.war{margin:0;padding:0;list-style:none}
+.war li{padding:7px 0;border-bottom:1px solid #ffffff12}
+.war b{color:var(--moon);font-weight:500}
+.pyt{font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.2;color:var(--moon);border-left:3px solid var(--acc);padding-left:14px}
+.pok{display:flex;flex-wrap:wrap;gap:8px}
+.pok a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink)}
+
+/* noc */
+.noc{background:var(--bg)}
+.noc .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,40px)}
+.dni{list-style:none;margin:0;padding:0}
+.dni li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dni li.on{background:#ffffff0a;border-radius:8px;padding-inline:8px}
+.dni b{color:var(--moon);font-weight:500}
+.fazy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.faza{text-align:center;font-size:14px;color:var(--mut);padding:8px 4px;border-radius:12px}
+.faza.on{background:var(--panel);color:var(--ink)}
+.faza svg{width:44px;height:44px;display:block;margin:0 auto 4px}
+
+/* dziennik */
+.dz{background:var(--bg2)}
+.dz .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,3vw,40px)}
+.wpis{border-bottom:1px solid var(--line);padding:14px 0}
+.wpis .d{font-size:14px;color:var(--mut)}
+.wpis p{margin:4px 0 8px;white-space:pre-wrap}
+.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--acc)}
+
+footer{border-top:1px solid var(--line);background:#120f30}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;font-size:15.5px;color:var(--mut)}
+footer h3{font-size:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--moon);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:60;font-weight:500}
+
+@media(max-width:860px){.hero .wrap,.dz .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:220px;order:-1;margin-bottom:-14px}nav{justify-content:flex-start}}
+@media(max-width:600px){.hd{flex-wrap:wrap;gap:0}nav{order:3;width:100%;flex:none}.dni li{grid-template-columns:minmax(0,1fr);gap:2px}.fazy{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 4s ease-in-out infinite}.tw:nth-child(2n){animation-delay:1.3s}.tw:nth-child(3n){animation-delay:2.6s}@keyframes tw{50%{opacity:.25}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 21A13 13 0 0 1 21 4z" fill="#fff4d6"/></svg>Sennik</a>
+    <nav aria-label="Działy">
+      <a href="#start" data-n="start">Szukaj</a>
+      <a href="#slownik" data-n="slownik">Działy</a>
+      <a href="#noc" data-n="noc">Noc i księżyc</a>
+      <a href="#dziennik" data-n="dziennik">Dziennik</a>
+      <a href="../wrozka/">Wróżka</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero" id="start">
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+      <g fill="#fff4d6">
+        <circle class="tw" cx="80" cy="90" r="1.6"/><circle class="tw" cx="260" cy="40" r="1.2"/><circle class="tw" cx="420" cy="120" r="1.4"/><circle class="tw" cx="610" cy="60" r="1.1"/><circle class="tw" cx="700" cy="170" r="1.5"/><circle class="tw" cx="980" cy="40" r="1.2"/><circle class="tw" cx="1130" cy="120" r="1.6"/><circle class="tw" cx="40" cy="380" r="1.2"/><circle class="tw" cx="520" cy="300" r="1"/><circle class="tw" cx="1170" cy="420" r="1.3"/><circle class="tw" cx="330" cy="640" r="1.1"/><circle class="tw" cx="760" cy="620" r="1.4"/>
+      </g>
+      <path d="M0 640 C200 600 380 660 600 625 S1000 590 1200 630 V700 H0Z" fill="#1e1a4a"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1>Sennik</h1>
+      <p class="lead">Wpisz, co ci się śniło. Wystarczy jedno słowo, np. „czarny kot”, albo opowiedz cały sen.</p>
+      <form class="sbox" id="f" role="search" autocomplete="off">
+        <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <textarea id="sen" rows="1" aria-label="Co ci się śniło?" placeholder="Co ci się śniło?" spellcheck="false"></textarea>
+        <button type="button" class="ib hidden" id="czysc" aria-label="Wyczyść">×</button>
+        <button type="button" class="ib hidden" id="mik" aria-label="Opowiedz sen głosem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </form>
+      <div class="podp hidden" id="podp" role="listbox" aria-label="Podpowiedzi"></div>
+      <div class="popular" id="pop" aria-label="Najczęściej szukane"></div>
+    </div>
+    <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Księżyc nad uśpionym domem">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2dca8"/></linearGradient>
+      </defs>
+      <circle cx="210" cy="160" r="150" fill="url(#g1)"/>
+      <path d="M250 60a105 105 0 1 0 60 190A118 118 0 0 1 250 60z" fill="url(#g2)"/>
+      <circle cx="205" cy="190" r="9" fill="#e9cf96"/><circle cx="232" cy="230" r="6" fill="#e9cf96"/><circle cx="180" cy="135" r="5" fill="#e9cf96"/>
+      <path d="M30 300 Q80 270 130 292 Q170 262 215 288 Q260 268 300 296 Q345 280 380 304 L380 330 L30 330Z" fill="#3a3478"/>
+      <path d="M0 345 Q100 300 200 330 T400 320 V400 H0Z" fill="#252058"/>
+      <g transform="translate(250 296)">
+        <path d="M0 40 V12 L26 -8 L52 12 V40Z" fill="#1e1a4a"/>
+        <path d="M-4 14 L26 -12 L56 14" fill="none" stroke="#3a3478" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="18" y="16" width="14" height="13" rx="2" fill="#ff9e8a"/>
+        <rect x="38" y="-6" width="7" height="14" fill="#1e1a4a"/>
+      </g>
+      <path d="M0 372 Q120 345 230 368 T400 360 V400 H0Z" fill="#16133a"/>
+      <g fill="#fff4d6"><path d="M80 80l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M340 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M60 200l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band odczyt hidden" id="odczyt" aria-live="polite">
+  <div class="wrap" id="wynik"></div>
+</section>
+
+<section class="band" id="slownik">
+  <div class="wrap">
+    <h2>Działy sennika</h2>
+    <p class="mut">Wolisz pooglądać? Wybierz dział, a pokażemy jego symbole. W sumie 199 haseł i ponad 1300 szczegółowych znaczeń.</p>
+    <div class="kats" id="kats" role="group" aria-label="Działy"></div>
+    <div class="lista" id="lista"></div>
+  </div>
+</section>
+
+<section class="band noc" id="noc">
+  <div class="wrap">
+    <div>
+      <h2>Kiedy sen się spełni?</h2>
+      <p class="mut">Najbardziej znane polskie przekonanie mówi, że spełnia się sen z czwartku na piątek. Dawna astrologia przypisywała też każdemu dniowi tygodnia planetę i to ona miała nadawać ton snom z nocy, która go poprzedza.</p>
+      <ul class="dni" id="dni"></ul>
+    </div>
+    <div>
+      <h2>Księżyc tej nocy</h2>
+      <p id="ksiezyc" class="mut"></p>
+      <div class="fazy" id="fazy"></div>
+      <p class="small mut" style="margin-top:14px">Fazę liczymy dla wybranej daty snu na podstawie średniego miesiąca księżycowego (29,53 dnia). Przekonania o dniach i fazach to tradycja i zabawa, nie przepowiednia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dz" id="dziennik">
+  <div class="wrap">
+    <div>
+      <h2>Dziennik snów</h2>
+      <p class="mut">Zapisane sny zostają tylko w tej przeglądarce. Z czasem zobaczysz, które symbole do ciebie wracają.</p>
+      <div id="wpisy"></div>
+    </div>
+    <div>
+      <h3>Twoje powracające symbole</h3>
+      <div class="bars" id="bars"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn2" id="kopiujDz" type="button">Kopiuj dziennik</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3>O senniku</h3>
+      <p>Wszystkie opisy haseł napisaliśmy sami, od podstaw. Opierają się na motywach polskiej tradycji ludowej, które są wspólnym dziedzictwem, oraz na ogólnie znanych ideach psychologii snu. Nie kopiujemy tekstów z innych senników.</p>
+    </div>
+    <div>
+      <h3>Dla rozrywki</h3>
+      <p>Sennik służy refleksji i zabawie. Nie jest poradą medyczną ani psychologiczną. Jeśli koszmary wracają często lub odbierają ci sen, warto porozmawiać z lekarzem lub psychologiem.</p>
+    </div>
+    <div>
+      <h3>Zapytaj też karty</h3>
+      <p>Sen nie daje spokoju? W <a href="../wrozka/">Wróżce</a> zadasz pytanie tarotowi, runom albo I Ching.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="h-n">
+  <div class="pan" id="pan"></div>
+</div>
+
+<script src="dane.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
