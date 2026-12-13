@@ -46,10 +46,10 @@ ${h.g.map(([g, l]) => `<h2>${g === 'Najczęściej' ? 'Najczęstsze sny o tym' : 
 <h2>W psychologii snu</h2><p>${esc(h.p)}</p>
 <div class="duo"><div><h2>Gdy sen był przyjemny</h2><p>${esc(h.j)}</p></div><div><h2>Gdy sen budził niepokój</h2><p>${esc(h.l)}</p></div></div>
 <h2>Zapytaj siebie</h2><p class="pyt">${esc(h.q)}</p>
-<p class="cta"><a class="btn" href="../#start">Opisz cały sen i odczytaj wszystkie symbole</a></p>
+<p class="cta"><a class="btn" href="../#start">Opisz cały sen i odczytaj wszystkie symbole</a></p>${h.id === 'liczby' ? '<p>Przyśniła ci się konkretna liczba albo godzina? Sprawdź jej znaczenie w dziale <a href="../../liczby/">Godziny lustrzane i liczby anielskie</a>.</p>' : ''}
 <h2>Pokrewne symbole</h2><p class="pok">${pok.map(x => `<a href="${x.id}.html">${esc(x.n)}</a>`).join('')}</p>
 </main>
-<footer>Opisy w tym senniku są autorskie. Sennik służy refleksji i rozrywce, nie jest poradą medyczną. <a href="../../wrozka/">Wróżka: tarot, runy, horoskop</a> · <a href="../../horoskop/">Horoskop 2027</a> · <a href="../../ksiezyc/">Kalendarz księżycowy</a></footer>
+<footer>Opisy w tym senniku są autorskie. Sennik służy refleksji i rozrywce, nie jest poradą medyczną. <a href="../../wrozka/">Wróżka: tarot, runy, horoskop</a> · <a href="../../horoskop/">Horoskop 2027</a> · <a href="../../ksiezyc/">Kalendarz księżycowy</a> · <a href="../../liczby/">Godziny lustrzane i liczby anielskie</a></footer>
 </body>
 </html>
 `;
