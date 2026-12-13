@@ -240,6 +240,7 @@ console.log('Rozkład ocen ogólnych 1–5:', cnt.slice(1).join(' / '));
 fs.writeFileSync(dir + 'styl.css', (fs.readFileSync(dir + '../src/styl.css', 'utf8') + fs.readFileSync(dir + 'src/dzienny.css', 'utf8')).replace(/\/\*[^*]*\*\//g, '').replace(/\n/g, ''));
 fs.writeFileSync(dir + 'index.php', `<?php\nrequire __DIR__ . '/wspolne.php';\nhd_strona_glowna();\n`);
 ZNAKI.forEach((z, i) => { fs.mkdirSync(dir + z.id, { recursive: true }); fs.writeFileSync(`${dir}${z.id}/index.php`, `<?php\nrequire __DIR__ . '/../wspolne.php';\nhd_strona_znaku(${i});\n`); });
+fs.writeFileSync(dir + '.htaccess', 'DirectoryIndex index.php index.html\n'); // /horoskop/.htaccess ustawia tylko index.html
 // dane i słownik nie są do oglądania z zewnątrz (czyta je tylko PHP)
 fs.writeFileSync(dir + 'dane/.htaccess', '<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n');
 console.log('Zapisano index.php, 12 stron znaków i styl.css');

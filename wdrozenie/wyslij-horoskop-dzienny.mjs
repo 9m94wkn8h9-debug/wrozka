@@ -20,7 +20,7 @@ const out = path.join(tmp, 'x'); fs.mkdirSync(out);
 execFileSync('tar', ['-xzf', tgz, '-C', out]);
 const root = path.join(out, fs.readdirSync(out)[0], 'horoskop', 'dzienny');
 
-const pliki = ['index.php', 'wspolne.php', 'app.js', 'styl.css', 'slownik.json', ...ZN.map(z => `${z}/index.php`), 'dane/.htaccess',
+const pliki = ['.htaccess', 'index.php', 'wspolne.php', 'app.js', 'styl.css', 'slownik.json', ...ZN.map(z => `${z}/index.php`), 'dane/.htaccess',
   ...fs.readdirSync(path.join(root, 'dane')).filter(f => f.endsWith('.json')).sort().map(f => 'dane/' + f)];
 for (const f of pliki) if (!fs.existsSync(path.join(root, f))) throw new Error('Brak pliku: ' + f);
 console.log(`Gałąź: ${branch}\nPlików: ${pliki.length}`);
