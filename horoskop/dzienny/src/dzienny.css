@@ -1,0 +1,69 @@
+/* horoskop dzienny */
+.gw{display:inline-flex;gap:1px;color:var(--gold);letter-spacing:0;font-size:18px;line-height:1;vertical-align:-1px}
+.gw i{font-style:normal}.gw i.x{color:#5c2434}
+.gw.d{font-size:24px}
+.dni{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
+.dni a,.dni span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;text-decoration:none;color:var(--ink);font-size:16px;min-height:40px;display:inline-flex;align-items:center}
+.dni .on{background:var(--gold);color:#200810;border-color:var(--gold);font-weight:700}
+.dzis{background:radial-gradient(ellipse at 80% 0%,#5a1d30 0,#2e0d18 55%,#240a12 100%);border:1px solid var(--gold2);border-radius:22px;padding:clamp(16px,3.5vw,32px);margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 26px;align-items:start}
+.dzis .data{color:var(--mut);font-size:16px;margin:0 0 4px}.dzis .data::first-letter,.ks .dd::first-letter{text-transform:uppercase}.ks .dd{display:inline-block}
+.dzis .hl{font-family:Cinzel,Georgia,serif;font-size:clamp(23px,3.4vw,34px);color:var(--parch);line-height:1.2;margin:0 0 8px}
+.dzis .ogol{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--mut);font-size:15px}
+.dzis .skrot{font-size:clamp(17px,1.8vw,19px);margin:0}
+.dzis .badge{grid-row:span 4}
+.moj{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px;margin-top:12px}
+.moj[aria-pressed=true]{background:var(--gold);color:#200810}
+.k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.k4 .card h2{font-size:21px;margin:0;display:flex;align-items:center;gap:8px;color:var(--parch)}
+.k4 .card h2 .ic{width:24px;height:24px;flex:none}
+.k4 .card h2 .gw{margin-left:auto}
+.k4 .card p{margin:.5em 0 0}
+.radad{margin:18px 0;background:linear-gradient(135deg,#e2bf6e22,#e2bf6e08);border:1px solid var(--gold2);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.radad svg{width:34px;height:34px;flex:none}
+.radad p{margin:0;font-family:"Alegreya Sans",system-ui,sans-serif;font-variant:normal;text-transform:none;font-size:clamp(18px,2vw,21px);color:var(--parch)}
+.radad b{display:block;font-family:Cinzel,serif;color:var(--gold);font-size:15px;letter-spacing:.04em}
+.nd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.nd li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.nd li small{display:block;color:var(--mut);font-size:14px}
+.nd li b{color:var(--parch);font-weight:500;font-size:17px}
+.nd li a{text-decoration:none}
+.tyd{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tyd a{display:flex;flex-direction:column;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);min-width:118px}
+.tyd a:hover{border-color:var(--gold2)}
+.tyd a.on{border-color:var(--gold);box-shadow:0 0 0 1px #e2bf6e66}
+.tyd small{color:var(--mut);font-size:13px}.tyd small::first-letter{text-transform:uppercase}
+.tyd span{font-size:14px;line-height:1.3}
+.nieb{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.nieb li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.nieb li em{display:block;font-style:normal;color:var(--gold);margin-top:4px}
+.tlo{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tlo li{padding-left:16px;position:relative}
+.tlo li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.tlo b{color:var(--parch);font-weight:500}
+.cta .akc{display:flex;gap:10px;flex-wrap:wrap}
+.zd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.zk{display:flex;flex-direction:column;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.zk:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.zk .top{display:flex;align-items:center;gap:12px}
+.zk .top .zn{font-size:36px;color:var(--gold);line-height:1;width:44px;text-align:center}
+.zk .top b{font-family:Cinzel,serif;color:var(--gold);font-size:19px;display:block}
+.zk .top small{color:var(--mut);font-size:13px}
+.zk .top .gw{margin-left:auto}
+.zk .hl{color:var(--parch);font-weight:500;font-size:17px}
+.zk p{margin:0;font-size:15.5px;color:var(--ink)}
+.zk .m4{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}
+.zk .m4 .gw{font-size:13px}
+.zk .dal{color:var(--gold);font-size:15px;margin-top:auto}
+.zk.ty{border-color:var(--gold);box-shadow:0 0 0 2px #e2bf6e44;background:linear-gradient(135deg,#4a1828,#2e0d18)}
+#twoj:empty{display:none}
+#twoj{margin-bottom:18px}
+#twoj .lab{font-family:Cinzel,serif;color:var(--gold);font-size:15px;letter-spacing:.05em;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+#twoj .lab button{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;font-family:"Alegreya Sans",sans-serif;letter-spacing:0}
+.znajdz{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 18px}
+.znajdz label{font-weight:500;margin-right:4px}
+.znajdz select{background:#1a060d;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;min-height:44px}
+.ks{display:flex;align-items:center;gap:12px;color:var(--mut);margin:0 0 14px;font-size:16px}
+.ks svg{width:34px;height:34px;flex:none}
+details.jak{margin:26px 0 0;border-top:1px solid var(--line);padding-top:14px;color:var(--mut)}
+details.jak summary{cursor:pointer;color:var(--gold);font-weight:500}
+@media (max-width:700px){.dzis{grid-template-columns:1fr}.dzis .badge{grid-row:auto;order:-1;width:76px}.dzis .badge .zn{font-size:44px}}

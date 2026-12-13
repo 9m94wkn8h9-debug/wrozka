@@ -13,4 +13,4 @@ Docelowy adres: https://platform.expert/horoskop/
 Po każdej zmianie: `node zbuduj.mjs`. Wymaga Node 18+.
 
 Wszystkie teksty są autorskie, napisane od podstaw. Daty zjawisk są policzone, nie przepisane z innych stron.
-Do wgrania na serwer: wszystko oprócz `src/`, `zbuduj.mjs` i `README.md`.
+Do wgrania na serwer: wszystko oprócz `src/`, `zbuduj.mjs`, `README.md` i folderu `dzienny/` (ten ma własny skrypt i README).

@@ -98,7 +98,7 @@ ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).re
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="${r || './'}">${LOGO}<span>Horoskop ${ROK}</span></a>
-<nav aria-label="Główne"><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a><a href="${r}../zgodnosc/">Zgodność</a><a href="${r}../taknie/">Tak czy nie</a></nav></div></header>
+<nav aria-label="Główne"><a href="${r}dzienny/">Na dziś</a><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a><a href="${r}../zgodnosc/">Zgodność</a><a href="${r}../taknie/">Tak czy nie</a></nav></div></header>
 <main>
 ${tresc}
 </main>
@@ -208,7 +208,7 @@ ${tabelaRoku(o)}
 
 <h2>Horoskop ${ROK} dla innych znaków</h2>
 <p class="pok">${ZNAKI.map((x, i) => i === s ? '' : `<a href="${x.id}.html">${x.n}</a>`).join('')}</p>
-<p class="pok"><a href="kalendarz.html">Kalendarz astrologiczny ${ROK}</a><a href="../#chinski">Horoskop chiński ${ROK}</a></p>`;
+<p class="pok"><a href="../dzienny/${Z.id}/">Horoskop dzienny: ${Z.n}</a><a href="kalendarz.html">Kalendarz astrologiczny ${ROK}</a><a href="../#chinski">Horoskop chiński ${ROK}</a></p>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `Horoskop na ${ROK} rok: ${Z.n}`, description: opis, inLanguage: 'pl', datePublished: '2026-12-13', dateModified: '2026-12-13', mainEntityOfPage: `${SITE}${ROK}/${Z.id}.html`, author: { '@type': 'Organization', name: 'Wróżka platform.expert' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: `Horoskop ${ROK}`, item: SITE }, { '@type': 'ListItem', position: 2, name: Z.n, item: `${SITE}${ROK}/${Z.id}.html` }] }];
   return strona({ tytul: `Horoskop na ${ROK} rok ${Z.n}: miłość, praca, pieniądze, miesiące`, opis, sciezka: `${ROK}/${Z.id}.html`, gleb: 1, tresc: t, ld, on: 'z' });
@@ -327,6 +327,9 @@ function stronaGlowna() {
 <div id="wynik" class="wyn" aria-live="polite"></div></form>
 </div></section>
 
+<div class="cta"><p><b>Horoskop dzienny:</b> co przyniesie dziś miłość, praca, pieniądze i zdrowie dla twojego znaku. Liczony codziennie z prawdziwego ruchu Księżyca i planet.</p><a class="btn" href="dzienny/" id="nadzis">Horoskop na dziś</a></div>
+<script>try{var z=localStorage.getItem('horoskop.znak');if(z)document.getElementById('nadzis').href='dzienny/'+z+'/'}catch(e){}</script>
+
 <h2 id="znaki">Horoskop ${ROK} dla znaków zodiaku</h2>
 <p class="mut txt">Wybierz swój znak. Każdy horoskop zawiera prognozę na cały rok, oceny miesięcy i ważne daty.</p>
 <div class="grid12">${zn}</div>
@@ -382,5 +385,5 @@ ZNAKI.forEach((_, s) => fs.writeFileSync(dir + `${ROK}/${ZNAKI[s].id}.html`, str
 ZWIERZETA.forEach(a => fs.writeFileSync(dir + `${ROK}/chinski/${a.id}.html`, stronaChin(a)));
 fs.writeFileSync(dir + `${ROK}/kalendarz.html`, stronaKalendarz());
 const urls = ['', `${ROK}/kalendarz.html`, ...ZNAKI.map(z => `${ROK}/${z.id}.html`), ...ZWIERZETA.map(a => `${ROK}/chinski/${a.id}.html`)];
-fs.writeFileSync(dir + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>2026-12-13</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(dir + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>2026-12-13</lastmod></url>`).join('\n')}\n${['', ...ZNAKI.map(z => z.id + '/')].map(u => `<url><loc>${SITE}dzienny/${u}</loc><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Gotowe: ${urls.length} stron. Chiński Nowy Rok: ${[1985, 2023, 2024, 2025, 2026, 2027, 2028].map(y => y + ' ' + fdc(CNY[y])).join(', ')}`);
