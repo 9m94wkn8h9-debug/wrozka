@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wróżka – tarot i karty</title>
-<meta name="claude:search" content="Aplikacja do wróżenia z kart: tarot (78 kart, znaczenia proste i odwrócone) oraz klasyczne karty do gry w talii 24 lub 32 kart. Użytkownik zadaje pytanie, tasuje, sam wybiera karty z wachlarza i odkrywa je w rozkładach takich jak karta dnia, trzy karty, Krzyż Celtycki, rozkład miłosny czy podkowa, a potem czyta interpretację. Ciemnobordowy, nocny klimat ze złotymi, autorskimi kartami. Zawiera też cennik wróżb, dziennik i księgę znaczeń kart.">
+<meta name="claude:search" content="Aplikacja do wróżenia z kart: tarot (78 kart, znaczenia proste i odwrócone) oraz klasyczne karty do gry w talii 24 lub 32 kart. Użytkownik zadaje pytanie, tasuje, sam wybiera karty z wachlarza i odkrywa je w rozkładach takich jak karta dnia, trzy karty, Krzyż Celtycki, rozkład miłosny czy podkowa, a potem czyta interpretację. Ciemnobordowy, nocny klimat ze złotymi, autorskimi kartami. Ma też horoskop urodzeniowy liczony z prawdziwych pozycji planet, horoskop dnia z tranzytów, zgodność w parze, chińskie Cztery Filary, numerologię, runy i I Ching, a do tego cennik, dziennik i księgę znaczeń kart.">
 <meta name="description" content="Wróżby z tarota (78 kart) i z kart klasycznych: karta dnia, tak czy nie, trzy karty, Krzyż Celtycki, rozkład miłosny, podkowa. Interpretacje oparte na tradycji.">
 <meta property="og:title" content="Wróżka – tarot i karty">
 <meta property="og:description" content="Zadaj pytanie, potasuj i wybierz karty. Codzienna karta za darmo.">
@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:#1a060dee;backdrop-filter:blu
 .logo{font-family:Cinzel,serif;font-weight:700;font-size:22px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
 .logo svg{width:26px;height:26px}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 12px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 11px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--bg);background:var(--gold)}
 .wallet{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--gold2);border-radius:999px;padding:6px 12px 6px 9px;background:transparent;min-height:40px;color:var(--parch)}
@@ -212,6 +212,46 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 footer ul{padding-left:18px;margin:0}
 [hidden]{display:none!important}
+.inp{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1a060d;padding:8px 12px;font-size:16px;color:var(--ink);color-scheme:dark}
+.inp.sm{width:auto;flex:1 1 110px}
+.row>div{flex:1 1 150px}
+.tabs{margin:14px 0 4px}
+details summary{cursor:pointer;min-height:32px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.b3{padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#3a1220,#2a0b15)}
+.b3 h3{font-size:19px;margin-bottom:4px}.b3 p{margin:8px 0 0}
+.nb{font-family:Cinzel,serif;font-size:44px;line-height:1;color:var(--gold);margin-bottom:6px}
+.pi{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.pi h4{font-size:18px;margin:0 0 2px}.pi p{margin:6px 0 0}
+.pg{font-size:30px;line-height:1;color:var(--gold);text-align:center;padding-top:4px}
+.pg.rn{padding:0}.pg.rn .rune{width:44px;height:64px}
+.chartwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+.wheel{width:100%;height:auto;max-width:560px;display:block;margin:0 auto}
+.wheel text{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols","DejaVu Sans",sans-serif}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.1fr) 64px;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.pg2{color:var(--gold);font-size:20px;text-align:center;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.hc2{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#2a0b15}
+.lock{margin-top:22px;padding:22px;border:1px dashed var(--gold2);border-radius:16px;text-align:center;background:#2a0b15}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.pil{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:14px;background:#2a0b15}
+.pil.dm{border-color:var(--gold)}
+.pil .ch{font-size:46px;line-height:1.15;font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+.ichead{display:flex;justify-content:center;align-items:center;gap:20px;margin:10px 0 18px}
+.hex{width:120px;height:130px}.arrow{font-size:34px;color:var(--gold)}
+.coins{display:flex;justify-content:center;gap:16px;margin:16px 0}
+.coin{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d68a,#a8843f);display:flex;align-items:center;justify-content:center;color:#3a0f1c;font-size:26px;font-family:"Noto Serif SC","Songti SC",serif;box-shadow:inset 0 0 0 4px #8a6a32,0 4px 10px #0008}
+.coin.spin{animation:coin .6s ease-out}
+@keyframes coin{0%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(540deg) translateY(-40px)}100%{transform:rotateY(1080deg) translateY(0)}}
+.hb{display:flex;justify-content:center}
+.stones{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;max-width:720px;margin:10px auto}
+.stone{aspect-ratio:3/4;border-radius:46% 46% 42% 42%/50% 50% 40% 40%;border:0;background:radial-gradient(circle at 35% 30%,#8f7a6a,#4a3c35);box-shadow:inset -4px -6px 10px #0006,0 4px 8px #0008;color:#f2e4c4;display:flex;align-items:center;justify-content:center;padding:6px;transition:transform .2s}
+.stone:hover{transform:translateY(-4px)}
+.stone.on{background:radial-gradient(circle at 35% 30%,#d8c7b0,#8f7a6a);color:#3a0f1c;cursor:default}
+.rune{width:100%;height:100%;color:inherit}.rune.rv{transform:rotate(180deg)}
+.pi .rune{color:var(--gold)}
+.q{font-style:italic}
+@media(max-width:760px){.chartwrap{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:30px minmax(0,1fr) minmax(0,1.2fr) 54px;font-size:14px}}
 
 @media(max-width:760px){
  .hero,.setup,.twocol,footer .wrap{grid-template-columns:minmax(0,1fr)}
@@ -230,10 +270,14 @@ footer ul{padding-left:18px;margin:0}
  <div class="hd">
   <a class="logo" href="#start" aria-label="Wróżka – strona główna"><svg viewBox="0 0 40 40" fill="none" stroke="#e2bf6e" stroke-width="2"><circle cx="20" cy="20" r="16"/><path d="M26 8a13 13 0 1 0 0 24a10 10 0 1 1 0-24Z" fill="#e2bf6e"/></svg><span>Wróżka</span></a>
   <nav aria-label="Główne">
-   <a href="#start" data-v="start">Start</a>
-   <a href="#tarot" data-v="tarot">Tarot</a>
-   <a href="#klasyczne" data-v="klasyczne">Karty klasyczne</a>
-   <a href="#znaczenia" data-v="znaczenia">Znaczenia kart</a>
+     <a href="#tarot" data-v="tarot">Tarot</a>
+   <a href="#klasyczne" data-v="klasyczne">Karty</a>
+   <a href="#horoskop" data-v="horoskop">Horoskop</a>
+   <a href="#chinski" data-v="chinski">Cztery Filary</a>
+   <a href="#numerologia" data-v="numerologia">Numerologia</a>
+   <a href="#runy" data-v="runy">Runy</a>
+   <a href="#iching" data-v="iching">I Ching</a>
+   <a href="#znaczenia" data-v="znaczenia">Znaczenia</a>
    <a href="#dziennik" data-v="dziennik">Dziennik</a>
    <a href="#cennik" data-v="cennik">Cennik</a>
   </nav>
@@ -248,7 +292,7 @@ footer ul{padding-left:18px;margin:0}
   <div class="hero">
    <div>
     <h1>Zapytaj karty o to, co naprawdę ważne</h1>
-    <p class="lead">Tarot w pełnej talii 78 kart i tradycyjna kartomancja na 24 lub 32 kartach. Zadajesz pytanie, sam tasujesz i wybierasz karty z wachlarza, a interpretacja łączy znaczenie karty, jej miejsce w rozkładzie i twoje pytanie.</p>
+    <p class="lead">Tarot w pełnej talii 78 kart, tradycyjna kartomancja, a do tego horoskop liczony z prawdziwych położeń planet, chińskie Cztery Filary, I Ching, runy i numerologia. Zadajesz pytanie, sam wybierasz karty, monety czy kamienie, a interpretacja łączy znaczenie z twoją sytuacją.</p>
     <div class="ctas">
      <button class="btn" data-quick="tarot:dzien">Wylosuj kartę dnia</button>
      <a class="btn ghost" href="#tarot">Wybierz rozkład</a>
@@ -269,6 +313,19 @@ footer ul{padding-left:18px;margin:0}
     <h2>Karty klasyczne</h2>
     <p class="mut">Kartomancja zwykłą talią: polska tradycja 24 kart (od dziewiątki do asa) lub francuska talia pikietowa 32 kart. Z kartą osoby, kombinacjami i kartą życzeń.</p>
     <div class="sgrid" id="homeC"></div>
+   </div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h2>Gwiazdy, liczby i mądrość Wschodu</h2>
+   <p class="mut" style="max-width:52em">Wróżby z daty, godziny i miejsca urodzenia, liczone dokładnie, oraz dwie najstarsze wyrocznie świata: chińska Księga Przemian i germańskie runy.</p>
+   <div class="sgrid">
+    <a class="sp" href="#horoskop"><h3>Horoskop urodzeniowy</h3><p>Prawdziwe położenia planet w chwili narodzin: koło horoskopu, domy, aspekty, twój dzień i zgodność w parze.</p><span class="meta"><span>Tradycja zachodnia</span><span class="cost free">dzień za darmo</span></span></a>
+    <a class="sp" href="#chinski"><h3>Cztery Filary (Ba Zi)</h3><p>Chińska sztuka losu: osiem znaków z roku, miesiąca, dnia i godziny narodzin, pięć przemian i twój rok.</p><span class="meta"><span>Chiny</span><span class="cost free">filary za darmo</span></span></a>
+    <a class="sp" href="#numerologia"><h3>Numerologia</h3><p>Liczby z daty urodzenia i imienia według Pitagorasa, z liczbami mistrzowskimi i rokiem osobistym.</p><span class="meta"><span>Grecja</span><span class="cost free">droga życia za darmo</span></span></a>
+    <a class="sp" href="#iching"><h3>I Ching</h3><p>Księga Przemian: sześć rzutów trzema monetami, 64 heksagramy i linie zmienne.</p><span class="meta"><span>Chiny</span><span class="cost">★1</span></span></a>
+    <a class="sp" href="#runy"><h3>Runy</h3><p>Starszy Futhark: runa dnia, trzy Norny i krzyż run, z kamieni, które sam wybierasz.</p><span class="meta"><span>Skandynawia</span><span class="cost free">runa dnia za darmo</span></span></a>
    </div>
   </div>
  </div>
@@ -308,6 +365,12 @@ footer ul{padding-left:18px;margin:0}
   <div class="reading" id="reading"></div>
  </div>
 </section>
+
+<section data-view="horoskop" class="band" hidden><div id="v-horoskop"></div></section>
+<section data-view="chinski" class="band" hidden><div id="v-chinski"></div></section>
+<section data-view="numerologia" class="band" hidden><div id="v-numerologia"></div></section>
+<section data-view="runy" class="band" hidden><div id="v-runy"></div></section>
+<section data-view="iching" class="band" hidden><div id="v-iching"></div></section>
 
 <!-- ENCYCLOPEDIA -->
 <section data-view="znaczenia" class="band" hidden>
@@ -359,6 +422,9 @@ footer ul{padding-left:18px;margin:0}
    <h3>Na czym opieramy znaczenia</h3>
    <ul>
     <li>Tarot: A.E. Waite, <a href="https://sacred-texts.com/tarot/pkt/pktcont.htm">The Pictorial Key to the Tarot</a> (1911): znaczenia proste i odwrócone, Krzyż Celtycki („an ancient Celtic method”), powtarzające się karty w rozkładzie. Współczesne odczytania tam, gdzie praktyka odeszła od Waite’a (np. Gwiazda jako nadzieja).</li>
+    <li>Astrologia: położenia planet z biblioteki <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (dokładność do ok. 1′, sprawdzona ze Swiss Ephemeris), domy Placidusa, historyczne strefy czasowe.</li>
+    <li>Cztery Filary: kalendarz słoneczny (Li Chun, 12 węzłów słonecznych), cykl 60 dni, prawdziwy czas słoneczny. I Ching: kolejność heksagramów króla Wena, metoda trzech monet; opisy na podstawie przekładu J. Legge’a (<a href="https://sacred-texts.com/ich/">1882</a>).</li>
+    <li>Runy: Starszy Futhark i <a href="https://en.wikisource.org/wiki/Rune_poems">poematy runiczne</a>. Numerologia: system pitagorejski z liczbami mistrzowskimi.</li>
     <li>Kartomancja: M. Ali, C.B. Case, <a href="https://gutenberg.org/ebooks/42008">Telling Fortunes by Cards</a> (1914): znaczenia 32 kart, karta osoby, kombinacje, metody gwiazdy i podkowy; tradycja talii pikietowej (<a href="https://theuncrossedpath.squarespace.com/blog/from-the-piquet-deck-to-divination-functions-of-the-32-playing-cards">przegląd</a>) i polska tradycja talii 24 kart.</li>
    </ul>
   </div>
@@ -650,13 +716,15 @@ const back=sys=>sys=='tarot'?backSVG(140,240):backSVG(180,252);
 let sys='tarot',cur=null,R=null,topic='ogolne',ency='tarot';
 function route(){
  let v=(location.hash||'#start').slice(1);
- if(!['start','tarot','klasyczne','znaczenia','dziennik','cennik'].includes(v))v='start';
+ if(!['start','tarot','klasyczne','znaczenia','dziennik','cennik','horoskop','chinski','numerologia','runy','iching'].includes(v))v='start';
+ if($('#ov')&&$('#ov').classList.contains('on'))closeOv();
  $$('[data-view]').forEach(s=>s.hidden=!s.dataset.view.split(' ').includes(v));
  $$('nav a').forEach(a=>a.toggleAttribute('aria-current',false)||a.removeAttribute('aria-current'));
- const na=$(`nav a[data-v="${v}"]`);if(na)na.setAttribute('aria-current','page');
+ const na=$(`nav a[data-v="${v}"]`);if(na){na.setAttribute('aria-current','page');const nv=na.parentElement;nv.scrollLeft=Math.max(0,na.offsetLeft-nv.offsetLeft-(nv.clientWidth-na.offsetWidth)/2)}
  if(v=='tarot'||v=='klasyczne'){const ns=v=='tarot'?'tarot':'classic';if(ns!==sys||!cur){sys=ns;selectSpread(SPREADS[sys][sys=='tarot'?2:1].id)}}
  if(v=='dziennik')renderJournal();
  if(v=='znaczenia')renderEncy();
+ if(window.W&&W.views&&W.views[v])W.views[v]();
  window.scrollTo(0,0);
 }
 function updWallet(){$('#wc').textContent=S.sub?'∞':S.credits}
@@ -889,11 +957,12 @@ function closeOv(){$('#ov').classList.remove('on')}
 /* ---------- JOURNAL ---------- */
 function renderJournal(){
  if(!S.journal.length){$('#jl').innerHTML='<div class="empty">Nie masz jeszcze zapisanych wróżb. <a href="#tarot">Zacznij od trzech kart</a> albo wylosuj darmową kartę dnia.</div>';return}
- $('#jl').innerHTML=S.journal.map((e,i)=>{const sp=SPREADS[e.sys].find(s=>s.id==e.sp);const d=new Date(e.t);const names=e.cards.map(([id,rv])=>((TBY[id]||CBY[id])||{}).name+(rv?' (odwr.)':'')).join(', ');
+ $('#jl').innerHTML=S.journal.map((e,i)=>{if(e.kind){const d=new Date(e.t);return `<button class="je" data-j="${i}"><span><span class="t">${esc(e.title)}${e.q?' · „'+esc(e.q.slice(0,80))+'”':''}</span><br><span class="s">${d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}, ${d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}${typeof e.data=='string'?' · '+esc(e.data):''}</span></span><span class="cost">Otwórz</span></button>`}const sp=SPREADS[e.sys].find(s=>s.id==e.sp);const d=new Date(e.t);const names=e.cards.map(([id,rv])=>((TBY[id]||CBY[id])||{}).name+(rv?' (odwr.)':'')).join(', ');
   return `<button class="je" data-j="${i}"><span><span class="t">${esc(sp?sp.name:e.sp)}${e.q?' · „'+esc(e.q.slice(0,80))+'”':''}</span><br><span class="s">${d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}, ${d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})} · ${esc(names.slice(0,140))}</span>${e.note?`<span class="n">${esc(e.note.slice(0,120))}</span>`:''}</span><span class="cost">Otwórz</span></button>`}).join('')+`<div class="acts"><button class="btn ghost" id="jclear" type="button">Wyczyść dziennik</button></div>`;
 }
 function openJournal(i){
  const e=S.journal[i];if(!e)return;
+ if(e.kind){if(e.kind=='iching'&&window.ichingHTML){$('#mdb').innerHTML=ichingHTML(e.data,e.q);openOv()}else{$('#mdb').innerHTML=`<h3 id="mdt">${esc(e.title)}</h3>${e.q?`<p class="q">„${esc(e.q)}”</p>`:''}<p>${esc(e.data||'')}</p><p class="small mut"><a href="#runy" id="tocen">Przejdź do run</a></p>`;openOv()}return}
  location.hash=e.sys=='tarot'?'#tarot':'#klasyczne';
  setTimeout(()=>{
   sys=e.sys;selectSpread(e.sp);
@@ -913,6 +982,7 @@ function renderPricing(){
  PACKS.map((p,i)=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Najczęściej wybierany</span>':''}<h3>${p.n} gwiazdek</h3><div class="pr">${zl(p.p)}</div><p class="small mut" style="margin:0">${zl(p.p/p.n)} za gwiazdkę</p><ul><li>Trzy karty za 1 gwiazdkę</li><li>Krzyż Celtycki za 3</li><li>Nie wygasają</li></ul><button class="btn${p.hot?'':' ghost'}" data-buy="${i}">Kup pakiet</button></div>`).join('')+
  `<div class="plan"><h3>Wtajemniczenie</h3><div class="pr">29,99 zł <small>/ miesiąc</small></div><p class="small mut" style="margin:0">albo 199 zł za rok</p><ul><li>Wszystkie rozkłady bez limitu</li><li>Dziennik na wszystkich urządzeniach (po zalogowaniu)</li><li>W przyszłości: pogłębiona, spersonalizowana interpretacja</li></ul><button class="btn ghost" data-buy="sub">${S.sub?'Wyłącz (demo)':'Wykup dostęp'}</button></div>`;
  const all=[...SPREADS.tarot.map(s=>['Tarot',s]),...SPREADS.classic.map(s=>['Klasyczne',s])];
+ all.push(['Horoskop',{name:'Pełny horoskop urodzeniowy',cost:3}],['Horoskop',{name:'Mój dzień (tranzyty)',daily:1}],['Horoskop',{name:'Zgodność w parze',cost:3}],['Chiny',{name:'Pełne Cztery Filary',cost:3}],['Liczby',{name:'Pełna numerologia',cost:2}],['Chiny',{name:'I Ching',cost:1}],['Runy',{name:'Runa dnia',daily:1}],['Runy',{name:'Trzy Norny',cost:1}],['Runy',{name:'Krzyż run',cost:2}]);
  $('#costs').innerHTML=all.map(([k,s])=>`<div><span>${s.name} <span class="mut small">· ${k}</span></span>${s.daily?'<span class="cost free">codziennie za darmo</span>':`<span class="cost">${STAR}${s.cost}</span>`}</div>`).join('');
  const mx=PACKS[0].p/PACKS[0].n;
  $('#bars').innerHTML=PACKS.map(p=>`<div class="bar"><span>${p.n} gwiazdek</span><i style="width:${(p.p/p.n/mx*100).toFixed(0)}%"></i><span>${zl(p.p/p.n)}</span></div>`).join('');
@@ -959,8 +1029,11 @@ $('#sig').addEventListener('change',e=>{S.sig=e.target.value;save()});
 addEventListener('hashchange',route);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R&&$('#board')){const up=$$('#board .c.up:not(.sig)').length==R.sp.xy.length;if(up)layBoard(true)}},250)});
 
+window.W={S,save,esc,toast,plural,openPay,updWallet,today,route,modal:h=>{$('#mdb').innerHTML=h;openOv()},closeModal:closeOv,journalAdd:x=>{S.journal.unshift({t:Date.now(),...x});S.journal=S.journal.slice(0,60);save()}};
 sigOpts();renderHome();renderPricing();updWallet();route();
 }
 </script>
+<script src="astronomy.browser.min.js"></script>
+<script src="wiedza.js"></script>
 </body>
 </html>
