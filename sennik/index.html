@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sennik</title>
-<meta name="claude:search" content="Sennik online po polsku: opisz sen własnymi słowami, a strona sama znajdzie w nim symbole i odczyta je zależnie od tego, co czułeś we śnie. Ma słownik 199 symboli w 15 działach z ponad 1300 szczegółowymi znaczeniami, tradycją ludową i psychologią snu, fazę Księżyca i dzień tygodnia nocy, liczby ze snu i prywatny dziennik snów. Nocna, granatowo-fioletowa oprawa z księżycem i różowym akcentem świtu.">
+<meta name="claude:search" content="Sennik online po polsku z jednym dużym polem wyszukiwania: wpisujesz słowo albo cały sen, także głosem, a znaczenia i podpowiedzi pojawiają się od razu, z odczytem zależnym od nastroju snu. Ma 199 symboli w 15 działach z ponad 1300 szczegółowymi znaczeniami, tradycją ludową i psychologią snu, fazę Księżyca i dzień tygodnia nocy, liczby ze snu i prywatny dziennik snów. Nocna, granatowo-fioletowa oprawa z księżycem i różowym akcentem świtu.">
 <meta name="description" content="Sennik: opisz sen własnymi słowami, a znajdziemy w nim symbole i odczytamy je zależnie od tego, co czułeś. 199 haseł, tradycja ludowa i psychologia snu, dziennik snów.">
 <meta property="og:title" content="Sennik – co znaczy twój sen?">
 <meta property="og:description" content="Opisz sen, a odczytamy jego symbole. Tradycja ludowa i psychologia snu w jednym miejscu.">
@@ -66,6 +66,32 @@ textarea{min-height:140px;resize:vertical;line-height:1.5}
 .btn2:hover{border-color:var(--mut)}
 .art{display:block;width:100%;max-width:460px;margin-inline:auto}
 
+/* wyszukiwarka */
+.sbox{position:relative;display:flex;align-items:flex-start;gap:4px;background:#fffdf7;color:#1b1740;border-radius:28px;padding:8px 8px 8px 52px;box-shadow:0 10px 40px #0007;margin-top:6px}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 10px 40px #0007}
+.sbox .lupa{position:absolute;left:18px;top:17px;width:24px;height:24px;color:#6a6396}
+.sbox textarea{flex:1;border:0;background:transparent;color:#1b1740;font-size:20px;line-height:1.45;padding:9px 4px;min-height:48px;max-height:240px;resize:none;outline:none;overflow-y:auto}
+.sbox textarea::placeholder{color:#7a73a8}
+.ib{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#4a4380;font-size:26px;display:grid;place-items:center}
+.ib:hover{background:#efeaff}
+.ib svg{width:24px;height:24px}
+#mik.on{background:var(--acc);color:#2a0f14}
+.podp{background:#fffdf7;color:#1b1740;border-radius:18px;margin-top:8px;padding:6px;box-shadow:0 10px 30px #0006}
+.podp button{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;background:transparent;border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#1b1740;font-size:17px}
+.podp button:hover,.podp button:focus-visible{background:#efeaff;outline:none}
+.podp small{color:#6a6396;font-size:14px;margin-left:auto;flex:none}
+.podp mark{background:none;color:inherit;font-weight:700}
+.nastroj{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.odp{background:var(--moon);color:#1b1740;border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:16px}
+.odp .k{font-size:15px;color:#5a5390}
+.odp h3{color:#1b1740;font-size:clamp(28px,3.4vw,38px);margin:2px 0 6px}
+.odp p{font-size:19px;margin:0}
+.odp a{color:#9b3a2a;font-weight:500}
+.odps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:16px}
+.odps .odp{margin:0}
+.odps .odp h3{font-size:26px}
+.odps .odp p{font-size:17px}
+
 /* odczyt */
 .odczyt{background:var(--bg2)}
 .odh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px}
@@ -96,7 +122,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.5}
 .kat span{font-size:14px;color:var(--mut)}
 .kat[aria-pressed=true]{background:var(--moon);color:var(--bg);border-color:var(--moon)}
 .kat[aria-pressed=true] span{color:#16133acc}
-.lista{columns:4 220px;column-gap:24px}
+.lista{columns:4 200px;column-gap:24px}.lista:empty{display:none}
 .lista h4{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--acc2);margin:8px 0 2px;break-after:avoid}
 .lista a{display:block;padding:6px 0;text-decoration:none;color:var(--ink);break-inside:avoid;border-bottom:1px solid #ffffff10}
 .lista a:hover{color:var(--acc2)}
@@ -157,8 +183,8 @@ footer h3{font-size:22px}
   <div class="hd">
     <a class="logo" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 21A13 13 0 0 1 21 4z" fill="#fff4d6"/></svg>Sennik</a>
     <nav aria-label="Działy">
-      <a href="#start" data-n="start">Opowiedz sen</a>
-      <a href="#slownik" data-n="slownik">Słownik</a>
+      <a href="#start" data-n="start">Szukaj</a>
+      <a href="#slownik" data-n="slownik">Działy</a>
       <a href="#noc" data-n="noc">Noc i księżyc</a>
       <a href="#dziennik" data-n="dziennik">Dziennik</a>
       <a href="../wrozka/">Wróżka</a>
@@ -179,20 +205,15 @@ footer h3{font-size:22px}
   <div class="wrap">
     <div>
       <h1>Sennik</h1>
-      <p class="lead">Opisz sen własnymi słowami. Znajdziemy w nim symbole i odczytamy je tak, jak robi to tradycja, ale razem z nastrojem snu, bo ten sam wąż znaczy co innego, gdy budzisz się z ulgą, a co innego, gdy ze strachem.</p>
-      <form class="form" id="f">
-        <label for="sen">Co ci się śniło?</label>
-        <textarea id="sen" placeholder="Np. Śniło mi się, że uciekam przed psem przez las, a potem wpadam do rzeki…"></textarea>
-        <div>
-          <div style="margin-bottom:6px;font-weight:500" id="emo-l">Jakie uczucie było we śnie najsilniejsze?</div>
-          <div class="chips" id="emo" role="group" aria-labelledby="emo-l"></div>
-        </div>
-        <div class="row">
-          <label for="data" class="small mut" style="font-weight:400">Noc przed dniem</label>
-          <input type="date" id="data" style="width:auto">
-          <button class="btn" type="submit" style="margin-left:auto">Odczytaj sen</button>
-        </div>
+      <p class="lead">Wpisz, co ci się śniło. Wystarczy jedno słowo, np. „czarny kot”, albo opowiedz cały sen.</p>
+      <form class="sbox" id="f" role="search" autocomplete="off">
+        <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <textarea id="sen" rows="1" aria-label="Co ci się śniło?" placeholder="Co ci się śniło?" spellcheck="false"></textarea>
+        <button type="button" class="ib hidden" id="czysc" aria-label="Wyczyść">×</button>
+        <button type="button" class="ib hidden" id="mik" aria-label="Opowiedz sen głosem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </form>
+      <div class="podp hidden" id="podp" role="listbox" aria-label="Podpowiedzi"></div>
+      <div class="popular" id="pop" aria-label="Najczęściej szukane"></div>
     </div>
     <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Księżyc nad uśpionym domem">
       <defs>
@@ -216,19 +237,14 @@ footer h3{font-size:22px}
   </div>
 </section>
 
-<section class="band odczyt" id="odczyt" aria-live="polite">
+<section class="band odczyt hidden" id="odczyt" aria-live="polite">
   <div class="wrap" id="wynik"></div>
 </section>
 
 <section class="band" id="slownik">
   <div class="wrap">
-    <h2>Słownik snów</h2>
-    <p class="mut">199 symboli w 15 działach i ponad 1300 szczegółowych znaczeń. Przy każdym haśle najpierw najczęstsze sny, niżej szczegóły: jaki był, co robił, gdzie to się działo. Do tego tradycja ludowa, psychologia snu i odczyt dla snu przyjemnego i niepokojącego.</p>
-    <div class="popular" id="pop" aria-label="Najczęściej szukane"></div>
-    <div class="tools">
-      <input type="search" id="q" placeholder="Szukaj: wąż, zęby, były, woda…" aria-label="Szukaj symbolu">
-      <div class="az" id="az" role="group" aria-label="Litera"></div>
-    </div>
+    <h2>Działy sennika</h2>
+    <p class="mut">Wolisz pooglądać? Wybierz dział, a pokażemy jego symbole. W sumie 199 haseł i ponad 1300 szczegółowych znaczeń.</p>
     <div class="kats" id="kats" role="group" aria-label="Działy"></div>
     <div class="lista" id="lista"></div>
   </div>
@@ -289,7 +305,7 @@ footer h3{font-size:22px}
   <div class="pan" id="pan"></div>
 </div>
 
-<script src="dane.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="dane.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
