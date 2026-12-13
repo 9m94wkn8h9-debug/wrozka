@@ -288,6 +288,7 @@ details summary{cursor:pointer;min-height:32px}
    <a href="../ksiezyc/">Kalendarz księżycowy</a>
    <a href="../liczby/">Godziny lustrzane</a>
    <a href="../imiona/">Imiennik</a>
+   <a href="../zgodnosc/">Zgodność w parze</a>
    <a href="#znaczenia" data-v="znaczenia">Znaczenia</a>
    <a href="#dziennik" data-v="dziennik">Dziennik</a>
    <a href="#cennik" data-v="cennik">Cennik</a>
@@ -445,6 +446,7 @@ details summary{cursor:pointer;min-height:32px}
    <p><a href="../ksiezyc/">Kalendarz księżycowy</a>: faza Księżyca dziś i najlepsze dni na strzyżenie, siew i ważne sprawy.</p>
    <p><a href="../liczby/">Godziny lustrzane i liczby anielskie</a>: co znaczy 11:11, 22:22 albo 444.</p>
    <p><a href="../imiona/">Imiennik</a>: znaczenie imion, imieniny i liczba imienia.</p>
+   <p><a href="../zgodnosc/">Zgodność w parze</a>: znaki zodiaku, daty urodzenia i imiona dwóch osób w jednym wyniku.</p>
    <p>Wróżby mają charakter rozrywkowy i refleksyjny. Nie zastępują porady lekarza, prawnika ani doradcy finansowego.</p>
    <p class="small">Grafiki kart są autorskie. Losowanie korzysta z kryptograficznego generatora liczb losowych przeglądarki.</p>
   </div>
@@ -731,16 +733,17 @@ const back=sys=>sys=='tarot'?backSVG(140,240):backSVG(180,252);
 /* ---------- VIEWS ---------- */
 let sys='tarot',cur=null,R=null,topic='ogolne',ency='tarot';
 function route(){
- let v=(location.hash||'#start').slice(1);
+ let v=(location.hash||'#start').slice(1).split('?')[0];const al=v;
+ v={zgodnosc:'horoskop',milosc:'tarot'}[v]||v;
  if(!['start','tarot','klasyczne','znaczenia','dziennik','cennik','horoskop','chinski','numerologia','runy','iching'].includes(v))v='start';
  if($('#ov')&&$('#ov').classList.contains('on'))closeOv();
  $$('[data-view]').forEach(s=>s.hidden=!s.dataset.view.split(' ').includes(v));
  $$('nav a').forEach(a=>a.toggleAttribute('aria-current',false)||a.removeAttribute('aria-current'));
  const na=$(`nav a[data-v="${v}"]`);if(na){na.setAttribute('aria-current','page');const nv=na.parentElement;nv.scrollLeft=Math.max(0,na.offsetLeft-nv.offsetLeft-(nv.clientWidth-na.offsetWidth)/2)}
- if(v=='tarot'||v=='klasyczne'){const ns=v=='tarot'?'tarot':'classic';if(ns!==sys||!cur){sys=ns;selectSpread(SPREADS[sys][sys=='tarot'?2:1].id)}}
+ if(v=='tarot'||v=='klasyczne'){const ns=v=='tarot'?'tarot':'classic';if(al=='milosc'){sys='tarot';selectSpread('milosc')}else if(ns!==sys||!cur){sys=ns;selectSpread(SPREADS[sys][sys=='tarot'?2:1].id)}}
  if(v=='dziennik')renderJournal();
  if(v=='znaczenia')renderEncy();
- if(window.W&&W.views&&W.views[v])W.views[v]();
+ if(window.W&&W.views&&(W.views[al]||W.views[v]))(W.views[al]||W.views[v])();
  window.scrollTo(0,0);
 }
 function updWallet(){$('#wc').textContent=S.sub?'∞':S.credits}
@@ -1050,6 +1053,6 @@ sigOpts();renderHome();renderPricing();updWallet();route();
 }
 </script>
 <script src="astronomy.browser.min.js?v=2"></script>
-<script src="wiedza.js?v=2"></script>
+<script src="wiedza.js?v=3"></script>
 </body>
 </html>

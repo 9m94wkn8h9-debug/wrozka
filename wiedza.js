@@ -5867,7 +5867,16 @@ document.addEventListener('click',ev=>{
  if(t.dataset.rs){RS=RSP.find(s=>s.id==t.dataset.rs);renderRuny();return}
  if(t.dataset.st!==undefined){rnPick(+t.dataset.st);return}
 });
-W.views={horoskop:renderHoro,numerologia:renderNum,chinski:renderBazi,iching:renderIching,runy:renderRuny};
+/* wejście z działu Zgodność w parze: #zgodnosc?a=RRRR-MM-DD,Imię&b=… wypełnia formularz synastrii */
+function renderZgodnosc(){
+ htab='syn';renderHoro();
+ const q=(location.hash.split('?')[1]||'');
+ q.split('&').forEach(x=>{const m=x.match(/^([ab])=([^,]*)(?:,(.*))?$/);if(!m)return;const id=m[1]=='a'?'pf1':'pf2';
+  let d='',n='';try{d=decodeURIComponent(m[2]);n=m[3]?decodeURIComponent(m[3]):''}catch(e){return}
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)){const el=$('#'+id+'-d');if(el)el.value=d}
+  const ne=$('#'+id+'-n');if(ne&&n)ne.value=n.slice(0,40);});
+}
+W.views={zgodnosc:renderZgodnosc,horoskop:renderHoro,numerologia:renderNum,chinski:renderBazi,iching:renderIching,runy:renderRuny};
 })();
 
-if(['horoskop','chinski','numerologia','runy','iching'].includes(location.hash.slice(1)))W.route();
+if(['horoskop','chinski','numerologia','runy','iching','zgodnosc','milosc'].includes(location.hash.slice(1).split('?')[0]))W.route();

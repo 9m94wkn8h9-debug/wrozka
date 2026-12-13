@@ -98,12 +98,12 @@ ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).re
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="${r || './'}">${LOGO}<span>Horoskop ${ROK}</span></a>
-<nav aria-label="Główne"><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a></nav></div></header>
+<nav aria-label="Główne"><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a><a href="${r}../zgodnosc/">Zgodność</a></nav></div></header>
 <main>
 ${tresc}
 </main>
 <footer><p>Horoskop oparty na rzeczywistych pozycjach planet w ${ROK} roku, policzonych biblioteką Astronomy Engine. Wszystkie opisy są autorskie. Horoskop służy refleksji i rozrywce, nie zastępuje porady lekarza, prawnika ani doradcy finansowego.</p>
-<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a></p></footer>
+<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a> · <a href="${r}../zgodnosc/">Zgodność w parze</a></p></footer>
 </body>
 </html>
 `;
@@ -188,7 +188,7 @@ ${tabelaRoku(o)}
 
 <h2>Miłość, praca, pieniądze i zdrowie w ${ROK} roku</h2>
 <div class="cards c2">
-<section class="card"><h3>${IC.milosc}Miłość</h3><p>${Z.milosc}</p></section>
+<section class="card"><h3>${IC.milosc}Miłość</h3><p>${Z.milosc}</p><p><a href="../../zgodnosc/${Z.id}.html">Z kim pasujesz? ${Z.n} w parze z innymi znakami</a></p></section>
 <section class="card"><h3>${IC.praca}Praca i kariera</h3><p>${Z.praca}</p></section>
 <section class="card"><h3>${IC.kasa}Pieniądze</h3><p>${Z.kasa}</p></section>
 <section class="card"><h3>${IC.zdrowie}Zdrowie i energia</h3><p>${Z.zdrowie}</p></section>

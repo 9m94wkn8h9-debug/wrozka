@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zgodność w parze: znaki zodiaku, daty urodzenia i imiona</title>
+<meta name="description" content="Sprawdź zgodność w parze: wpisz dwie daty urodzenia albo dwa znaki zodiaku i od razu zobacz wynik. Uczucia, namiętność, rozmowa, Księżyc, Wenus, numerologia i zodiak chiński. Wynik wyślesz drugiej osobie jednym linkiem.">
+<link rel="canonical" href="https://platform.expert/zgodnosc/">
+<meta property="og:title" content="Sprawdź, jak do siebie pasujecie">
+<meta property="og:description" content="Dwie daty urodzenia albo dwa znaki zodiaku i od razu wynik: uczucia, namiętność, rozmowa i rada dla was.">
+<meta property="og:image" content="https://platform.expert/zgodnosc/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#170d22">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+{{NAGLOWEK}}
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+{{MENU}}
+<main>
+<section class="hero">
+<h1>Zgodność w parze</h1>
+<p class="lead">Wpisz dwie daty urodzenia albo dwa znaki zodiaku. Wynik pojawi się od razu.</p>
+<form class="pf" id="form" action="./" autocomplete="off" novalidate>
+<div class="osf" id="osA">
+<span class="kto">Ty</span>
+<input class="im" id="aN" type="text" placeholder="Imię (opcjonalnie)" aria-label="Twoje imię" maxlength="30" autocapitalize="words" spellcheck="false">
+<input class="dt" id="aD" type="text" placeholder="np. 12.05.1990 albo Lew" aria-label="Twoja data urodzenia albo znak zodiaku" maxlength="24" enterkeyhint="next">
+<div class="hint" id="aH" aria-live="polite"></div>
+<div class="zn" id="aZ" aria-label="Albo wybierz znak"></div>
+</div>
+<div class="srodek"><span class="serce" aria-hidden="true">♥&#xFE0E;</span><button type="button" id="zamien" aria-label="Zamień osoby miejscami" title="Zamień miejscami">⇄</button></div>
+<div class="osf" id="osB">
+<span class="kto">Druga osoba</span>
+<input class="im" id="bN" type="text" placeholder="Imię (opcjonalnie)" aria-label="Imię drugiej osoby" maxlength="30" autocapitalize="words" spellcheck="false">
+<input class="dt" id="bD" type="text" placeholder="np. 3.11.1988 albo Waga" aria-label="Data urodzenia albo znak drugiej osoby" maxlength="24" enterkeyhint="go">
+<div class="hint" id="bH" aria-live="polite"></div>
+<div class="zn" id="bZ" aria-label="Albo wybierz znak"></div>
+</div>
+</form>
+<div class="ban hidden" id="ban"></div>
+<div class="przyk" id="przyk">Na przykład: <button type="button" data-p="lew,waga">Lew i Waga</button><button type="button" data-p="baran,skorpion">Baran i Skorpion</button><button type="button" data-p="rak,ryby">Rak i Ryby</button><button type="button" data-p="bliznieta,strzelec">Bliźnięta i Strzelec</button></div>
+<p class="pryw">Dane zostają w twojej przeglądarce. Nic nie wysyłamy na serwer.</p>
+</section>
+<div id="wynik" aria-live="polite"></div>
+<div class="info">
+<section><h2>Jak liczymy wynik?</h2><p>Sam znak daje wynik dla wszystkich par tych znaków. Gdy wpiszesz pełne daty urodzenia, liczymy astronomicznie położenie Księżyca, Wenus, Marsa i Merkurego w dniu waszych urodzin oraz numerologię i zodiak chiński. Wtedy wynik jest tylko wasz.</p></section>
+<section><h2>Co oznaczają paski?</h2><p><b>Uczucia</b> to emocjonalne zrozumienie (Księżyce), <b>namiętność</b> to przyciąganie (Wenus i Mars), <b>rozmowa</b> to sposób myślenia (Merkury), a <b>zaufanie</b> to stabilność, na jaką pozwalają wasze znaki.</p></section>
+<section><h2>Jak wysłać wynik?</h2><p>Kliknij „Wyślij wynik”. Druga osoba dostanie link, który otworzy dokładnie ten sam wynik. Dane są zapisane tylko w linku, nie na serwerze. Możesz też zapisać obrazek do relacji.</p></section>
+</div>
+<section class="sekcja"><h2>Tabela zgodności znaków zodiaku</h2><p class="mut">Kliknij liczbę, żeby przeczytać opis pary.</p>{{TABELA}}</section>
+<section class="sekcja"><h2>Znaki zodiaku w miłości</h2><div class="znaki-l">{{ZNAKI}}</div></section>
+</main>
+{{STOPKA}}
+<script src="dane.js?v={{V}}"></script>
+<script src="astronomy.browser.min.js?v=1"></script>
+<script src="silnik.js?v={{V}}"></script>
+<script src="app.js?v={{V}}"></script>
+</body>
+</html>
