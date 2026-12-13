@@ -54,7 +54,7 @@ ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).re
 ${tresc}
 </main>
 <footer><p>Fazy, znaki i godziny liczone na bieżąco z położenia Księżyca (biblioteka Astronomy Engine), w czasie polskim. Zalecenia opisują tradycję ludową i astrologiczną, nie są poradą lekarską ani ogrodniczą gwarancją. Wszystkie teksty są autorskie.</p>
-<p><a href="${r || './'}">Kalendarz księżycowy</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../horoskop/">Horoskop 2027</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a> · <a href="${r}../zgodnosc/">Zgodność w parze</a></p></footer>
+<p><a href="${r || './'}">Kalendarz księżycowy</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../horoskop/">Horoskop 2027</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a> · <a href="${r}../zgodnosc/">Zgodność w parze</a> · <a href="${r}../taknie/">Tak czy nie</a></p></footer>
 ${skrypt ? `<script src="${r}astronomy.browser.min.js?v=${V}"></script>\n<script src="${r}silnik.js?v=${V}"></script>\n<script src="${r}app.js?v=${V}"></script>` : ''}
 </body>
 </html>

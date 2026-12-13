@@ -98,12 +98,12 @@ ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).re
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="${r || './'}">${LOGO}<span>Horoskop ${ROK}</span></a>
-<nav aria-label="Główne"><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a><a href="${r}../zgodnosc/">Zgodność</a></nav></div></header>
+<nav aria-label="Główne"><a href="${r}#znaki"${on === 'z' ? ' class="on"' : ''}>Znaki</a><a href="${r}#chinski"${on === 'c' ? ' class="on"' : ''}>Chiński</a><a href="${r}${ROK}/kalendarz.html"${on === 'k' ? ' class="on"' : ''}>Kalendarz ${ROK}</a><a href="${r}../wrozka/">Wróżka</a><a href="${r}../sennik/">Sennik</a><a href="${r}../ksiezyc/">Księżyc</a><a href="${r}../zgodnosc/">Zgodność</a><a href="${r}../taknie/">Tak czy nie</a></nav></div></header>
 <main>
 ${tresc}
 </main>
 <footer><p>Horoskop oparty na rzeczywistych pozycjach planet w ${ROK} roku, policzonych biblioteką Astronomy Engine. Wszystkie opisy są autorskie. Horoskop służy refleksji i rozrywce, nie zastępuje porady lekarza, prawnika ani doradcy finansowego.</p>
-<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a> · <a href="${r}../zgodnosc/">Zgodność w parze</a></p></footer>
+<p><a href="${r || './'}">Horoskop ${ROK}</a> · <a href="${r}../wrozka/">Wróżka: tarot, runy, horoskop urodzeniowy</a> · <a href="${r}../sennik/">Sennik</a> · <a href="${r}../ksiezyc/">Kalendarz księżycowy</a> · <a href="${r}../liczby/">Godziny lustrzane</a> · <a href="${r}../imiona/">Imiennik</a> · <a href="${r}../zgodnosc/">Zgodność w parze</a> · <a href="${r}../taknie/">Tak czy nie</a></p></footer>
 </body>
 </html>
 `;

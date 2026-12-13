@@ -32,8 +32,8 @@ const css = fs.readFileSync(dir + 'src/styl.css', 'utf8') + fs.readFileSync(dir 
 const naglowek = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
 const menu = `<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Zgodność w parze</a>
-<nav><a href="../wrozka/">Wróżka</a><a href="../horoskop/">Horoskop</a><a href="../sennik/">Sennik</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../imiona/">Imiona</a></nav></div></header>`;
-const stopka = `<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../horoskop/">Horoskop</a> · <a href="../sennik/">Sennik</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../imiona/">Imiennik</a></footer>`;
+<nav><a href="../wrozka/">Wróżka</a><a href="../horoskop/">Horoskop</a><a href="../sennik/">Sennik</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../imiona/">Imiona</a><a href="../taknie/">Tak czy nie</a></nav></div></header>`;
+const stopka = `<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../horoskop/">Horoskop</a> · <a href="../sennik/">Sennik</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../imiona/">Imiennik</a> · <a href="../taknie/">Tak czy nie</a></footer>`;
 const kolor = v => { const a = Math.max(0.06, Math.min(0.9, (v - 42) / 56 * 0.9)); return `background:rgba(255,159,180,${a.toFixed(2)})${a > 0.5 ? ';color:#2a1438' : ''}`; };
 
 function strona({ tytul, opis, url, og, ld, tresc, skrypt }) {

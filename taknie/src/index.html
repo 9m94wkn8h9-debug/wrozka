@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{OGT}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="https://platform.expert/taknie/og.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="theme-color" content="#0d1028">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+{{LD}}
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Tak czy nie</a>
+<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../imiona/">Imiona</a><a href="../zgodnosc/">Zgodność</a></nav></div></header>
+<main>
+<section class="hero">
+<h1>{{H1}}</h1>
+<p class="lead">{{LEAD}}</p>
+<form class="pytanie" id="form" action="./" autocomplete="off">
+<div class="pbox"><textarea id="q" name="q" rows="1" maxlength="160" placeholder="Czy…" aria-label="Twoje pytanie" enterkeyhint="send" spellcheck="false">{{PYTANIE}}</textarea>
+<button type="submit" class="go" id="zapytaj">Zapytaj</button></div>
+</form>
+<div class="trener" id="trener" aria-live="polite">
+<span class="pk" data-k="zamkniete"><i></i>Zaczyna się od „Czy”</span><span class="pk" data-k="jedna"><i></i>Jedna sprawa</span><span class="pk" data-k="czas"><i></i>Jest termin</span><span class="temat hidden" id="temat"></span>
+</div>
+<div class="dodaj hidden" id="dodaj"><span>Dodaj termin:</span></div>
+<div class="porada hidden" id="podp" aria-live="polite"></div>
+</section>
+
+<section class="scena" id="scena" aria-label="Wahadło">
+<canvas id="wahadlo" width="640" height="440" role="img" aria-label="Wahadło nad tablicą: tak w przód i w tył, nie na boki, może po okręgu"></canvas>
+<div class="napis" id="napis"><div class="slowo" id="slowo"></div><div class="ruch" id="ruch">Wpisz pytanie i naciśnij „Zapytaj”</div></div>
+</section>
+
+<div id="wynik" aria-live="polite"></div>
+<div class="chips" id="chips"><span>Na przykład:</span>{{CHIPS}}</div>
+
+<section class="historia hidden" id="historia"><h2>Twoje pytania</h2><p class="mut small">Zapisane tylko w tej przeglądarce. Wróć za jakiś czas i zaznacz, czy się sprawdziło.</p><div id="hLista"></div><p class="hsuma mut small" id="hSuma"></p><button type="button" class="link" id="hCzysc">Wyczyść historię</button></section>
+
+{{TRESC}}
+
+<div class="info">
+<section><h2>Jak czytać wahadło?</h2><p>Tak jak w tradycji radiestezji: gdy wahadło kołysze się w przód i w tył, odpowiedź brzmi „tak”. Gdy kołysze się na boki, to „nie”. Gdy krąży, sprawa jeszcze się waży. Im szerszy ruch, tym wyraźniejsza odpowiedź, dlatego są też „raczej tak” i „raczej nie”.</p></section>
+<section><h2>Jak zadać dobre pytanie?</h2><p>Zacznij od „Czy”, pytaj o jedną sprawę i dodaj termin, na przykład „w tym miesiącu”. Zamiast „Co z moją pracą?” zapytaj „Czy dostanę tę pracę do końca stycznia?”. Podpowiedzi nad wahadłem pokażą, czy pytanie jest gotowe.</p></section>
+<section><h2>Dlaczego ta sama odpowiedź?</h2><p>To samo pytanie zadane tego samego dnia dostaje tę samą odpowiedź. Wahadło nie losuje do skutku: pytanie zadane dziesięć razy nie staje się prawdziwsze. Jutro możesz zapytać znowu.</p></section>
+<section><h2>Czego wahadło nie powie?</h2><p>Wróżba jest zabawą i chwilą refleksji, a nie poradą lekarza, prawnika ani doradcy finansowego. Na pytania o czyjąś śmierć wahadło nie odpowiada. Twoje pytania nie są nigdzie wysyłane: wszystko dzieje się w twojej przeglądarce.</p></section>
+</div>
+
+<section class="pytania">
+<h2>Pytania, które ludzie zadają najczęściej</h2>
+<p>{{PYTANIA}}</p>
+</section>
+</main>
+<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../imiona/">Imiennik</a> · <a href="../zgodnosc/">Zgodność w parze</a></footer>
+<script src="silnik.js?v={{V}}"></script>
+<script src="app.js?v={{V}}"></script>
+</body>
+</html>

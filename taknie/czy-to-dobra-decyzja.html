@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czy to dobra decyzja? Wróżba tak czy nie, wahadełko online</title>
+<meta name="description" content="Nie możesz się zdecydować? Zapytaj wahadło, czy to dobra decyzja. Odpowiedź tak lub nie od razu.">
+<link rel="canonical" href="https://platform.expert/taknie/czy-to-dobra-decyzja.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Czy to dobra decyzja? Zapytaj wahadło">
+<meta property="og:description" content="Nie możesz się zdecydować? Zapytaj wahadło, czy to dobra decyzja. Odpowiedź tak lub nie od razu.">
+<meta property="og:image" content="https://platform.expert/taknie/og.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="theme-color" content="#0d1028">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1028;--bg2:#141838;--panel:#1a1f47;--line:#2d3470;--ink:#f3f1ff;--mut:#aeb2dc;--gold:#f4cf7a;--gold2:#ffe7ae;--acc:#86e3d3;--rose:#ffb3a7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(900px 520px at 50% -120px,#2a2f6e 0,transparent 70%) no-repeat;color:var(--ink);font:18px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .35em;color:var(--gold2)}
+p{margin:0 0 .8em}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:15px}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:#0d1028ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hd{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:6px max(4vw,14px)}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 11px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.waskie{max-width:820px;margin-inline:auto}
+/* wyszukiwarka */
+.szukaj{position:relative;max-width:720px;margin:0 auto}
+.sbox{display:flex;align-items:center;background:#fffdf6;color:#1a1740;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 12px 44px #0009,0 0 0 1px #fff3}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 12px 44px #0009}
+.sbox input{flex:1;border:0;background:transparent;color:#1a1740;font-size:clamp(22px,4.6vw,30px);font-weight:500;letter-spacing:.02em;padding:10px 6px;outline:none;min-height:56px;font-variant-numeric:tabular-nums}
+.sbox input::placeholder{color:#8a85b6;font-weight:400;letter-spacing:0}
+.sbox button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:transparent;color:#4b4583;font-size:26px;display:grid;place-items:center}
+.sbox button:hover{background:#efeaff}
+.sbox .go{background:var(--gold);color:#2b1d00}
+.sbox .go:hover{background:var(--gold2)}
+.sbox svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.podp{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:10;background:#fffdf6;color:#1a1740;border-radius:18px;padding:6px;box-shadow:0 14px 34px #000a}
+.podp button{display:flex;width:100%;gap:14px;align-items:baseline;text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 14px;min-height:46px;color:#1a1740;font-size:17px}
+.podp button:hover,.podp button.on{background:#efeaff}
+.podp b{font-size:21px;min-width:3.6em;font-variant-numeric:tabular-nums}
+.podp span{color:#5d5893;font-size:15px}
+/* odpowiedź */
+.odp{background:linear-gradient(180deg,#1d2250,#171b40);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,36px);margin:22px 0}
+.glowa{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,30px);align-items:center;margin-bottom:14px}
+.cyf{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(64px,13vw,124px);line-height:.9;letter-spacing:.01em;background:linear-gradient(180deg,#fff4cf,#f4cf7a 55%,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums;text-shadow:0 0 40px #f4cf7a33}
+.cyf.dl{font-size:clamp(40px,8vw,72px);word-break:break-all}
+.typ{color:var(--acc);font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.kr{font-family:"Cormorant Garamond",serif;font-size:clamp(25px,3.6vw,38px);line-height:1.15;color:var(--gold2);margin:0;font-weight:700}
+.pz{font-size:clamp(18px,2vw,20px);max-width:52em}
+.pola{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.pole{background:#0d1028aa;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.pole h2,.pole h3{display:flex;align-items:center;gap:8px;font-size:24px;margin-bottom:4px}
+.pole svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pole p{margin:0;font-size:17px}
+.zrob{background:var(--gold2);color:#221a35;border-radius:20px;padding:16px 20px 12px;margin:6px 0 16px}
+.zrob h2,.zrob h3{color:#221a35;font-size:26px}
+.zrob ol{margin:0 0 10px;padding-left:1.3em}.zrob li{margin:4px 0;font-size:18px}.zrob li::marker{font-weight:700;color:#a3701a}
+.zrob .un{font-size:16px;margin:0;color:#4b3c55}.zrob b{color:#221a35}
+.pyt{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--gold2);border-left:3px solid var(--acc);padding-left:16px;margin:18px 0}
+.dod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.mini{border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.mini h2,.mini h3{font-size:21px;color:var(--rose);margin-bottom:4px}
+.mini p{font-size:16.5px;margin:0 0 6px}.mini b{color:var(--gold2);font-weight:500}
+.sklad h2,.sklad h3,.pod h2,.pod h3{font-size:24px;margin-top:14px}
+.sklad ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sklad li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.sklad b{color:var(--gold2);font-weight:500}
+.kulka{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2b1d00;font-weight:700;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px;padding:16px;border-radius:18px;background:#0d1028aa;border:1px dashed var(--line)}
+.cta p{flex-basis:100%;margin:0 0 2px}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:#2b1d00;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;border:0}
+.btn:hover{background:var(--gold2)}
+.btn2{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:999px;padding:10px 18px;min-height:46px;background:transparent}
+.btn2:hover{border-color:var(--mut)}
+.pod p a,.wszystkie a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.pod p a:hover,.wszystkie a:hover{border-color:var(--gold);color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,14px);color:var(--mut);font-size:15px;text-align:center}
+footer a{color:var(--mut)}
+@media(min-width:640px){.pola{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){nav{display:none}.glowa{grid-template-columns:1fr;gap:6px}.cyf{font-size:clamp(72px,22vw,110px)}}
+.hero{text-align:center;padding:clamp(26px,5vw,60px) 0 6px}
+.hero h1{font-size:clamp(36px,6.2vw,66px);margin-bottom:.15em}
+.hero .lead{color:var(--mut);font-size:clamp(18px,2.2vw,21px);max-width:34em;margin:0 auto 22px}
+.pytanie{max-width:760px;margin:0 auto}
+.pbox{display:flex;align-items:flex-end;gap:8px;background:#fffdf6;color:#1a1740;border-radius:30px;padding:7px 7px 7px 24px;box-shadow:0 12px 44px #0009,0 0 0 1px #fff3}
+.pbox:focus-within{box-shadow:0 0 0 3px var(--acc),0 12px 44px #0009}
+.pbox textarea{flex:1;border:0;background:transparent;color:#1a1740;font:500 clamp(21px,3.6vw,27px)/1.3 "Alegreya Sans",system-ui,sans-serif;padding:11px 0;outline:none;resize:none;min-height:54px;max-height:9em;overflow:hidden}
+.pbox textarea::placeholder{color:#8a85b6;font-weight:400}
+.pbox .go{flex:none;border:0;border-radius:999px;background:var(--gold);color:#2b1d00;font-weight:700;font-size:19px;padding:0 24px;min-height:54px}
+.pbox .go:hover{background:var(--gold2)}
+.pbox .go:disabled{opacity:.55;cursor:default}
+.trener{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:14px auto 0;max-width:760px;font-size:15px}
+.pk{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mut);transition:.25s}
+.pk i{width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;display:inline-grid;place-items:center;font-style:normal;font-size:11px;line-height:1}
+.pk.ok{color:var(--acc);border-color:#86e3d355;background:#86e3d312}
+.pk.ok i{background:var(--acc);border-color:var(--acc)}
+.pk.ok i::after{content:"";width:6px;height:3px;border:solid #0d2a26;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.pk.zle{color:var(--rose);border-color:#ffb3a766}
+.pk[data-k="czas"]:not(.ok){border-style:dashed}
+.temat{border-radius:999px;padding:5px 12px;background:#f4cf7a22;color:var(--gold2)}
+.dodaj{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:10px auto 0;font-size:15px;color:var(--mut)}
+.dodaj button,.chips button,.porada button{border:1px solid var(--line);background:#0d1028aa;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;font-size:16px}
+.dodaj button:hover,.chips button:hover,.porada button:hover{border-color:var(--gold);color:var(--gold2)}
+.porada{max-width:680px;margin:16px auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px 18px;text-align:left;font-size:17px}
+.porada p{margin:0 0 8px}.porada p:last-child{margin:0}
+.porada .wybory{display:flex;flex-wrap:wrap;gap:8px}
+.porada.pomoc{border-color:var(--acc);background:#13303a}
+.porada.pomoc a{color:var(--acc);font-weight:700}
+.scena{position:relative;max-width:640px;margin:10px auto 0;aspect-ratio:640/440}
+.scena canvas{display:block;width:100%;height:100%}
+.napis{position:absolute;left:0;right:0;top:4%;text-align:center;pointer-events:none}
+.slowo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(58px,13vw,104px);line-height:1;letter-spacing:.02em;background:linear-gradient(180deg,#fff4cf,#f4cf7a 55%,#c99a3e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px #f4cf7a55);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s,transform .5s}
+.slowo.nie,.slowo.rnie{background-image:linear-gradient(180deg,#ffe3dd,#ffb3a7 55%,#d9786b);filter:drop-shadow(0 0 26px #ffb3a755)}
+.slowo.moze{background-image:linear-gradient(180deg,#e6fffa,#86e3d3 55%,#4fae9e);filter:drop-shadow(0 0 26px #86e3d355)}
+.slowo.on{opacity:1;transform:none}
+.ruch{color:var(--mut);font-size:16px;margin:6px auto 0;max-width:24em;padding:0 10px;text-shadow:0 1px 8px #0d1028}
+.scena.pyta .ruch{color:var(--gold2)}
+#wynik{max-width:760px;margin:0 auto}
+.karta{background:linear-gradient(180deg,#1d2250,#171b40);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3.4vw,32px);margin:6px 0 18px}
+.karta .q{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,28px);line-height:1.2;color:var(--gold2);border-left:3px solid var(--acc);padding-left:14px;margin:0 0 14px}
+.karta .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:15px;margin:0 0 12px}
+.karta .meta b{color:var(--ink);font-weight:500}
+.sila{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
+.sila i{width:16px;height:6px;border-radius:3px;background:var(--line)}
+.sila i.on{background:var(--gold)}
+.karta .zn{font-size:clamp(19px,2.2vw,21px);margin:0 0 12px}
+.karta .rd{background:var(--gold2);color:#221a35;border-radius:16px;padding:12px 16px;margin:0 0 12px;font-size:18px}
+.karta .rd b{color:#7a5310}
+.karta .uw{border:1px solid #86e3d366;background:#86e3d312;border-radius:14px;padding:10px 14px;font-size:16px;margin:0 0 12px}
+.karta .ten{font-size:15px;color:var(--mut);margin:0}
+.dalej{display:grid;gap:10px;margin:16px 0 0}
+.dalej a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:18px;padding:14px 16px;min-height:60px}
+.dalej .glowny{background:var(--gold);color:#2b1d00}
+.dalej .glowny:hover{background:var(--gold2)}
+.dalej .drugi{border:1px solid var(--line);color:var(--ink)}
+.dalej .drugi:hover{border-color:var(--mut)}
+.dalej b{display:block;font-size:19px}
+.dalej span span{display:block;font-size:15.5px;opacity:.85}
+.dalej svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.dalej .str{margin-left:auto;width:22px;height:22px}
+.akcje{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.akcje button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:16px}
+.akcje button:hover{border-color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:4px auto 0;max-width:760px}
+.chips span{color:var(--mut);font-size:15px;margin-right:2px}
+.historia{max-width:760px;margin:34px auto 0}
+.historia h2{font-size:30px}
+.hwiersz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border-top:1px solid var(--line);padding:10px 0}
+.hwiersz .hq{flex:1 1 260px;font-size:17px}
+.hwiersz .hd2{color:var(--mut);font-size:14px;display:block}
+.hwiersz .ho{font-weight:700;color:var(--gold2);min-width:6.5em}
+.hwiersz .ho.nie,.hwiersz .ho.rnie{color:var(--rose)}.hwiersz .ho.moze{color:var(--acc)}
+.hwiersz .hs{display:flex;gap:6px}
+.hwiersz .hs button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:4px 12px;min-height:38px;font-size:14.5px}
+.hwiersz .hs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#0d2a26}
+.hsuma{margin:10px 0 4px}
+.link{background:transparent;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;font-size:15px}
+.tresc{max-width:820px;margin:40px auto 0}
+.tresc h2{font-size:clamp(26px,3.4vw,34px);margin-top:28px}
+.tresc p,.tresc li{font-size:18px}
+.info{display:grid;grid-template-columns:1fr;gap:18px;margin:46px 0 20px}
+.info section{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.info h2{font-size:27px}
+.info p{font-size:17px;margin:0}
+.pytania h2{font-size:30px;margin-top:30px}
+.pytania p a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink)}
+.pytania p a:hover{border-color:var(--gold);color:var(--gold2)}
+.okr{font-size:15px;color:var(--mut);margin:0 0 -10px}.okr a{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold2);color:#221a35;border-radius:999px;padding:10px 20px;font-weight:500;box-shadow:0 8px 24px #0008;z-index:50}
+@media(min-width:760px){.info{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pbox{padding-left:18px;border-radius:26px}.pbox .go{padding:0 18px;font-size:18px}.napis{top:3%}.trener{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.slowo{transition:none}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Co zrobić, gdy wahadło mówi „może”?","acceptedAnswer":{"@type":"Answer","text":"Daj sobie czas i zbierz więcej informacji. Krążenie wahadła oznacza, że sprawa jeszcze się nie rozstrzygnęła."}},{"@type":"Question","name":"Jak działa wróżba tak czy nie z wahadełka?","acceptedAnswer":{"@type":"Answer","text":"Wpisujesz pytanie zaczynające się od „Czy”, a wahadło odpowiada ruchem: w przód i w tył znaczy „tak”, na boki „nie”, a krążenie „może”. Do odpowiedzi dostajesz wyjaśnienie i radę."}},{"@type":"Question","name":"Czy to samo pytanie da inną odpowiedź?","acceptedAnswer":{"@type":"Answer","text":"Nie tego samego dnia. To samo pytanie zadane dziś dostaje tę samą odpowiedź, więc nie ma sensu losować do skutku. Jutro możesz zapytać znowu."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wróżba tak czy nie","item":"https://platform.expert/taknie/"},{"@type":"ListItem","position":2,"name":"Czy to dobra decyzja?","item":"https://platform.expert/taknie/czy-to-dobra-decyzja.html"}]}</script>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="./"><img src="ikona.svg" alt="" width="30" height="30">Tak czy nie</a>
+<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../imiona/">Imiona</a><a href="../zgodnosc/">Zgodność</a></nav></div></header>
+<main>
+<section class="hero"><p class="okr"><a href="./">Wróżba tak czy nie</a> · Czy to dobra decyzja?</p>
+<h1>Czy to dobra decyzja?</h1>
+<p class="lead">Pytanie już czeka w polu. Zmień je po swojemu albo od razu naciśnij „Zapytaj”.</p>
+<form class="pytanie" id="form" action="./" autocomplete="off">
+<div class="pbox"><textarea id="q" name="q" rows="1" maxlength="160" placeholder="Czy…" aria-label="Twoje pytanie" enterkeyhint="send" spellcheck="false">Czy to dobra decyzja?</textarea>
+<button type="submit" class="go" id="zapytaj">Zapytaj</button></div>
+</form>
+<div class="trener" id="trener" aria-live="polite">
+<span class="pk" data-k="zamkniete"><i></i>Zaczyna się od „Czy”</span><span class="pk" data-k="jedna"><i></i>Jedna sprawa</span><span class="pk" data-k="czas"><i></i>Jest termin</span><span class="temat hidden" id="temat"></span>
+</div>
+<div class="dodaj hidden" id="dodaj"><span>Dodaj termin:</span></div>
+<div class="porada hidden" id="podp" aria-live="polite"></div>
+</section>
+
+<section class="scena" id="scena" aria-label="Wahadło">
+<canvas id="wahadlo" width="640" height="440" role="img" aria-label="Wahadło nad tablicą: tak w przód i w tył, nie na boki, może po okręgu"></canvas>
+<div class="napis" id="napis"><div class="slowo" id="slowo"></div><div class="ruch" id="ruch">Wpisz pytanie i naciśnij „Zapytaj”</div></div>
+</section>
+
+<div id="wynik" aria-live="polite"></div>
+<div class="chips" id="chips"><span>Na przykład:</span><button type="button">Czy on mnie kocha?</button><button type="button">Czy dostanę tę pracę?</button><button type="button">Czy to dobry moment na zmianę?</button></div>
+
+<section class="historia hidden" id="historia"><h2>Twoje pytania</h2><p class="mut small">Zapisane tylko w tej przeglądarce. Wróć za jakiś czas i zaznacz, czy się sprawdziło.</p><div id="hLista"></div><p class="hsuma mut small" id="hSuma"></p><button type="button" class="link" id="hCzysc">Wyczyść historię</button></section>
+
+<section class="tresc"><h2>Nazwij decyzję</h2><p>Odpowiedź jest wyraźniejsza, gdy pytanie mówi, o co chodzi: „Czy przeprowadzka do Krakowa to dobra decyzja?”, „Czy warto zmienić pracę w tym roku?”.</p><h2>Gdy masz dwie możliwości</h2><p>Wahadło odpowiada na jedną rzecz naraz. Zapytaj o każdą możliwość osobno albo rozłóż Dwie drogi we Wróżce, gdzie każda droga ma swoje karty.</p><h2>Słuchaj też siebie</h2><p>Zwróć uwagę, co poczujesz, gdy zobaczysz odpowiedź. Ulga albo rozczarowanie często mówią więcej niż samo słowo.</p><p><a href="./">Zadaj własne pytanie wahadłu</a></p></section>
+
+<div class="info">
+<section><h2>Jak czytać wahadło?</h2><p>Tak jak w tradycji radiestezji: gdy wahadło kołysze się w przód i w tył, odpowiedź brzmi „tak”. Gdy kołysze się na boki, to „nie”. Gdy krąży, sprawa jeszcze się waży. Im szerszy ruch, tym wyraźniejsza odpowiedź, dlatego są też „raczej tak” i „raczej nie”.</p></section>
+<section><h2>Jak zadać dobre pytanie?</h2><p>Zacznij od „Czy”, pytaj o jedną sprawę i dodaj termin, na przykład „w tym miesiącu”. Zamiast „Co z moją pracą?” zapytaj „Czy dostanę tę pracę do końca stycznia?”. Podpowiedzi nad wahadłem pokażą, czy pytanie jest gotowe.</p></section>
+<section><h2>Dlaczego ta sama odpowiedź?</h2><p>To samo pytanie zadane tego samego dnia dostaje tę samą odpowiedź. Wahadło nie losuje do skutku: pytanie zadane dziesięć razy nie staje się prawdziwsze. Jutro możesz zapytać znowu.</p></section>
+<section><h2>Czego wahadło nie powie?</h2><p>Wróżba jest zabawą i chwilą refleksji, a nie poradą lekarza, prawnika ani doradcy finansowego. Na pytania o czyjąś śmierć wahadło nie odpowiada. Twoje pytania nie są nigdzie wysyłane: wszystko dzieje się w twojej przeglądarce.</p></section>
+</div>
+
+<section class="pytania">
+<h2>Pytania, które ludzie zadają najczęściej</h2>
+<p><a href="czy-on-mnie-kocha.html">Czy on mnie kocha?</a><a href="czy-ona-mnie-kocha.html">Czy ona mnie kocha?</a><a href="czy-wroci.html">Czy wróci?</a><a href="czy-sie-odezwie.html">Czy się odezwie?</a><a href="czy-bedziemy-razem.html">Czy będziemy razem?</a><a href="czy-on-mnie-zdradza.html">Czy on mnie zdradza?</a><a href="czy-dostane-prace.html">Czy dostanę tę pracę?</a><a href="czy-dostane-podwyzke.html">Czy dostanę podwyżkę?</a><a href="czy-zdam-egzamin.html">Czy zdam egzamin?</a><a href="czy-spotkam-milosc.html">Czy spotkam miłość?</a><a href="czy-wygram.html">Czy wygram?</a></p>
+</section>
+</main>
+<footer>Teksty autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../imiona/">Imiennik</a> · <a href="../zgodnosc/">Zgodność w parze</a></footer>
+<script src="silnik.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

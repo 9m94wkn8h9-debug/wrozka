@@ -21,8 +21,8 @@ for (const w of S.lista) {
 const css = fs.readFileSync(dir + 'src/styl.css', 'utf8');
 const naglowek = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
-const nav = `<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../zgodnosc/">Zgodność</a></nav>`;
-const stopka = `<footer>Pochodzenie i daty imienin: tradycja i językoznawstwo. Opisy autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../zgodnosc/">Zgodność w parze</a></footer>`;
+const nav = `<nav><a href="../wrozka/">Wróżka</a><a href="../sennik/">Sennik</a><a href="../horoskop/">Horoskop</a><a href="../ksiezyc/">Księżyc</a><a href="../liczby/">Liczby</a><a href="../zgodnosc/">Zgodność</a><a href="../taknie/">Tak czy nie</a></nav>`;
+const stopka = `<footer>Pochodzenie i daty imienin: tradycja i językoznawstwo. Opisy autorskie, do refleksji i rozrywki. <a href="../wrozka/">Wróżka: tarot, runy, numerologia</a> · <a href="../sennik/">Sennik</a> · <a href="../horoskop/">Horoskop</a> · <a href="../ksiezyc/">Kalendarz księżycowy</a> · <a href="../liczby/">Godziny lustrzane</a> · <a href="../zgodnosc/">Zgodność w parze</a> · <a href="../taknie/">Tak czy nie</a></footer>`;
 const alfa = l => l.slice().sort((a, b) => a.n.localeCompare(b.n, 'pl'));
 const grupa = (t, l) => `<h3>${t}</h3><p>${alfa(l).map(w => `<a href="${w.id}.html">${esc(w.n)}</a>`).join('')}</p>`;
 const zen = S.lista.filter(w => w.p === 'k'), mez = S.lista.filter(w => w.p === 'm');
