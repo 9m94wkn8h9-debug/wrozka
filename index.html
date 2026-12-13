@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wróżka – tarot i karty</title>
+<meta name="claude:search" content="Aplikacja do wróżenia z kart: tarot (78 kart, znaczenia proste i odwrócone) oraz klasyczne karty do gry w talii 24 lub 32 kart. Użytkownik zadaje pytanie, tasuje, sam wybiera karty z wachlarza i odkrywa je w rozkładach takich jak karta dnia, trzy karty, Krzyż Celtycki, rozkład miłosny czy podkowa, a potem czyta interpretację. Ciemnobordowy, nocny klimat ze złotymi, autorskimi kartami. Zawiera też cennik wróżb, dziennik i księgę znaczeń kart.">
+<meta name="description" content="Wróżby z tarota (78 kart) i z kart klasycznych: karta dnia, tak czy nie, trzy karty, Krzyż Celtycki, rozkład miłosny, podkowa. Interpretacje oparte na tradycji.">
+<meta property="og:title" content="Wróżka – tarot i karty">
+<meta property="og:description" content="Zadaj pytanie, potasuj i wybierz karty. Codzienna karta za darmo.">
+<meta name="theme-color" content="#200810">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#200810;--bg2:#2e0d18;--panel:#3a1220;--line:#5c2434;--ink:#f6ead2;--mut:#cdb69a;--gold:#e2bf6e;--gold2:#a8843f;--acc:#ff7a5c;--parch:#f2e4c4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 80% -10%,#5a1830 0,transparent 55%),radial-gradient(circle at 0 60%,#3d0f1d 0,transparent 45%),radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 70% 20%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff5 50%,transparent),radial-gradient(1px 1px at 90% 60%,#fff6 50%,transparent),radial-gradient(1px 1px at 10% 90%,#fff5 50%,transparent);background-attachment:fixed}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .4em;color:var(--parch)}
+h1{font-size:clamp(34px,5.5vw,54px);line-height:1.05}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 .8em}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#1a060dee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.logo{font-family:Cinzel,serif;font-weight:700;font-size:22px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:26px;height:26px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 12px;border-radius:999px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--bg);background:var(--gold)}
+.wallet{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--gold2);border-radius:999px;padding:6px 12px 6px 9px;background:transparent;min-height:40px;color:var(--parch)}
+.wallet svg{width:18px;height:18px}
+.wallet b{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--gold);color:#2a0a13;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#f0d28a;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--parch);border:1px solid var(--gold2)}
+.btn.ghost:hover{background:#ffffff10}
+.btn.acc{background:var(--acc);color:#2a0a13}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:var(--mut);font-size:16px}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--parch);background:#e2bf6e22}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1240px;margin:0 auto}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.heroart{position:relative;height:clamp(300px,42vw,470px);isolation:isolate}
+.heroart .hc{position:absolute;left:50%;bottom:6%;width:clamp(120px,15vw,190px);transform-origin:50% 120%;filter:drop-shadow(0 18px 24px #0009);animation:floaty 6s ease-in-out infinite}
+.heroart .hc svg{display:block;width:100%;height:auto}
+.heroart .hc:nth-child(1){transform:translateX(-50%) rotate(-22deg) translateX(-40%)}
+.heroart .hc:nth-child(2){transform:translateX(-50%) rotate(-7deg) translateX(-12%);animation-delay:-1.5s}
+.heroart .hc:nth-child(3){transform:translateX(-50%) rotate(8deg) translateX(14%);animation-delay:-3s}
+.heroart .hc:nth-child(4){transform:translateX(-50%) rotate(23deg) translateX(42%);animation-delay:-4.5s}
+.heroart .glow{z-index:-1;position:absolute;inset:10% 15% 0;background:radial-gradient(closest-side,#e2bf6e33,transparent);border-radius:50%}
+@keyframes floaty{50%{margin-bottom:10px}}
+.freebar{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--mut);font-size:15px}
+.freebar span{display:flex;gap:6px;align-items:center}
+.freebar i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+
+/* spread cards on home */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.sp{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#3a1220,#2a0b15);color:var(--ink);min-height:150px;transition:border-color .2s,transform .2s}
+.sp:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sp h3{margin:0;font-size:18px}
+.sp p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.sp .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.cost{display:inline-flex;gap:4px;align-items:center;color:var(--gold);font-weight:700}
+.cost svg{width:14px;height:14px}
+.cost.free{color:#9fe0b0}
+.mini{display:flex;gap:3px;height:34px;align-items:flex-end}
+.mini i{width:14px;height:24px;border-radius:2px;background:var(--gold2);opacity:.8}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+
+/* reading view */
+.picker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.picker .chip{flex:none;scroll-snap-align:start;display:flex;gap:8px;align-items:center}
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#2a0b15cc}
+.setup label.l{display:block;font-weight:700;margin-bottom:6px;color:var(--parch)}
+textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:#1a060d;padding:12px;font-size:16px;resize:vertical}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1a060d;padding:6px 10px;font-size:16px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--gold)}
+.spdesc{color:var(--mut);margin:12px 0 0;max-width:62em}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+
+.stage{position:relative;margin-top:22px;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#4a1527 0,#2a0b15 70%);border:1px solid var(--line);padding:18px 12px 22px;min-height:300px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:10px;border:1px solid #e2bf6e22;border-radius:14px;pointer-events:none}
+.hint{text-align:center;color:var(--mut);margin:4px 0 10px;min-height:1.5em}
+.hint b{color:var(--gold)}
+.pile{position:relative;height:var(--ph,220px);width:var(--pw,128px);margin:30px auto 20px}
+.pile .pc{position:absolute;inset:0}
+.pile .pc svg,.fc svg,.face svg{display:block;width:100%;height:100%}
+.pile.sh .pc:nth-child(odd){animation:rl 1.7s ease-in-out}
+.pile.sh .pc:nth-child(even){animation:rr 1.7s ease-in-out}
+@keyframes rl{0%,100%{transform:none}15%{transform:translateX(-70%) rotate(-8deg)}30%{transform:none}48%{transform:translateX(-70%) rotate(-8deg)}63%{transform:none}80%{transform:translateX(-70%) rotate(-8deg)}}
+@keyframes rr{0%,100%{transform:none}15%{transform:translateX(70%) rotate(8deg)}30%{transform:none}48%{transform:translateX(70%) rotate(8deg)}63%{transform:none}80%{transform:translateX(70%) rotate(8deg)}}
+.fan{position:relative;margin:0 auto;height:var(--fh,200px)}
+.fc{position:absolute;left:50%;top:14px;width:var(--fw);height:calc(var(--fw)*var(--ar));margin-left:calc(var(--fw)/-2);transform-origin:50% 380%;transform:rotate(var(--a));transition:transform .25s,opacity .35s;border:0;padding:0;background:none;filter:drop-shadow(0 3px 4px #0008)}
+.fc:hover,.fc:focus-visible{transform:rotate(var(--a)) translateY(-14px)}
+.fc.gone{opacity:0;transform:rotate(var(--a)) translateY(-60px);pointer-events:none}
+.fan.in .fc{animation:fanin .6s backwards}
+@keyframes fanin{from{transform:rotate(0)}}
+.picked{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:20px}
+.picked i{width:12px;height:18px;border-radius:2px;border:1px solid var(--gold2)}
+.picked i.on{background:var(--gold)}
+
+.board{position:relative;margin:8px auto}
+.c{position:absolute;perspective:900px;border:0;padding:0;background:none;animation:deal .55s backwards cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(-120px) scale(.6) rotate(-10deg);opacity:0}}
+.c .ci{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.c.up .ci{transform:rotateY(180deg)}
+.c .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 6px 8px #0009)}
+.c .face.f{transform:rotateY(180deg)}
+.c .face.f.rv svg{transform:rotate(180deg)}
+.c.x{z-index:3}
+.c.x .ci{transform:rotate(90deg)}
+.c.x.up .ci{transform:rotate(90deg) rotateY(180deg)}
+.c .no{position:absolute;top:-9px;left:-9px;z-index:4;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a0a13;font:700 13px/24px "Alegreya Sans",sans-serif;text-align:center}
+.c.sig .no{background:var(--acc)}
+.c:not(.up){cursor:pointer}
+.c:not(.up):hover .ci{transform:translateY(-6px)}
+.c.x:not(.up):hover .ci{transform:rotate(90deg) translateY(-6px)}
+.c.up.glow .face.f{filter:drop-shadow(0 0 14px #e2bf6eaa)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;color:var(--mut);font-size:14px}
+.legend b{color:var(--gold)}
+.acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* reading text */
+.reading{margin-top:26px}
+.yn{text-align:center;padding:10px 0 20px}
+.yn .ans{font-family:Cinzel,serif;font-size:clamp(44px,8vw,80px);color:var(--gold);line-height:1}
+.synth{padding:22px;border-radius:16px;background:var(--parch);color:#2a0a13;margin-bottom:18px}
+.synth h3{color:#5a1830}
+.synth p{margin-bottom:.6em}
+.synth .q{font-style:italic}
+.ri{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ri .th{width:84px;aspect-ratio:var(--ar);border:0;padding:0;background:none;cursor:zoom-in}
+.ri .th svg{width:100%;height:100%;display:block}
+.ri .th.rv svg{transform:rotate(180deg)}
+.ri .pos{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:2px}
+.ri .pd{color:var(--mut);font-size:15px;margin-bottom:6px}
+.ri h4{font-size:19px;margin:0 0 2px}
+.ri .kw{color:var(--acc);font-size:15px;margin-bottom:6px}
+.rvtag{font-family:"Alegreya Sans",sans-serif;font-weight:500;font-size:14px;color:var(--acc);margin-left:6px}
+.note{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#2a0b15}.note label{display:block;font-weight:700;margin-bottom:6px;color:var(--parch)}.je .n{display:block;color:var(--parch);font-style:italic;font-size:14px;margin-top:2px}
+.disc{font-size:14px;color:var(--mut);margin-top:14px}
+
+/* encyclopedia */
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:16px}
+.ec{border:0;background:none;padding:0;text-align:center;color:var(--mut);font-size:13px}
+.ec .fw{aspect-ratio:var(--ar);margin-bottom:4px;transition:transform .2s}
+.ec:hover .fw{transform:translateY(-4px)}
+.ec svg{width:100%;height:100%;display:block}
+.esec{margin-top:26px}
+
+/* journal */
+.jl{display:grid;gap:10px;margin-top:16px}
+.je{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#2a0b15;text-align:left;color:var(--ink);width:100%}
+.je:hover{border-color:var(--gold)}
+.je .t{font-weight:700}
+.je .s{color:var(--mut);font-size:14px}
+.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--mut)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.plan{padding:22px;border-radius:16px;border:1px solid var(--line);background:#2a0b15;display:flex;flex-direction:column;gap:8px}
+.plan.hot{border-color:var(--gold);background:linear-gradient(170deg,#4a1527,#2a0b15)}
+.plan .pr{font-family:Cinzel,serif;font-size:34px;color:var(--parch);line-height:1}
+.plan .pr small{font-size:15px;color:var(--mut);font-family:"Alegreya Sans",sans-serif}
+.plan ul{margin:4px 0 10px;padding-left:18px;color:var(--mut);font-size:15px;flex:1}
+.tag{align-self:flex-start;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--acc);color:#2a0a13;font-weight:700}
+.costs{display:grid;gap:8px;margin-top:14px}
+.costs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--gold)}
+.bar span:last-child{text-align:right;color:var(--mut)}
+.demo{display:inline-block;font-size:14px;color:#2a0a13;background:#9fe0b0;border-radius:6px;padding:2px 8px;font-weight:700}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:#0b0205cc;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.md{position:relative;max-width:640px;width:100%;max-height:92vh;overflow:auto;background:#2e0d18;border:1px solid var(--gold2);border-radius:18px;padding:24px}
+.md .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#1a060d;font-size:22px;line-height:1}
+.mdc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+.mdc .fw{aspect-ratio:var(--ar)}
+.mdc svg{width:100%;height:100%;display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--parch);color:#2a0a13;padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer ul{padding-left:18px;margin:0}
+[hidden]{display:none!important}
+
+@media(max-width:760px){
+ .hero,.setup,.twocol,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .heroart{height:250px;order:-1}
+ .heroart .hc{width:118px}
+ .mdc{grid-template-columns:110px minmax(0,1fr)}
+ .bar{grid-template-columns:110px minmax(0,1fr) 64px}
+ .ri{grid-template-columns:62px minmax(0,1fr)}.ri .th{width:62px}
+ .logo span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <a class="logo" href="#start" aria-label="Wróżka – strona główna"><svg viewBox="0 0 40 40" fill="none" stroke="#e2bf6e" stroke-width="2"><circle cx="20" cy="20" r="16"/><path d="M26 8a13 13 0 1 0 0 24a10 10 0 1 1 0-24Z" fill="#e2bf6e"/></svg><span>Wróżka</span></a>
+  <nav aria-label="Główne">
+   <a href="#start" data-v="start">Start</a>
+   <a href="#tarot" data-v="tarot">Tarot</a>
+   <a href="#klasyczne" data-v="klasyczne">Karty klasyczne</a>
+   <a href="#znaczenia" data-v="znaczenia">Znaczenia kart</a>
+   <a href="#dziennik" data-v="dziennik">Dziennik</a>
+   <a href="#cennik" data-v="cennik">Cennik</a>
+  </nav>
+  <button class="wallet" id="wallet" title="Twoje gwiazdki – kliknij, aby doładować"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6Z" fill="#e2bf6e"/></svg><b id="wc">3</b></button>
+ </div>
+</header>
+
+<main>
+<!-- START -->
+<section data-view="start">
+ <div class="band">
+  <div class="hero">
+   <div>
+    <h1>Zapytaj karty o to, co naprawdę ważne</h1>
+    <p class="lead">Tarot w pełnej talii 78 kart i tradycyjna kartomancja na 24 lub 32 kartach. Zadajesz pytanie, sam tasujesz i wybierasz karty z wachlarza, a interpretacja łączy znaczenie karty, jej miejsce w rozkładzie i twoje pytanie.</p>
+    <div class="ctas">
+     <button class="btn" data-quick="tarot:dzien">Wylosuj kartę dnia</button>
+     <a class="btn ghost" href="#tarot">Wybierz rozkład</a>
+    </div>
+    <div class="freebar"><span><i></i>Karta dnia i „tak czy nie” codziennie za darmo</span><span><i></i>3 gwiazdki na start</span></div>
+   </div>
+   <div class="heroart" id="heroart" aria-hidden="true"><div class="glow"></div></div>
+  </div>
+ </div>
+ <div class="band" style="background:#1a060d">
+  <div class="wrap twocol">
+   <div>
+    <h2>Tarot</h2>
+    <p class="mut">Talia Ridera–Waite’a w autorskiej oprawie: 22 Wielkie Arkana i 56 Małych. Znaczenia według „The Pictorial Key to the Tarot” A.E. Waite’a, z uwzględnieniem współczesnej praktyki.</p>
+    <div class="sgrid" id="homeT"></div>
+   </div>
+   <div>
+    <h2>Karty klasyczne</h2>
+    <p class="mut">Kartomancja zwykłą talią: polska tradycja 24 kart (od dziewiątki do asa) lub francuska talia pikietowa 32 kart. Z kartą osoby, kombinacjami i kartą życzeń.</p>
+    <div class="sgrid" id="homeC"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- READING (shared by tarot & klasyczne) -->
+<section data-view="tarot klasyczne" class="band" hidden>
+ <div class="wrap">
+  <h2 id="rtitle">Tarot</h2>
+  <div class="picker" id="picker" role="toolbar" aria-label="Rozkłady"></div>
+  <p class="spdesc" id="spdesc"></p>
+  <form class="setup" id="setup">
+   <div>
+    <label class="l" for="q">Twoje pytanie</label>
+    <textarea id="q" maxlength="300" placeholder="Np. Czy warto przyjąć nową pracę? Co czeka mój związek w najbliższych miesiącach?"></textarea>
+    <div class="row" style="margin-top:10px" id="topics" role="group" aria-label="Temat">
+     <button type="button" class="chip" data-t="ogolne" aria-pressed="true">Ogólnie</button>
+     <button type="button" class="chip" data-t="milosc" aria-pressed="false">Miłość</button>
+     <button type="button" class="chip" data-t="praca" aria-pressed="false">Praca i pieniądze</button>
+     <button type="button" class="chip" data-t="rozwoj" aria-pressed="false">Rozwój</button>
+    </div>
+   </div>
+   <div class="opts">
+    <label class="tog"><input type="checkbox" id="rev"> <span>Karty odwrócone</span></label>
+    <div id="copts" class="opts">
+     <div class="row"><label for="deck">Talia</label><select id="deck"><option value="24">24 karty – tradycja polska (9–A)</option><option value="32">32 karty – talia pikietowa (7–A)</option></select></div>
+     <div class="row"><label for="sig">Twoja karta</label><select id="sig"></select></div>
+     <p class="small mut" style="margin:0">Karta osoby według tradycji: kier – jasne włosy, karo – rude lub siwe, trefl – szatyn, pik – brunet.</p>
+    </div>
+    <div class="go"><button class="btn" id="startb" type="submit">Potasuj i wróż</button><span id="costl" class="cost"></span></div>
+   </div>
+  </form>
+  <div class="stage" id="stage">
+   <p class="hint" id="hint">Skup się na pytaniu i naciśnij „Potasuj i wróż”.</p>
+   <div id="sarea"></div>
+  </div>
+  <div class="reading" id="reading"></div>
+ </div>
+</section>
+
+<!-- ENCYCLOPEDIA -->
+<section data-view="znaczenia" class="band" hidden>
+ <div class="wrap">
+  <h2>Znaczenia kart</h2>
+  <p class="mut">Kliknij kartę, aby przeczytać jej znaczenie proste i odwrócone.</p>
+  <div class="row" role="group" aria-label="Talia"><button class="chip" data-e="tarot" aria-pressed="true">Tarot (78)</button><button class="chip" data-e="classic" aria-pressed="false">Karty klasyczne (32)</button></div>
+  <div id="ency"></div>
+ </div>
+</section>
+
+<!-- JOURNAL -->
+<section data-view="dziennik" class="band" hidden>
+ <div class="wrap">
+  <h2>Dziennik wróżb</h2>
+  <p class="mut">Każda wróżba zapisuje się tutaj, na tym urządzeniu. Wróć do niej, gdy sprawa się wyjaśni.</p>
+  <div class="jl" id="jl"></div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section data-view="cennik" hidden>
+ <div class="band">
+  <div class="wrap">
+   <h2>Płacisz za wróżbę, nie za abonament</h2>
+   <p class="mut" style="max-width:46em">Codzienna karta i szybkie „tak czy nie” są darmowe. Większe rozkłady kosztują gwiazdki, które kupujesz w pakietach: im większy pakiet, tym taniej za wróżbę. Dla stałych bywalców jest miesięczny dostęp bez limitu. <span class="demo">Wersja demonstracyjna: płatności są symulowane</span></p>
+   <div class="plans" id="plans"></div>
+  </div>
+ </div>
+ <div class="band" style="background:#1a060d">
+  <div class="wrap twocol">
+   <div>
+    <h3>Ile kosztuje rozkład</h3>
+    <div class="costs" id="costs"></div>
+   </div>
+   <div>
+    <h3>Cena jednej gwiazdki w pakietach</h3>
+    <div class="bars" id="bars"></div>
+    <p class="small mut" style="margin-top:14px">Pakiety zamiast płatności za każdą wróżbę osobno: przy kwotach rzędu 2–5 zł prowizje operatora (BLIK, karta) zjadałyby dużą część ceny, a pakiet zachęca do powrotu.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <h3>Na czym opieramy znaczenia</h3>
+   <ul>
+    <li>Tarot: A.E. Waite, <a href="https://sacred-texts.com/tarot/pkt/pktcont.htm">The Pictorial Key to the Tarot</a> (1911): znaczenia proste i odwrócone, Krzyż Celtycki („an ancient Celtic method”), powtarzające się karty w rozkładzie. Współczesne odczytania tam, gdzie praktyka odeszła od Waite’a (np. Gwiazda jako nadzieja).</li>
+    <li>Kartomancja: M. Ali, C.B. Case, <a href="https://gutenberg.org/ebooks/42008">Telling Fortunes by Cards</a> (1914): znaczenia 32 kart, karta osoby, kombinacje, metody gwiazdy i podkowy; tradycja talii pikietowej (<a href="https://theuncrossedpath.squarespace.com/blog/from-the-piquet-deck-to-divination-functions-of-the-32-playing-cards">przegląd</a>) i polska tradycja talii 24 kart.</li>
+   </ul>
+  </div>
+  <div>
+   <p>Wróżby mają charakter rozrywkowy i refleksyjny. Nie zastępują porady lekarza, prawnika ani doradcy finansowego.</p>
+   <p class="small">Grafiki kart są autorskie. Losowanie korzysta z kryptograficznego generatora liczb losowych przeglądarki.</p>
+  </div>
+ </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="md"><button class="x" id="mdx" aria-label="Zamknij">×</button><div id="mdb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const STAR='<svg viewBox="0 0 20 20"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6Z" fill="currentColor"/></svg>';
+let S={};
+try{S=JSON.parse(localStorage.getItem('wr_state')||'{}')||{}}catch(e){S={}}
+S=Object.assign({credits:3,sub:false,journal:[],rev:true,crev:false,deck:'24',sig:'D-kier',free:{}},S);
+const save=()=>{try{localStorage.setItem('wr_state',JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const plural=(n,a,b,c)=>n==1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
+
+/* ---------- TAROT DATA ---------- */
+const MAJ=[
+['Głupiec','nowy początek, spontaniczność, wolność, ryzyko','Krok w nieznane z otwartym sercem. Nowy etap, który zaczyna się od zaufania i ciekawości, a nie od planu. Waite widział tu też szaleństwo i nadmiar: entuzjazm bywa ślepy na przepaść.','Lekkomyślność, chaos albo paraliż przed decyzją. Albo ryzykujesz bez sensu, albo boisz się zrobić pierwszy krok.','Świeża, lekka relacja albo nowe uczucie: piękne, ale bez gwarancji.','Nowy pomysł, zmiana pracy, start czegoś własnego; sprawdź jednak grunt pod nogami.','Zaufaj sobie i zacznij, ale patrz, dokąd idziesz.',1,'tak'],
+['Mag','wola, umiejętności, działanie, sprawczość','Masz wszystkie narzędzia, by sprawić, żeby rzecz się wydarzyła. Zręczność, pewność siebie i skupiona wola: to karta inicjatywy.','Manipulacja, niewykorzystany talent, rozproszenie albo sztuczki. Ktoś może grać rolę, w którą sam nie wierzy.','Ktoś aktywnie zabiega o uczucie; urok i inicjatywa grają tu główną rolę.','Dobry moment na prezentację, negocjacje, start projektu: twoje kompetencje są widoczne.','Działaj teraz i użyj tego, co już masz.',2,'tak'],
+['Kapłanka','intuicja, tajemnica, ukryta wiedza, cisza','Nie wszystko jest jeszcze odsłonięte. Odpowiedź leży w intuicji i w tym, co niewypowiedziane; to czas słuchania, nie działania.','Ignorowanie intuicji, sekrety wychodzą na jaw, powierzchowność albo silne emocje zagłuszają wewnętrzny głos.','Uczucie głębokie, ale nieujawnione; ktoś coś skrywa albo czeka.','Zbieraj informacje i nie odkrywaj kart przedwcześnie.','Zaufaj przeczuciu i poczekaj, aż sprawa sama się odsłoni.',0,'może'],
+['Cesarzowa','obfitość, płodność, troska, zmysłowość','Kwitnienie i obfitość. Coś rośnie: uczucie, projekt, rodzina. Karta troski, piękna, natury i twórczej mocy.','Zastój w rozwoju, zaniedbanie siebie, nadopiekuńczość albo zależność od innych. Waite wskazuje też na niezdecydowanie.','Ciepła, dojrzała miłość i czułość; bywa zapowiedzią rodziny.','Projekt przynosi owoce; dobry czas na twórczą pracę i wzrost dochodów.','Zadbaj o siebie i daj sprawom czas, by dojrzały.',2,'tak'],
+['Cesarz','władza, struktura, stabilność, ojciec','Porządek, autorytet i stabilne zasady. Sprawa wymaga planu, odpowiedzialności i stanowczości; czasem to postać silnego mężczyzny lub przełożonego.','Tyrania, sztywność albo brak dyscypliny; walka o kontrolę, niedojrzałość w roli przywódcy.','Relacja stabilna i opiekuńcza, choć może brakować w niej czułości.','Hierarchia, szef, struktury: działaj według zasad, a zyskasz pozycję.','Ustal zasady i trzymaj się ich.',1,'tak'],
+['Kapłan','tradycja, nauka, instytucje, wartości','Tradycja, wspólnota i sprawdzone drogi. Nauczyciel, mentor, rytuał lub instytucja; Waite wiąże tę kartę także z małżeństwem i przymierzem.','Bunt wobec konwenansów, dogmatyzm albo zła rada; potrzeba własnej drogi zamiast cudzych reguł.','Związek formalny, ślub, wspólne wartości, albo presja oczekiwań rodziny.','Instytucje, szkolenia, formalności; postępuj zgodnie z procedurą.','Zasięgnij rady kogoś doświadczonego.',1,'tak'],
+['Kochankowie','miłość, wybór, harmonia, wartości','Miłość, przyciąganie i harmonia, ale też ważny wybór zgodny z sercem i wartościami. Próba, która zostaje przezwyciężona.','Nietrafiony wybór, rozdźwięk wartości, niezgoda w związku lub pokusa.','Silne uczucie, wzajemność, decyzja o byciu razem.','Partnerstwo, współpraca albo wybór między dwiema ofertami.','Wybierz to, co zgodne z twoimi wartościami.',2,'tak'],
+['Rydwan','zwycięstwo, determinacja, kontrola, ruch','Zwycięstwo dzięki woli i panowaniu nad przeciwnymi siłami. Ruch naprzód, podróż, sukces po walce.','Utrata kontroli, spory, porażka; siły ciągną w różne strony.','Ktoś walczy o relację; dużo emocji, które trzeba ujarzmić.','Awans, wygrana rywalizacja, szybki postęp.','Trzymaj lejce i jedź naprzód.',2,'tak'],
+['Moc','odwaga, siła wewnętrzna, cierpliwość, łagodność','Siła płynąca z łagodności i opanowania. Odwaga, wytrwałość, ujarzmienie trudnych emocji. U Waite’a: pełny sukces i uznanie.','Słabość, zwątpienie, utrata panowania albo nadużywanie siły.','Cierpliwość i czułość wygrywają; relacja wytrzyma próbę.','Wytrwałość przyniesie efekt; nie forsuj, przekonuj.','Bądź łagodny, ale stanowczy.',2,'tak'],
+['Pustelnik','samotność, refleksja, mądrość, poszukiwanie','Czas wycofania się i szukania odpowiedzi w sobie. Mądrość, ostrożność, przewodnik z latarnią.','Izolacja i ucieczka od ludzi albo przeciwnie: brak czasu na refleksję. U Waite’a: ukrywanie się, przesadny strach.','Potrzeba przestrzeni; uczucie może być teraz w tle.','Praca w pojedynkę, analiza, specjalizacja; nie spiesz się.','Zatrzymaj się i posłuchaj siebie.',0,'może'],
+['Koło Fortuny','los, zmiana, cykl, szczęśliwy traf','Koło się obraca: zmiana losu, szczęśliwy zbieg okoliczności, nowy cykl. U Waite’a: przeznaczenie, powodzenie.','Pech, opór wobec zmian, powtarzające się schematy.','Przeznaczone spotkanie albo zwrot w relacji.','Nieoczekiwana okazja; wykorzystaj moment.','Płyń z falą zmian.',1,'tak'],
+['Sprawiedliwość','prawda, równowaga, prawo, odpowiedzialność','Sprawiedliwy wynik, uczciwość, przyczyna i skutek. Sprawy prawne rozstrzygną się na korzyść tego, kto ma rację.','Niesprawiedliwość, stronniczość, komplikacje prawne, unikanie odpowiedzialności.','Relacja na równych prawach albo rozliczenie krzywd.','Umowy, sądy, formalności: zadbaj o rzetelność.','Postąp uczciwie i weź odpowiedzialność.',1,'tak'],
+['Wisielec','zawieszenie, poświęcenie, nowa perspektywa','Zatrzymanie, oczekiwanie i spojrzenie na sprawę z innej strony. Poświęcenie, które otwiera wgląd; u Waite’a: mądrość, intuicja, próba.','Daremne poświęcenie, upór, egoizm, przeciąganie tego, co nieuniknione.','Związek w zawieszeniu; ktoś czeka albo poświęca za dużo.','Projekt wstrzymany; wykorzystaj ten czas na zmianę podejścia.','Odpuść kontrolę i spójrz inaczej.',0,'może'],
+['Śmierć','koniec, przemiana, odcięcie, nowy rozdział','Zakończenie etapu i nieodwracalna przemiana. Nie zapowiada dosłownej śmierci: mówi o końcu czegoś, by mogło zacząć się nowe.','Opór przed zmianą, stagnacja, życie w zawieszeniu. U Waite’a: bezwład, letarg.','Koniec dawnej formy relacji: albo odrodzi się inaczej, albo się zamknie.','Zakończenie projektu lub pracy, restrukturyzacja.','Pozwól odejść temu, co się skończyło.',-1,'nie'],
+['Umiarkowanie','równowaga, cierpliwość, umiar, uzdrowienie','Złoty środek, harmonia, cierpliwe łączenie przeciwieństw. Uzdrowienie i spokojny postęp.','Brak umiaru, konflikt interesów, niecierpliwość, rozchwianie.','Spokojna, dojrzewająca relacja, kompromis.','Współpraca, mediacja, stopniowy postęp.','Zachowaj umiar i cierpliwość.',1,'tak'],
+['Diabeł','uzależnienie, pokusa, materializm, więzy','Więzy, które sami zakładamy: pokusa, uzależnienie, zazdrość, obsesja pieniądza lub namiętności. U Waite’a: wielka siła i fatum.','Uwolnienie się z więzów albo ich bolesne uświadomienie; drobniejsze słabości.','Silna namiętność, zazdrość, toksyczna zależność.','Pieniądz ponad wszystko, niewygodny układ, presja.','Zobacz, co cię trzyma: ten łańcuch da się zdjąć.',-1,'nie'],
+['Wieża','nagły przewrót, wstrząs, prawda, upadek','Nagły wstrząs, który burzy fałszywe konstrukcje. Bolesny, ale oczyszczający; prawda wychodzi na jaw.','Łagodniejsza wersja kryzysu, odwlekanie nieuniknionego, poczucie ucisku.','Gwałtowne zerwanie albo kryzys, który wszystko weryfikuje.','Nagła zmiana: utrata posady, upadek planu, reorganizacja.','Nie podtrzymuj tego, co i tak się wali.',-2,'nie'],
+['Gwiazda','nadzieja, inspiracja, odnowa, spokój','Nadzieja i jasne perspektywy po burzy. Odnowa, inspiracja, zaufanie do przyszłości. Waite podaje też dawne znaczenie straty, ale jako drugie wskazuje właśnie nadzieję.','Zniechęcenie, utrata wiary, pycha albo bezsilność.','Szczera, uzdrawiająca miłość; nadzieja na nowe uczucie.','Inspiracja, rozgłos, dobre perspektywy.','Wierz w swoją gwiazdę i dbaj o nadzieję.',2,'tak'],
+['Księżyc','iluzja, lęk, niepewność, ukryte sprawy','Mgła i złudzenia. Nie wszystko jest tym, czym się wydaje: lęki, ukryci przeciwnicy, oszustwo albo własne projekcje.','Mgła się rozwiewa; zostają drobniejsze oszustwa, niestałość, milczenie.','Niejasne uczucia, zazdrość, coś ukrytego.','Brak przejrzystości; czytaj drobny druk.','Nie podejmuj decyzji po omacku.',-1,'może'],
+['Słońce','radość, sukces, witalność, jasność','Radość, sukces i jasność sytuacji. Szczęście materialne, udany związek, zadowolenie.','Te same dary, ale w mniejszym stopniu; chwilowe zachmurzenie.','Szczęśliwa, otwarta miłość; dobry znak dla związku i rodziny.','Sukces, uznanie, dobre wyniki.','Pokaż się światu, to twój czas.',2,'tak'],
+['Sąd Ostateczny','przebudzenie, odnowa, rozliczenie, powołanie','Przebudzenie i odnowa. Rozliczenie z przeszłością, ważna decyzja, wezwanie do nowego życia.','Wahanie, strach przed werdyktem, odkładanie decyzji, surowa samokrytyka.','Powrót dawnej miłości albo dojrzałe rozliczenie relacji.','Ocena wyników, nowe powołanie, druga szansa.','Odpowiedz na wezwanie: czas na decyzję.',1,'tak'],
+['Świat','spełnienie, całość, sukces, podróż','Spełnienie i zamknięcie cyklu. Zasłużony sukces, nagroda, podróż albo przeprowadzka.','Niedokończone sprawy, zastój, brak domknięcia.','Pełnia w związku, poczucie bycia na swoim miejscu.','Ukończony projekt, sukces, praca za granicą.','Domknij cykl i świętuj.',2,'tak']
+];
+const SUITS=[
+{k:'b',name:'Buławy',gen:'Buław',el:'Ogień',dom:'energia, działanie, ambicja i twórczość',l:'W miłości Buławy oznaczają namiętność, flirt i inicjatywę.',w:'W pracy to energia, ambicja i nowe projekty.',a:'Działaj odważnie, ale nie spal się w zapale.'},
+{k:'k',name:'Kielichy',gen:'Kielichów',el:'Woda',dom:'uczucia, relacje, intuicja',l:'Kielichy to żywioł uczuć, więc w sprawach serca ta karta waży szczególnie dużo.',w:'W pracy liczą się tu relacje, atmosfera i satysfakcja.',a:'Słuchaj serca i dbaj o bliskich.'},
+{k:'m',name:'Miecze',gen:'Mieczy',el:'Powietrze',dom:'myśli, decyzje, konflikty i prawda',l:'Miecze w miłości mówią o rozmowach, decyzjach i napięciach; liczy się szczerość.',w:'W pracy to głowa: analiza, spory, umowy i decyzje.',a:'Myśl jasno i mów prawdę.'},
+{k:'d',name:'Denary',gen:'Denarów',el:'Ziemia',dom:'pieniądze, praca, ciało i dom',l:'Denary w uczuciach oznaczają stabilność, wspólny dom i wierność okazywaną czynami.',w:'W sprawach pracy i pieniędzy ta karta jest szczególnie mocna: dochody, majątek, fach.',a:'Stawiaj na konkret, cierpliwość i zdrowy rozsądek.'}
+];
+const RANKS=['As','Dwójka','Trójka','Czwórka','Piątka','Szóstka','Siódemka','Ósemka','Dziewiątka','Dziesiątka','Paź','Rycerz','Królowa','Król'];
+const MIN={
+b:[['początek, inspiracja, energia','Iskra nowego przedsięwzięcia: twórczy zapał, inicjatywa, narodziny pomysłu albo czegoś nowego.','Fałstart, zniechęcenie, opóźnienia; zapał gaśnie, zanim coś się zacznie.',2],
+['plany, decyzja, horyzont','Świat w zasięgu ręki: planowanie przyszłości i odwaga, by wyjść poza znane. Waite łączy tę kartę z bogactwem i wspaniałością.','Strach przed nieznanym, zaskoczenie, planowanie bez działania.',1],
+['ekspansja, perspektywy, handel','Ugruntowana siła i rozwój: twoje statki wypłynęły, przedsięwzięcie rośnie, współpraca przynosi efekt.','Koniec kłopotów albo przeciwnie: opóźnienia i rozczarowanie efektami.',1],
+['świętowanie, dom, harmonia','Spokojna przystań, świętowanie i harmonia; dom, zbiory, powód do radości.','Radość nadal jest obecna, choć mniej uroczysta; przejściowy niepokój w domu.',2],
+['rywalizacja, spory, konkurencja','Ostra rywalizacja i ścieranie się racji, bardziej przepychanka niż wojna.','Spory przechodzą w konflikty i oszustwa albo unikasz potrzebnej konfrontacji.',-1],
+['zwycięstwo, uznanie, dobre wieści','Zwycięstwo i publiczne uznanie; spełnione oczekiwania, dobre wiadomości.','Obawa przed porażką, nielojalność, sukces odłożony w czasie.',2],
+['obrona, odwaga, przewaga','Bronisz swojej pozycji z przewagą: odwaga, negocjacje, rywalizacja zakończona sukcesem.','Zakłopotanie, niepokój, niezdecydowanie; łatwo stracić to, co zdobyte.',1],
+['szybkość, wiadomości, podróż','Sprawy przyspieszają: szybkie wieści, podróż, ruch ku celowi. U Waite’a: strzały miłości.','Opóźnienia, chaotyczny pośpiech; strzały zazdrości, domowe sprzeczki.',1],
+['wytrwałość, czujność, ostatni wysiłek','Zmęczony, ale wciąż na posterunku: siła w przeciwnościach, gotowość, ostatnia prosta.','Przeszkody, wyczerpanie, nieufność przechodząca w obsesję.',0],
+['ciężar, przeciążenie, obowiązki','Za dużo na barkach: sukces, który stał się ciężarem, nadmiar obowiązków.','Zrzucenie ciężaru albo załamanie pod nim; trudności i intrygi.',-1],
+['entuzjazm, wiadomość, ciekawość','Młody, wierny posłaniec: dobra wiadomość, entuzjazm, chęć odkrywania.','Złe wieści, niezdecydowanie, przechwałki.',1],
+['wyjazd, przygoda, impulsywność','Wyjazd, przeprowadzka, zmiana miejsca; śmiała i impulsywna energia.','Zerwanie, przerwane plany, porywczość, niezgoda.',1],
+['pewność siebie, ciepło, zaradność','Ciepła, pewna siebie i życzliwa kobieta; gospodarność, sukces w interesach.','Zazdrość, oschłość, despotyzm; gospodarność przechodzi w skąpstwo.',1],
+['przywództwo, wizja, uczciwość','Szczery, uczciwy i energiczny mężczyzna z wizją; przywódca. U Waite’a także niespodziewany spadek.','Surowość, porywczość, nietolerancja: dobre intencje w złej formie.',1]],
+k:[['nowe uczucie, radość, obfitość serca','Serce przepełnione: nowa miłość, radość, płodność, emocjonalna obfitość.','Fałszywe uczucia, emocjonalna pustka, niestałość.',2],
+['związek, wzajemność, partnerstwo','Wzajemne przyciąganie, przyjaźń, zgoda, związek dwojga: jedna z najlepszych kart miłości.','Nieporozumienie, rozdźwięk, zazdrość albo pożądanie bez uczucia.',2],
+['radość, przyjaźń, świętowanie','Świętowanie, przyjaźń, spełnienie i radość we wspólnocie.','Przesada w zabawie, plotki, trójkąt, towarzyskie rozczarowanie.',2],
+['znużenie, apatia, przeoczona szansa','Znużenie i niezadowolenie mimo dostatku; nie zauważasz oferowanej szansy.','Przebudzenie z apatii, nowe znajomości, nowa okazja.',-1],
+['strata, żal, rozczarowanie','Żal po stracie, ale nie wszystko przepadło: dwa kielichy wciąż stoją.','Powrót nadziei, pogodzenie się ze stratą, powrót kogoś bliskiego.',-1],
+['wspomnienia, przeszłość, niewinność','Wspomnienia, dzieciństwo, powrót do przeszłości; czasem dawna znajomość.','Życie przeszłością albo przeciwnie: zwrot ku przyszłości i odnowa.',1],
+['iluzje, wybory, marzenia','Wiele kuszących możliwości, ale część to złudzenia; wyobraźnia, marzenia, chaos wyborów.','Jasność i determinacja: wybór zostaje dokonany.',-1],
+['odejście, poszukiwanie, porzucenie','Odchodzisz od czegoś, co już nie karmi duszy, nawet jeśli z zewnątrz wygląda na sukces.','Strach przed odejściem, powrót, ucieczka w zabawę.',0],
+['spełnienie życzeń, zadowolenie','Karta życzeń: zadowolenie, dostatek, spełnienie pragnień.','Samozadowolenie, przesyt, niespełnione oczekiwania.',2],
+['szczęście rodzinne, harmonia, dom','Pełnia szczęścia rodzinnego, harmonia, trwała miłość i przyjaźń.','Rozdźwięk w rodzinie, zawiedzione nadzieje na idealny dom.',2],
+['wrażliwość, wiadomość, intuicja','Wrażliwy młody człowiek, uczuciowa wiadomość, intuicja, propozycja.','Emocjonalna niedojrzałość, zwodzenie, kaprysy.',1],
+['propozycja, romantyzm, zaproszenie','Nadchodzi propozycja albo zaproszenie; romantyczny zalotnik, oferta.','Fałsz, podstęp, obietnice bez pokrycia.',1],
+['empatia, troska, intuicja','Kochająca, oddana, intuicyjna kobieta; empatia i mądrość serca.','Chwiejność emocjonalna, przewrażliwienie, nieszczerość.',1],
+['dojrzałość, hojność, spokój','Dojrzały, życzliwy i hojny mężczyzna; panowanie nad emocjami, opiekuńczość.','Emocjonalna manipulacja, nieuczciwość, chłód.',1]],
+m:[['przełom, jasność, prawda','Przełom i jasność umysłu: prawda przecina mgłę; triumf, zdecydowanie.','Zamęt, nadużycie siły, decyzje, które obrócą się przeciw tobie.',1],
+['impas, trudny wybór, zawieszenie broni','Impas i wstrzymywanie decyzji; równowaga utrzymana kosztem zamknięcia oczu na prawdę.','Prawda wychodzi na jaw; kłamstwo, nielojalność albo wymuszona decyzja.',0],
+['zawód, ból, rozstanie','Złamane serce, rozstanie, przykra prawda, rozdzielenie.','Wychodzenie z bólu albo zagubienie i zamęt po stracie.',-2],
+['odpoczynek, regeneracja, wycofanie','Czas odpoczynku i regeneracji; cisza przed kolejnym etapem.','Powrót do działania, ostrożność, mądre gospodarowanie siłami.',0],
+['konflikt, pusta wygrana, upokorzenie','Wygrana kosztem innych albo porażka i upokorzenie; spór, po którym nikt nie jest szczęśliwy.','Pojednanie po sporze albo dalsze straty i żal.',-2],
+['przejście, podróż, spokojniejsze wody','Przechodzisz na spokojniejsze wody: podróż, zmiana, wyjście z trudnej sytuacji.','Utknięcie, niedokończona podróż; wyznanie, ujawnienie.',1],
+['podstęp, strategia, ukradkowość','Działanie po cichu, strategia, czasem podstęp albo próba ucieczki od odpowiedzialności.','Dobra rada, powrót tego, co zabrane; wyrzuty sumienia.',-1],
+['ograniczenie, bezradność, pułapka myśli','Poczucie uwięzienia, ograniczenia i krytyki; często więzy są w głowie.','Uwolnienie się albo niepokój i nieprzewidziane trudności.',-1],
+['lęk, zmartwienie, bezsenność','Niepokój, bezsenne noce, rozpacz; strach bywa większy niż realne zagrożenie.','Podejrzliwość, wstyd albo powolne wychodzenie z lęku.',-2],
+['koniec, dno, wyczerpanie','Dno i bolesny koniec, ale niżej już się nie da, więc dalej jest już tylko świt.','Powolna poprawa; chwilowa korzyść, która nie jest trwała.',-2],
+['czujność, ciekawość, obserwacja','Czujny obserwator: ciekawość, nadzór, nowe informacje, czasem szpiegowanie.','Plotki, brak przygotowania, złośliwość.',0],
+['szybkie działanie, ambicja, gwałtowność','Śmiałe, szybkie działanie, odwaga, obrona; bohater, który pędzi do boju.','Nieroztropność, agresja, pośpiech bez planu.',0],
+['niezależność, bystrość, szczerość','Bystra, niezależna kobieta; jasne sądy i szczerość. Tradycyjnie także samotność, wdowieństwo, smutek.','Złośliwość, chłód, okrutne słowa, uprzedzenia.',0],
+['autorytet, intelekt, sprawiedliwość','Mężczyzna władzy i rozumu: sędzia, prawnik, doradca; jasne zasady, chłodna ocena.','Okrucieństwo, nadużycie władzy, złe intencje.',0]],
+d:[['nowa szansa finansowa, dobrobyt','Szansa materialna: nowe źródło dochodu, dobrobyt, solidne fundamenty.','Zmarnowana okazja, chciwość, nietrafiona inwestycja.',2],
+['żonglowanie, elastyczność, zmienność','Żonglujesz obowiązkami i pieniędzmi; elastyczność, zmiana, wiadomości na piśmie.','Przeciążenie, chaos w finansach, wymuszona wesołość.',0],
+['fach, współpraca, uznanie','Praca zespołowa i mistrzostwo w fachu; uznanie za kompetencje.','Przeciętność, brak współpracy, niedbała robota.',1],
+['oszczędność, kontrola, posiadanie','Trzymasz mocno to, co masz: bezpieczeństwo i oszczędności, ale też skąpstwo.','Opóźnienia, utrata kontroli nad pieniędzmi albo kurczowe trzymanie się.',0],
+['niedostatek, trudności, wykluczenie','Trudności materialne, poczucie wykluczenia; pomoc jest blisko, choć jej nie widzisz.','Wychodzenie z kłopotów albo dalszy chaos i rozrzutność.',-2],
+['hojność, pomoc, dzielenie się','Hojność, dawanie i otrzymywanie, pomoc, sprawiedliwy podział.','Długi, zależność, chciwość, zazdrość.',1],
+['cierpliwość, ocena, inwestycja','Zatrzymujesz się, by ocenić plony: cierpliwość, inwestycja na dłużej.','Niecierpliwość, niepokój o pieniądze, wysiłek bez efektu.',0],
+['pilność, nauka, doskonalenie','Sumienna praca, nauka zawodu, doskonalenie umiejętności.','Rutyna, perfekcjonizm albo brak ambicji; spryt zamiast rzetelności.',1],
+['niezależność, dostatek, komfort','Dostatek osiągnięty własną pracą; niezależność, wygoda, rozsądek.','Pozory dobrobytu, nieuczciwość, finansowa zależność.',2],
+['bogactwo, rodzina, dziedzictwo','Trwały dobrobyt, rodzina, dom, dziedzictwo i tradycja.','Spory o pieniądze lub spadek, ryzyko strat.',2],
+['nauka, ambicja, nowa możliwość','Pilny uczeń, wiadomość o pieniądzach lub pracy, nowa możliwość.','Rozrzutność, brak skupienia, niekorzystne wieści.',1],
+['rzetelność, sumienność, systematyczność','Powolny, ale pewny postęp; obowiązkowość, rzetelność, praca u podstaw.','Bezczynność, stagnacja, zniechęcenie.',1],
+['praktyczność, opiekuńczość, dostatek','Praktyczna, ciepła i zaradna kobieta; dostatek i poczucie bezpieczeństwa.','Nieufność, zaniedbanie, zamartwianie się o pieniądze.',1],
+['sukces materialny, stabilność, interesy','Mężczyzna sukcesu i stabilności; zmysł do interesów, hojność, solidność.','Chciwość, korupcja, materializm, ryzykowne interesy.',1]]
+};
+const ROM=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const TAROT=[];
+MAJ.forEach((m,i)=>TAROT.push({id:'t'+i,sys:'tarot',major:true,n:i,name:m[0],kw:m[1],up:m[2],rv:m[3],l:m[4],w:m[5],a:m[6],v:m[7],yn:m[8]}));
+SUITS.forEach(s=>MIN[s.k].forEach((m,i)=>TAROT.push({id:'t'+s.k+i,sys:'tarot',major:false,suit:s.k,r:i,name:RANKS[i]+' '+s.gen,kw:m[0],up:m[1],rv:m[2],v:m[3],yn:m[3]>=1?'tak':m[3]<=-1?'nie':'może'})));
+const TBY=Object.fromEntries(TAROT.map(c=>[c.id,c]));
+const SU=Object.fromEntries(SUITS.map(s=>[s.k,s]));
+
+/* Waite: recurrence of cards (Part III, sect. 5) */
+const REC={0:['korzystna okazja','drobny sukces'],1:['spory, rywalizacja','bezpieczeństwo'],2:['postęp','jedność'],3:['bliska podróż','temat do przemyśleń'],4:['regularność, porządek','determinacja'],5:['obfitość','powodzenie'],6:['intryga','słabość, niemoc'],7:['odwrócenie sytuacji','małżeństwo, związek'],8:['dobry przyjaciel','sukces'],9:['potępienie, surowa ocena','nowe warunki'],10:['poważne zmartwienia','spór'],11:['sprawy wielkiej wagi','ożywiona dyskusja'],12:['wielka debata','zwodzenie, plotki'],13:['wielkie zaszczyty','narada, ważne rozmowy']};
+
+/* ---------- CLASSIC DATA ---------- */
+const CS=[
+{k:'kier',name:'kier',red:true,dom:'miłość, dom, rodzina i radość',l:'Kiery to kolor serca, więc w sprawach uczuć ta karta mówi bardzo wyraźnie.',w:'W pracy kiery oznaczają dobrą atmosferę i życzliwych ludzi.'},
+{k:'karo',name:'karo',red:true,dom:'pieniądze, sprawy, wiadomości i podróże',l:'Karo w uczuciach to sprawy praktyczne: wiadomości, spotkania, czasem rachunek zysków i strat.',w:'Karo to kolor pieniędzy i interesów, więc w sprawach pracy waży najwięcej.'},
+{k:'trefl',name:'trefl',red:false,dom:'praca, przyjaźń, powodzenie i interesy',l:'Trefl w miłości to przyjaźń, lojalność i wspólne plany.',w:'Trefl wróży powodzenie w pracy i pomoc życzliwych ludzi.'},
+{k:'pik',name:'pik',red:false,dom:'przeszkody, troski, sprawy trudne i urzędowe',l:'Pik w uczuciach to ostrzeżenie: zazdrość, smutek albo przeszkoda.',w:'W pracy pik zapowiada trudności, formalności albo nieprzychylnych ludzi.'}
+];
+const CR=['7','8','9','10','W','D','K','A'];
+const CRN={'7':'Siódemka','8':'Ósemka','9':'Dziewiątka','10':'Dziesiątka','W':'Walet','D':'Dama','K':'Król','A':'As'};
+const CM={
+kier:[['Myśli i nadzieje, drobna radość, upominek; ktoś o tobie myśli.','Pragnienia, które jeszcze się nie spełniają; drobna przesyłka.',1],
+['Uczucie młodej osoby, zaproszenie, spotkanie towarzyskie, spełnione nadzieje.','Obojętność w uczuciach albo nadmiar emocji.',1],
+['Karta życzeń: spełnienie marzeń, szczęście, harmonia, zwycięstwo.','Chwilowe kłopoty, zmęczenie; spełnienie odsunięte w czasie.',2],
+['Radość, wesele, miła niespodzianka; dobre chwile w gronie bliskich.','Niespodzianka, czasem spadek; drobna zazdrość otoczenia.',2],
+['Młody jasnowłosy mężczyzna: przyjaciel lub adorator; myśli o miłości.','Lekkoduch, niestały zalotnik, rozczarowanie.',1],
+['Jasnowłosa, życzliwa kobieta: wierna przyjaciółka lub ukochana.','Kobieta zawiedziona w miłości; przeszkoda w uczuciach.',1],
+['Jasnowłosy, szlachetny mężczyzna: życzliwy, hojny; ukochany lub opiekun.','Mężczyzna rozgniewany lub zawiedziony; rozczarowanie.',1],
+['Dom, miłość, szczęście rodzinne; list miłosny lub dobra wiadomość.','Wizyta przyjaciela, zmiana w domu, wymuszona radość.',2]],
+karo:[['Dobra wiadomość, zamiary, drobne pieniądze.','Sprzeciw, irytacja, drobne kłopoty.',1],
+['Krótka podróż, wyjazd za miasto, sprawy majątkowe; zaloty.','Przykre plotki, niepokój w drodze.',0],
+['Nowe przedsięwzięcie, korzyść, ale też rozłąka.','Opóźnienia, kłótnia w rodzinie, kłopoty finansowe.',0],
+['Pieniądze, zmiana miejsca, podróż, sprawy za granicą.','Niepewne pieniądze, przeprowadzka nie po myśli.',1],
+['Posłaniec i wiadomość; młody człowiek, czasem plotkarz lub niepewny przyjaciel.','Zła wiadomość, wścibski człowiek.',0],
+['Kobieta o rudych lub bardzo jasnych włosach; towarzyska, lubi plotkować.','Złośliwa kobieta, rywalka, intrygi.',0],
+['Wpływowy mężczyzna (wojskowy, urzędnik), rudy lub siwy; sprawy urzędowe.','Zagrożenie ze strony wpływowego człowieka, kłopoty w interesach.',0],
+['List, dokument, umowa, ważna wiadomość.','Wiadomość z opóźnieniem, kłopot z dokumentami.',1]],
+trefl:[['Drobne pieniądze, gospodarność, dziecko, miłe towarzystwo.','Przeszkody, zamieszanie, opóźnienia.',1],
+['Miła, młoda kobieta (szatynka); sympatia, towarzyska radość.','Wyjazd, rozstanie, niestosowne zachowanie.',1],
+['Coś wydarzy się wkrótce: skutek, rezultat, prezent. Uwaga na nieostrożność.','Prezent albo drobna wygrana; przestroga przed hazardem.',1],
+['Niespodziewane pieniądze, zysk, dobra przyszłość; daleka podróż.','Ukochana osoba, dom; czasem drobna strata.',2],
+['Młody szatyn: odważny przyjaciel lub zalotnik.','Porywczość, gniew, lekkomyślność.',1],
+['Szatynka: serdeczna, rozmowna, czasem porywcza; dobra przyjaciółka.','Zazdrość i złośliwość.',1],
+['Szatyn: szczery i hojny przyjaciel, człowiek pomocny.','Rozczarowanie, nieszczery doradca.',1],
+['Pomyślność, pieniądze, sukces; szczęśliwa passa.','Prezent albo miłość; korzyść, która przychodzi okrężną drogą.',2]],
+pik:[['Oczekiwanie i nadzieja, ale też drobne zmartwienia.','Niezdecydowanie; dobra rada przyjaciela.',0],
+['Zła wiadomość, nieostrożność, gorsze samopoczucie.','Rozwiane ambicje, odrzucona propozycja.',-1],
+['Najcięższa karta talii: rozczarowanie, strata, smutek, porażka.','Opóźnienie, zawód, odejście kogoś.',-2],
+['Łzy, zazdrość, troski, ograniczenia.','Krótkotrwały smutek, strata; wieczorne spotkanie.',-1],
+['Młody brunet, niezbyt życzliwy; intrygant, nieprzyjemna wiadomość.','Zdrada, wścibstwo, plany przeciw tobie.',-1],
+['Brunetka: kobieta surowa lub samotna (tradycyjnie wdowa).','Złośliwa, zawistna kobieta; kłopoty w małżeństwie.',-1],
+['Brunet, człowiek władzy lub zawodu zaufania publicznego: prawnik, lekarz, sędzia.','Wróg, nieuczciwy prawnik, przegrana sprawa.',0],
+['Ważna, często przykra wiadomość; koniec pewnego etapu, rozstanie, urzędowe pismo.','Smutek, zawód, przykre wieści.',-2]]
+};
+const CLAB={A:['Dwa asy','Trzy asy','Cztery asy'],K:['Dwóch królów','Trzech królów','Czterech królów'],D:['Dwie damy','Trzy damy','Cztery damy'],W:['Dwa walety','Trzy walety','Cztery walety'],'10':['Dwie dziesiątki','Trzy dziesiątki','Cztery dziesiątki'],'9':['Dwie dziewiątki','Trzy dziewiątki','Cztery dziewiątki'],'8':['Dwie ósemki','Trzy ósemki','Cztery ósemki'],'7':['Dwie siódemki','Trzy siódemki','Cztery siódemki']};
+const CLASSIC=[];
+CS.forEach(s=>CR.forEach((r,i)=>{const m=CM[s.k][i];CLASSIC.push({id:'c'+r+s.k,sys:'classic',suit:s.k,r,name:CRN[r]+' '+s.name,up:m[0],rv:m[1],v:m[2]})}));
+const CBY=Object.fromEntries(CLASSIC.map(c=>[c.id,c]));
+const CSU=Object.fromEntries(CS.map(s=>[s.k,s]));
+const COMBO={A:['wielkie zmiany i ważne wydarzenia; tradycyjnie zaszczyty lub pieniądze','dobre wieści, powodzenie','spotkanie, porozumienie, związek'],K:['zaszczyty, wielkie powodzenie','nowe przedsięwzięcie zakończy się sukcesem','współpraca, dobra rada'],D:['przyjęcie, towarzystwo, zabawa','plotki i kłótnie','przyjaźń albo rywalizacja dwóch kobiet'],W:['hałaśliwe spotkanie, zabawa','spory i niepokój wśród znajomych','intryga, niepokój'],'10':['wielki zysk, sukces','zmiana sytuacji, nowe obowiązki','niespodziewana zmiana, zysk'],'9':['niespodzianka','pomyślność, zadowolenie','drobne zyski, sprawy urzędowe'],'8':['nowa znajomość, krótka podróż','myśli o związku lub małżeństwie','flirt, przelotne uczucie'],'7':['intrygi; uważaj na nieszczerość','radość, ale i drobne słabości','drobna niespodzianka, wzajemna sympatia']};
+
+/* ---------- SPREADS ---------- */
+const P=(n,d,r)=>({n,d,r});
+const SPREADS={
+tarot:[
+{id:'dzien',name:'Karta dnia',cost:0,daily:true,desc:'Jedna karta na dziś: energia dnia i to, na co warto zwrócić uwagę.',pos:[P('Karta dnia','Co przyniesie dzień i na co zwrócić uwagę.','present')],xy:[[0,0]]},
+{id:'taknie',name:'Tak czy nie',cost:0,daily:true,yn:true,desc:'Szybka odpowiedź na jedno konkretne pytanie. Karty proste zwykle mówią „tak”, odwrócone „nie”; niektóre karty (np. Kapłanka, Wisielec, Księżyc) zostawiają sprawę otwartą.',pos:[P('Odpowiedź','Karta odpowiada na twoje pytanie.','outcome')],xy:[[0,0]]},
+{id:'trzy',name:'Trzy karty',cost:1,desc:'Klasyczny układ przeszłość, teraźniejszość, przyszłość. Najlepszy na jedną konkretną sprawę.',pos:[P('Przeszłość','Co doprowadziło do obecnej sytuacji.','past'),P('Teraźniejszość','Gdzie jesteś teraz i co działa w tej chwili.','present'),P('Przyszłość','Dokąd zmierza sprawa, jeśli nic się nie zmieni.','future')],xy:[[0,0],[1,0],[2,0]]},
+{id:'rada',name:'Sytuacja, przeszkoda, rada',cost:1,desc:'Trzy karty, gdy potrzebujesz wskazówki, co zrobić.',pos:[P('Sytuacja','Istota sprawy.','present'),P('Przeszkoda','Co stoi na drodze.','obstacle'),P('Rada','Co karty radzą zrobić.','advice')],xy:[[0,0],[1,0],[2,0]]},
+{id:'milosc',name:'Rozkład miłosny',cost:2,desc:'Pięć kart o relacji: ty, druga osoba, co was łączy, co was dzieli i dokąd zmierzacie.',pos:[P('Ty','Twoje uczucia i nastawienie.','self'),P('Druga osoba','Co czuje i jak widzi relację druga strona.','other'),P('Co was łączy','Siła, na której opiera się relacja.','base'),P('Co was dzieli','Przeszkoda lub napięcie.','obstacle'),P('Dokąd to zmierza','Najbliższy kierunek relacji.','outcome')],xy:[[0,1],[2,1],[1,0],[1,2],[1,1]]},
+{id:'drogi',name:'Dwie drogi',cost:2,desc:'Pięć kart na decyzję: sytuacja oraz to, co przyniesie każda z dwóch dróg.',pos:[P('Sytuacja','Punkt wyjścia i istota wyboru.','present'),P('Droga A','Charakter pierwszej możliwości.','present'),P('Skutek drogi A','Dokąd prowadzi pierwsza droga.','future'),P('Droga B','Charakter drugiej możliwości.','present'),P('Skutek drogi B','Dokąd prowadzi druga droga.','future')],xy:[[1,2],[0,1],[0,0],[2,1],[2,0]]},
+{id:'celtycki',name:'Krzyż Celtycki',cost:3,desc:'Dziesięć kart według metody opisanej przez A.E. Waite’a w 1911 roku. Najpełniejszy obraz sprawy: wpływy, przeszkody, korzenie, otoczenie, nadzieje i wynik.',pos:[P('To cię okrywa','Ogólna atmosfera i wpływ na sprawę.','present'),P('To cię krzyżuje','Przeszkoda; karta przychylna oznacza słaby opór.','obstacle'),P('To cię wieńczy','Twój cel lub ideał: najlepsze, co można osiągnąć.','hope'),P('To jest pod tobą','Fundament: to, co już się stało i należy do ciebie.','base'),P('To jest za tobą','Wpływ, który właśnie mija.','past'),P('To jest przed tobą','Wpływ, który nadchodzi.','future'),P('Ty sam','Twoja postawa i miejsce w sprawie.','self'),P('Twój dom','Otoczenie, bliscy, okoliczności.','other'),P('Nadzieje i obawy','Czego pragniesz lub się boisz.','hope'),P('Co nadejdzie','Ostateczny wynik, w który składają się pozostałe karty.','outcome')],xy:[[1,1.5],[1,1.5,1],[1,.5],[1,2.5],[0,1.5],[2,1.5],[3.3,3],[3.3,2],[3.3,1],[3.3,0]]},
+{id:'rok',name:'Rok przed tobą',cost:4,desc:'Dwanaście kart, po jednej na każdy z najbliższych miesięcy.',pos:[],xy:[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[3,2]]}
+],
+classic:[
+{id:'kdzien',name:'Karta dnia',cost:0,daily:true,desc:'Jedna karta z talii klasycznej na dziś.',pos:[P('Karta dnia','Co przyniesie dzień.','present')],xy:[[0,0]]},
+{id:'ktrzy',name:'Trzy karty',cost:1,desc:'Przeszłość, teraźniejszość i przyszłość w tradycji kartomancji.',pos:[P('Przeszłość','Co było.','past'),P('Teraźniejszość','Co jest.','present'),P('Przyszłość','Co nadejdzie.','future')],xy:[[0,0],[1,0],[2,0]]},
+{id:'dziewiec',name:'Dziewięć kart',cost:2,desc:'Kwadrat 3 na 3: rzędy to przeszłość, teraźniejszość i przyszłość, kolumny to ty, dom i bliscy oraz wpływy z zewnątrz.',pos:[],xy:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]]},
+{id:'podkowa',name:'Podkowa',cost:2,desc:'Siedem kart w kształcie podkowy na szczęście: od przeszłości do wyniku sprawy.',pos:[P('Przeszłość','Co wpłynęło na sprawę.','past'),P('Teraźniejszość','Co dzieje się teraz.','present'),P('Najbliższa przyszłość','Co zaraz nadejdzie.','future'),P('Rada','Co zrobić.','advice'),P('Otoczenie','Jak wpływają na to inni.','other'),P('Przeszkody','Na co uważać.','obstacle'),P('Wynik','Jak sprawa się zakończy.','outcome')],xy:[[0,0],[.6,1],[1.5,1.6],[2.5,1.85],[3.5,1.6],[4.4,1],[5,0]]},
+{id:'gwiazda',name:'Gwiazda',cost:3,sig:true,desc:'Dawna metoda gwiazdy: twoja karta leży pośrodku, a osiem kart wokół niej mówi o myślach, fundamencie, przeszłości, przyszłości, domu, uczuciach, przeszkodach i niespodziance.',pos:[P('Myśli i dążenia','Karta nad głową: co zaprząta twoje myśli.','hope'),P('Fundament','Karta u stóp: to, na czym stoisz.','base'),P('Przeszłość','Karta po lewej: to, co mija.','past'),P('Przyszłość','Karta po prawej: to, co nadchodzi.','future'),P('Dom','Rodzina i najbliższe otoczenie.','other'),P('Uczucia','Sprawy serca.','self'),P('Przeszkody','Na co uważać.','obstacle'),P('Niespodzianka','Coś, czego się nie spodziewasz.','outcome')],xy:[[1,0],[1,2],[0,1],[2,1],[0,0],[2,0],[0,2],[2,2]]},
+{id:'zyczenie',name:'Czy spełni się życzenie',cost:1,wish:true,desc:'Pomyśl życzenie i wylosuj dziewięć kart. Według tradycji spełni się, jeśli pojawi się dziewiątka kier, czyli karta życzeń; sąsiedztwo pików zapowiada przeszkody.',pos:[],xy:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]]}
+]};
+(()=>{const s=SPREADS.classic.find(x=>x.id=='dziewiec');const rows=[['Przeszłość','past'],['Teraźniejszość','present'],['Przyszłość','future']],cols=['ty','dom i bliscy','wpływy z zewnątrz'];rows.forEach(r=>cols.forEach(c=>s.pos.push(P(r[0]+': '+c,'Rząd: '+r[0].toLowerCase()+', kolumna: '+c+'.',r[1]))));
+const w=SPREADS.classic.find(x=>x.id=='zyczenie');for(let i=1;i<=9;i++)w.pos.push(P('Karta '+i,'Jedna z dziewięciu kart życzenia.','present'));
+const g=SPREADS.classic.find(x=>x.id=='gwiazda');g.xy=g.xy.map(([x,y])=>[x,y]);})();
+const MONTHS=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const rokPos=m0=>Array.from({length:12},(_,i)=>{const m=MONTHS[(m0+i)%12];return P(m[0].toUpperCase()+m.slice(1),'Energia i główny temat tego miesiąca.','future')});
+
+/* ---------- CARD ART ---------- */
+const G='#e9c97a',DK='#3a0f1c';
+const pts=(n,r,off=-90,cx=0,cy=0)=>Array.from({length:n},(_,i)=>{const a=(off+i*360/n)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+const rays=(n,r1,r2,cx=0,cy=0)=>'<path d="'+pts(n,1,-90).map(([x,y])=>`M${(cx+x*r1).toFixed(1)} ${(cy+y*r1).toFixed(1)}L${(cx+x*r2).toFixed(1)} ${(cy+y*r2).toFixed(1)}`).join('')+'"/>';
+const starP=(cx,cy,r,ri,n=5,off=-90)=>'M'+Array.from({length:n*2},(_,i)=>{const rr=i%2?ri:r,a=(off+i*180/n)*Math.PI/180;return (cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+const pent=(cx,cy,r,inv)=>{const p=pts(5,r,inv?90:-90,cx,cy);return 'M'+[0,2,4,1,3].map(i=>p[i][0].toFixed(1)+' '+p[i][1].toFixed(1)).join('L')+'Z'};
+const inf=(y)=>`<path d="M-20 ${y}c0-10 13-10 20 0s20 10 20 0-13-10-20 0-20 10-20 0Z"/>`;
+const F=`fill="${G}" stroke="none"`;
+const MG=[
+`<circle cx="26" cy="-54" r="11"/>${rays(12,15,21,26,-54)}<path d="M-46 40H14L26 74"/><path d="M-20 40L6-24"/><circle cx="8" cy="-29" r="7"/><circle cx="-30" cy="6" r="5"/><path d="M-30 11V32"/><path d="M-44 60q8-8 16 0t16 0" opacity=".6"/>`,
+`${inf(-60)}<path d="M0-42V22"/><circle cx="0" cy="-44" r="3" ${F}/><circle cx="0" cy="24" r="3" ${F}/><path d="M-44 44H44M-40 44V74M40 44V74"/><path d="M-34 32h14l-2 10h-10z"/><circle cx="-2" cy="36" r="6"/><path d="${pent(-2,36,5)}" stroke-width="1"/><path d="M14 28L30 42M30 28L14 42"/>`,
+`<rect x="-44" y="-66" width="14" height="132" ${F}/><rect x="30" y="-66" width="14" height="132"/><text x="-37" y="-50" text-anchor="middle" font-size="11" font-family="Cinzel,serif" fill="${DK}" stroke="none">B</text><text x="37" y="-50" text-anchor="middle" font-size="11" font-family="Cinzel,serif" fill="${G}" stroke="none">J</text><circle cx="0" cy="-44" r="8"/><path d="M-10-52a10 10 0 1 0 0 16a7 7 0 1 1 0-16Z" ${F} transform="translate(-6 0)"/><path d="M10-52a10 10 0 1 1 0 16a7 7 0 1 0 0-16Z" ${F} transform="translate(6 0)"/><rect x="-12" y="-14" width="24" height="34" rx="3"/><path d="M-6-4h12M-6 4h12M-6 12h8"/><path d="M-16 52a18 18 0 1 0 32 0a14 14 0 1 1-32 0Z" ${F}/>`,
+`<circle cx="0" cy="-12" r="22"/><path d="M0 10V50M-14 32H14"/>${pts(12,40,-170).slice(0,12).map(([x,y],i)=>i<7?`<path d="${starP(x*1.05,y*0.7-30,4,1.8)}" ${F}/>`:'').join('')}<path d="M-36 74V46M-36 54l-6-6M-36 54l6-6M-36 62l-6-6M-36 62l6-6M36 74V46M36 54l-6-6M36 54l6-6M36 62l-6-6M36 62l6-6"/>`,
+`<path d="M-30 74V-8H30V74M-30 24H30"/><path d="M-30-8c-14 0-16-18-4-20c8-1 10 8 3 10M30-8c14 0 16-18 4-20c-8-1-10 8-3 10"/><ellipse cx="0" cy="-60" rx="6" ry="9"/><path d="M0-51V-14M-10-42H10"/><circle cx="0" cy="48" r="10"/><path d="M0 38v-6M-4 34h8"/>`,
+`<path d="M-44 74V-24a44 44 0 0 1 88 0V74" opacity=".45"/><path d="M0-72V30M-9-62H9M-14-50H14M-19-38H19"/><circle cx="-16" cy="60" r="6"/><path d="M-12 56L18 32M14 36l4 4M9 40l4 4"/><circle cx="16" cy="60" r="6"/><path d="M12 56L-18 32M-14 36l-4 4M-9 40l-4 4"/>`,
+`<circle cx="0" cy="-58" r="9" ${F}/>${rays(12,12,18,0,-58)}<path d="M-42-26Q-20-58 0-38Q20-58 42-26"/><circle cx="-24" cy="8" r="7"/><path d="M-24 15V48M-33 26H-15M-24 48l-7 22M-24 48l7 22"/><circle cx="24" cy="8" r="7"/><path d="M24 15V48M15 26H33M24 48l-7 22M24 48l7 22"/><path d="M0 36c-6-7-12 0 0 9c12-9 6-16 0-9Z" ${F}/>`,
+`<path d="M-34-40H34M-30-40V0M30-40V0"/>${[-20,0,20].map(x=>`<path d="${starP(x,-50,5,2,4,-90)}" ${F}/>`).join('')}<path d="${starP(0,-66,7,3,8)}" ${F}/><rect x="-34" y="0" width="68" height="34" rx="3"/><path d="M-16 16q16-12 32 0M0 10v14"/><circle cx="-26" cy="50" r="13"/><circle cx="26" cy="50" r="13"/>${rays(6,0,13,-26,50)}${rays(6,0,13,26,50)}`,
+`${inf(-58)}<circle cx="0" cy="22" r="17"/>${rays(18,21,31,0,22)}<circle cx="-6" cy="18" r="2" ${F}/><circle cx="6" cy="18" r="2" ${F}/><path d="M-4 27h8l-4 4z" ${F}/><path d="M-6 34q6 4 12 0"/>`,
+`<path d="M28-62V74"/><path d="M-14-28h28l-4 40h-20z"/><path d="M-8-28l8-10 8 10M0-38v-8"/><path d="M0-20l7 12h-14zM0 4l7-12h-14z" ${F}/><path d="M-46 74L-20 42L0 60L22 34L46 74" opacity=".6"/>`,
+`<circle r="42"/><circle r="26"/><circle r="6" ${F}/>${rays(8,6,42)}${['T','A','R','O'].map((t,i)=>{const [x,y]=pts(4,34,-90)[i];return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10" font-family="Cinzel,serif" ${F}>${t}</text>`}).join('')}<path d="M-46-62q6-8 14-2q6-8 14 2M18-62q6-8 14-2q6-8 14 2M-46 66q6-8 14-2q6-8 14 2M18 66q6-8 14-2q6-8 14 2" opacity=".6"/>`,
+`<path d="M0-74V12M-11 2H11M0 12V24"/><path d="M0-76l-3 7h6z" ${F}/><path d="M-42-30H42M-42-30l-10 30M-42-30l10 30M42-30l-10 30M42-30l10 30"/><path d="M-54 0a12 6 0 0 0 24 0M30 0a12 6 0 0 0 24 0"/><path d="M-46 74V34M46 74V34" opacity=".5"/>`,
+`<path d="M-38-66H38M-30-66v-8M30-66v-8M0-66V-50"/><path d="M0-50V-10M0-38l14 10L0-20"/><path d="M0-10V18M0-4L-14 14L0 22M0-4L14 14L0 22"/><circle cx="0" cy="32" r="9"/><circle cx="0" cy="32" r="17" stroke-dasharray="3 4"/>`,
+`<rect x="-26" y="-70" width="52" height="54" rx="2"/>${pts(5,10,-90,0,-43).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/>`).join('')}<circle cx="0" cy="-43" r="5" ${F}/><path d="M-46 56H46"/><path d="M-44 74V24H-30V74M30 74V24H44V74"/><path d="M-18 56a18 18 0 0 1 36 0"/>${rays(9,22,30,0,56).replace('<path d="','<path opacity=".7" d="')}`,
+`<rect x="-12" y="-74" width="24" height="24"/><path d="M0-70L9-54H-9Z"/><path d="M-36-34h20c0 12-4 18-10 18s-10-6-10-18zM-26-16v8M-32-8h12"/><path d="M6 14h20c0 12-4 18-10 18s-10-6-10-18zM16 32v8M10 40h12"/><path d="M-18-30C10-24 18-6 16 12" stroke-dasharray="4 4"/><path d="M-46 64q12-8 24 0t24 0t24 0t24 0"/>`,
+`<circle cx="0" cy="-46" r="20"/><path d="${pent(0,-46,18,true)}"/><path d="M-16-14c-8-8-10-16-6-24M16-14c8-8 10-16 6-24" opacity=".6"/><rect x="-20" y="20" width="40" height="22"/><path d="M-20 28L-34 44M20 28L34 44"/><circle cx="-36" cy="50" r="6"/><path d="M-36 56V74"/><circle cx="36" cy="50" r="6"/><path d="M36 56V74"/>`,
+`<path d="M-20 74L-14-30H14L20 74Z"/><rect x="-5" y="-14" width="10" height="14"/><rect x="-11" y="18" width="8" height="12"/><rect x="4" y="40" width="8" height="12"/><path d="M-10-40l-12-2 2-14 6 7 4-12 6 10 6-6-1 14z" ${F} transform="rotate(-28 -10 -40) translate(-6 -6)"/><path d="M46-76L20-46L32-44L8-16" stroke-width="3"/>${[[-34,-20],[34,0],[-30,20],[30,36],[-36,52]].map(([x,y])=>`<path d="M${x} ${y}l3 6h-6z" ${F}/>`).join('')}`,
+`<path d="${starP(0,-34,24,9,8)}" ${F}/>${pts(7,48,-160).map(([x,y],i)=>`<path d="${starP(x,y*0.9-28,6,2.4,8)}" ${F}/>`).join('')}<path d="M-46 48q12-8 24 0t24 0t24 0t24 0M-46 62q12-8 24 0t24 0t24 0t24 0"/><path d="M-30 18c-6 0-8-12 0-14h8c6 4 4 12-2 14z"/><path d="M-22 20q4 12 6 24" stroke-dasharray="3 3"/>`,
+`<circle cx="0" cy="-42" r="22"/><path d="M6-60a20 20 0 1 1 0 36a15 15 0 1 0 0-36Z" ${F}/>${rays(16,26,33,0,-42)}<path d="M-46 40V6H-34V40M34 40V6H46V40"/><path d="M0 74C-14 62 14 52 0 42C-10 34 8 26 0 18"/><path d="M-46 58q12-8 24 0t24 0t24 0t24 0" opacity=".6"/>${[[-14,-8],[14,-4],[0,4]].map(([x,y])=>`<path d="M${x} ${y}l3 6h-6z" ${F}/>`).join('')}`,
+`<circle cx="0" cy="-22" r="22" ${F}/><circle cx="0" cy="-22" r="22"/>${pts(16,1).map(([x,y],i)=>{const a=x*28,b=y*28,c=x*42,d=y*42-22;return i%2?`<path d="M${a.toFixed(1)} ${(b-22).toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}"/>`:`<path d="M${a.toFixed(1)} ${(b-22).toFixed(1)}Q${((a+c)/2+y*5).toFixed(1)} ${((b+d-22)/2-x*5).toFixed(1)} ${c.toFixed(1)} ${d.toFixed(1)}"/>`}).join('')}<path d="M-46 44H46M-46 58H46M-30 44V58M-10 44V58M10 44V58M30 44V58"/>${[-30,0,30].map(x=>`<circle cx="${x}" cy="34" r="5"/>`).join('')}`,
+`<path d="M-46-36q10-18 26-10q12-20 30-6q16-14 36 4q-44 12-92 12z" ${F} opacity=".85"/><path d="M-20-56L18-22M14-28l10 12 6-16z"/><rect x="2" y="-44" width="14" height="12"/><path d="M9-44v12M2-38h14"/>${[-28,0,28].map(x=>`<circle cx="${x}" cy="30" r="5"/><path d="M${x} 35V64M${x} 42l-9-10M${x} 42l9-10"/>`).join('')}<path d="M-46 64H46M-40 74H40" opacity=".6"/>`,
+`<ellipse rx="28" ry="46"/><ellipse rx="34" ry="52" stroke-dasharray="2 5"/><path d="M-8-58l16 10M8-58l-16 10M-8 58l16-10M8 58l-16-10"/><circle cx="0" cy="-22" r="5"/><path d="M0-17V12M0 12l-8 18M0 12l6 10-6 8M0-10l-12 6M0-10l12-6"/><path d="M-6-4q12 8 0 20" opacity=".7"/>${[[-42,-64],[42,-64],[-42,64],[42,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join('')}`
+];
+const SG={
+b:`<path d="M0-40V40" stroke-width="5"/><path d="M0-22l9-7M0-4l-9-7M0 14l9-7"/><circle cx="0" cy="-42" r="3"/>`,
+k:`<path d="M-20-34H20C20-8 10 4 0 4S-20-8-20-34Z"/><path d="M0 4V26M-14 34H14M-10 26H10"/><path d="M-14-28H14" opacity=".5"/>`,
+m:`<path d="M0-42L5-32V14H-5V-32Z"/><path d="M-16 14H16M0 14V30"/><circle cx="0" cy="34" r="4"/>`,
+d:`<circle r="24"/><path d="${pent(0,0,19)}"/>`
+};
+const LAY={1:[[0,0,1.25]],2:[[0,-40],[0,40]],3:[[0,-56],[0,0],[0,56]],4:[[-22,-34],[22,-34],[-22,34],[22,34]],5:[[-22,-44],[22,-44],[0,0],[-22,44],[22,44]],6:[[-22,-54],[22,-54],[-22,0],[22,0],[-22,54],[22,54]],7:[[-22,-54],[22,-54],[0,-27],[-22,0],[22,0],[-22,54],[22,54]],8:[[-22,-60],[22,-60],[-22,-20],[22,-20],[-22,20],[22,20],[-22,60],[22,60]],9:[[-24,-60],[24,-60],[-24,-20],[24,-20],[0,0],[-24,20],[24,20],[-24,60],[24,60]],10:[[-26,-64],[26,-64],[-26,-32],[26,-32],[0,-48],[-26,0],[26,0],[-26,32],[26,32],[0,48]]};
+const CROWN=[`<path d="M-12-58q12-16 24 0z"/><path d="M12-58l8-8"/>`,`<path d="M-14-52a14 14 0 0 1 28 0v8h-28zM-14-48h28M0-66q10-6 14 2"/>`,`<path d="M-18-48L-18-62L-9-54L0-68L9-54L18-62L18-48Z"/>`,`<path d="M-22-46L-22-64L-11-54L0-70L11-54L22-64L22-46Z"/><path d="M0-70v-8M-4-74h8"/>`];
+function minorBody(c){
+ const s=SG[c.suit];
+ if(c.r>=10){return CROWN[c.r-10]+`<g transform="translate(0 14) scale(1.15)" stroke-width="1.9">${s}</g>`}
+ const n=c.r+1,lay=LAY[n],sc=n==1?1.25:n<=3?.62:n<=6?.5:.4;
+ return lay.map(([x,y])=>`<g transform="translate(${x} ${y}) scale(${sc})" stroke-width="${(2.2/sc).toFixed(2)}">${s}</g>`).join('');
+}
+const cache={};
+function tFace(c){
+ if(cache[c.id])return cache[c.id];
+ const lab=c.major?c.name:c.name.replace('Dziesiątka','Dziesiątka');
+ const fs=Math.min(11,150/lab.length).toFixed(1);
+ const top=c.major?ROM[c.n]:(c.r<10?ROM[c.r+1]:'');
+ const body=c.major?MG[c.n]:minorBody(c);
+ return cache[c.id]=`<svg viewBox="0 0 140 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.name)}"><rect x="1" y="1" width="138" height="238" rx="9" fill="#f2e4c4" stroke="#8a6a32" stroke-width="1.5"/><rect x="8" y="8" width="124" height="224" rx="5" fill="${DK}"/><rect x="12" y="12" width="116" height="216" rx="3" fill="none" stroke="${G}" stroke-width=".8" opacity=".6"/><text x="70" y="30" text-anchor="middle" font-family="Cinzel,serif" font-size="13" fill="${G}">${top}</text><g transform="translate(70 116)" fill="none" stroke="${G}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g><rect x="16" y="198" width="108" height="24" rx="2" fill="#f2e4c4"/><text x="70" y="214" text-anchor="middle" font-family="Cinzel,serif" font-size="${fs}" font-weight="700" fill="${DK}">${esc(lab)}</text></svg>`;
+}
+const SUITP={kier:`<path d="M50 88C20 65 5 48 5 30C5 15 17 5 30 5C40 5 47 11 50 18C53 11 60 5 70 5C83 5 95 15 95 30C95 48 80 65 50 88Z"/>`,karo:`<path d="M50 3L88 50L50 97L12 50Z"/>`,pik:`<path d="M50 4C35 28 8 42 8 62C8 76 19 84 31 84C39 84 45 80 48 74C46 85 41 92 33 96H67C59 92 54 85 52 74C55 80 61 84 69 84C81 84 92 76 92 62C92 42 65 28 50 4Z"/>`,trefl:`<circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M46 50C46 75 40 88 32 96H68C60 88 54 75 54 50Z"/>`};
+const sym=(s,x,y,sz,flip)=>`<g transform="translate(${x} ${y})${flip?' rotate(180)':''} translate(${-sz/2} ${-sz/2}) scale(${sz/100})">${SUITP[s]}</g>`;
+const PIPS={'7':[[55,58],[125,58],[90,92],[55,126],[125,126],[55,194],[125,194]],'8':[[55,58],[125,58],[90,92],[55,126],[125,126],[90,160],[55,194],[125,194]],'9':[[55,56],[125,56],[55,102],[125,102],[90,126],[55,150],[125,150],[55,196],[125,196]],'10':[[55,56],[125,56],[90,80],[55,104],[125,104],[55,148],[125,148],[90,172],[55,196],[125,196]]};
+const CCROWN={K:`<path d="M-26 10L-26-14L-13-2L0-20L13-2L26-14L26 10Z"/><path d="M-26 10H26" /><circle cx="0" cy="-24" r="3"/>`,D:`<path d="M-22 10L-22-6L-11 2L0-16L11 2L22-6L22 10Z"/><circle cx="0" cy="-20" r="4"/><path d="M-22 10H22"/>`,W:`<path d="M-20 10q20-30 40 0Z"/><path d="M14-4q12-16 22-12"/>`};
+function cFace(c){
+ if(cache[c.id])return cache[c.id];
+ const s=CSU[c.suit],col=s.red?'#b8141f':'#1b1416';
+ let body='';
+ if(c.r=='A'){body=sym(c.suit,90,126,74)+`<circle cx="90" cy="126" r="56" fill="none" stroke="${col}" stroke-width="1" opacity=".3"/>`}
+ else if(PIPS[c.r]){body=PIPS[c.r].map(([x,y])=>sym(c.suit,x,y,30,y>130)).join('')}
+ else{const cr=CCROWN[c.r];
+  body=`<rect x="34" y="38" width="112" height="176" rx="4" fill="${s.red?'#fbe3df':'#e9e6ea'}" stroke="${col}" stroke-width="1.5"/><path d="M34 126H146" stroke="${col}" stroke-width="1" opacity=".4"/>`+
+  `<g fill="none" stroke="#a8843f" stroke-width="2.4" stroke-linejoin="round"><g transform="translate(90 70)">${cr}</g><g transform="translate(90 182) rotate(180)">${cr}</g></g>`+
+  `<g fill="${col}">${sym(c.suit,90,104,24)}${sym(c.suit,90,148,24,true)}</g>`+
+  `<text x="90" y="134" text-anchor="middle" font-family="Cinzel,serif" font-size="22" font-weight="700" fill="${col}" opacity=".15">${c.r}</text>`}
+ const idx=(x,y,f)=>`<g transform="translate(${x} ${y})${f?' rotate(180)':''}"><text x="0" y="0" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${c.r=='10'?19:22}" fill="${col}">${c.r}</text>${sym(c.suit,0,16,16)}</g>`;
+ return cache[c.id]=`<svg viewBox="0 0 180 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.name)}"><rect x="1" y="1" width="178" height="250" rx="12" fill="#fbf6ea" stroke="#8a6a32" stroke-width="1.5"/><g fill="${col}">${body}${idx(18,28)}${idx(162,224,1)}</g></svg>`;
+}
+const face=c=>c.sys=='tarot'?tFace(c):cFace(c);
+function backSVG(w,h){
+ const k='back'+w;if(cache[k])return cache[k];
+ const cx=w/2,cy=h/2;
+ return cache[k]=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="lat${w}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H14M0 0V14" stroke="#e2bf6e" stroke-opacity=".22" stroke-width="1"/></pattern></defs><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="10" fill="#5a1628" stroke="#a8843f" stroke-width="1.5"/><rect x="9" y="9" width="${w-18}" height="${h-18}" rx="5" fill="url(#lat${w})" stroke="#e2bf6e" stroke-width="1"/><rect x="13" y="13" width="${w-26}" height="${h-26}" rx="3" fill="none" stroke="#e2bf6e" stroke-opacity=".5"/><g fill="none" stroke="#e9c97a" stroke-width="1.6"><circle cx="${cx}" cy="${cy}" r="${w*.22}" fill="#3a0f1c"/>${rays(16,w*.25,w*.33,cx,cy)}<path d="M${cx+6} ${cy-w*.15}a${w*.15} ${w*.15} 0 1 0 0 ${w*.3}a${w*.12} ${w*.12} 0 1 1 0-${w*.3}Z" fill="#e9c97a"/><path d="${starP(cx,h*.14,7,3,8)}" fill="#e9c97a" stroke="none"/><path d="${starP(cx,h*.86,7,3,8)}" fill="#e9c97a" stroke="none"/></g></svg>`;
+}
+const AR={tarot:240/140,classic:252/180};
+const back=sys=>sys=='tarot'?backSVG(140,240):backSVG(180,252);
+
+/* ---------- VIEWS ---------- */
+let sys='tarot',cur=null,R=null,topic='ogolne',ency='tarot';
+function route(){
+ let v=(location.hash||'#start').slice(1);
+ if(!['start','tarot','klasyczne','znaczenia','dziennik','cennik'].includes(v))v='start';
+ $$('[data-view]').forEach(s=>s.hidden=!s.dataset.view.split(' ').includes(v));
+ $$('nav a').forEach(a=>a.toggleAttribute('aria-current',false)||a.removeAttribute('aria-current'));
+ const na=$(`nav a[data-v="${v}"]`);if(na)na.setAttribute('aria-current','page');
+ if(v=='tarot'||v=='klasyczne'){const ns=v=='tarot'?'tarot':'classic';if(ns!==sys||!cur){sys=ns;selectSpread(SPREADS[sys][sys=='tarot'?2:1].id)}}
+ if(v=='dziennik')renderJournal();
+ if(v=='znaczenia')renderEncy();
+ window.scrollTo(0,0);
+}
+function updWallet(){$('#wc').textContent=S.sub?'∞':S.credits}
+const costOf=sp=>{if(S.sub)return 0;if(sp.daily&&!S.free[sp.id+':'+today()])return 0;return sp.daily?1:sp.cost};
+const costLabel=(sp,short)=>{const c=costOf(sp);if(c===0)return `<span class="cost free">${S.sub?'w abonamencie':(sp.daily?'dziś za darmo':'za darmo')}</span>`;return `<span class="cost">${STAR}${c} ${short?'':plural(c,'gwiazdka','gwiazdki','gwiazdek')}</span>`};
+function miniIcon(sp){return `<span class="mini">${sp.xy.slice(0,8).map(()=>'<i></i>').join('')}</span>`}
+function renderHome(){
+ $('#homeT').innerHTML=SPREADS.tarot.map(sp=>`<button class="sp" data-quick="tarot:${sp.id}"><h3>${sp.name}</h3><p>${sp.desc.split('. ')[0]}.</p><span class="meta"><span>${sp.xy.length} ${plural(sp.xy.length,'karta','karty','kart')}</span>${costLabel(sp)}</span></button>`).join('');
+ $('#homeC').innerHTML=SPREADS.classic.map(sp=>`<button class="sp" data-quick="classic:${sp.id}"><h3>${sp.name}</h3><p>${sp.desc.split('. ')[0]}.</p><span class="meta"><span>${sp.xy.length+(sp.sig?1:0)} ${plural(sp.xy.length+(sp.sig?1:0),'karta','karty','kart')}</span>${costLabel(sp)}</span></button>`).join('');
+ const ha=$('#heroart');ha.querySelectorAll('.hc').forEach(e=>e.remove());
+ [back('tarot'),tFace(TBY.t17),tFace(TBY.t19),tFace(TBY.t18)].forEach(s=>{const d=document.createElement('div');d.className='hc';d.innerHTML=s;ha.insertBefore(d,ha.querySelector('.glow'))});
+}
+function selectSpread(id){
+ cur=SPREADS[sys].find(s=>s.id==id);R=null;
+ $('#rtitle').textContent=sys=='tarot'?'Tarot':'Karty klasyczne';
+ $('#picker').innerHTML=SPREADS[sys].map(sp=>`<button type="button" class="chip" data-sp="${sp.id}" aria-pressed="${sp.id==id}">${sp.name} ${costLabel(sp,1)}</button>`).join('');
+ $('#spdesc').textContent=cur.desc;
+ $('#copts').hidden=sys!='classic';
+ $('#rev').checked=sys=='tarot'?S.rev:S.crev;
+ $('#deck').value=S.deck;
+ $('#q').placeholder=cur.yn?'Zadaj pytanie, na które da się odpowiedzieć tak lub nie.':cur.wish?'Pomyśl życzenie. Możesz je tu wpisać albo zachować dla siebie.':'Np. Czy warto przyjąć nową pracę? Co czeka mój związek w najbliższych miesiącach?';
+ updCost();resetStage();
+ $('#reading').innerHTML='';
+}
+function updCost(){$('#costl').innerHTML=costLabel(cur);updWallet()}
+function resetStage(){$('#sarea').innerHTML='';$('#hint').innerHTML='Skup się na pytaniu i naciśnij „Potasuj i wróż”.';$('#startb').disabled=false;$('#startb').textContent='Potasuj i wróż'}
+
+/* signifier options */
+function sigOpts(){
+ const o=[];['D','K'].forEach(r=>CS.forEach(s=>o.push(`<option value="${r}-${s.k}">${r=='D'?'Kobieta':'Mężczyzna'}: ${CRN[r].toLowerCase()} ${s.name} (${{kier:'jasne włosy',karo:'rude lub siwe',trefl:'szatyn',pik:'brunet'}[s.k]})</option>`)));
+ $('#sig').innerHTML=o.join('');$('#sig').value=S.sig;
+}
+
+/* ---------- READING FLOW ---------- */
+function deckFor(){
+ if(sys=='tarot')return TAROT.slice();
+ const ranks=S.deck=='24'?['9','10','W','D','K','A']:CR;
+ return CLASSIC.filter(c=>ranks.includes(c.r));
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function startReading(){
+ const c=costOf(cur);
+ if(c>S.credits){openPay(c);return}
+ S.credits-=c;if(cur.daily)S.free[cur.id+':'+today()]=1;save();updCost();
+ const revOn=sys=='tarot'?S.rev:S.crev;
+ let deck=deckFor(),sig=null;
+ if(cur.sig){const [r,s]=S.sig.split('-');sig=deck.find(x=>x.r==r&&x.suit==s);deck=deck.filter(x=>x!==sig)}
+ deck=shuffle(deck).map(card=>({card,rev:revOn&&rnd(2)==1}));
+ R={sys,sp:cur,q:$('#q').value.trim(),topic:detectTopic(),deck,picks:[],sig,m0:new Date().getMonth()+1,t:Date.now()};
+ if(cur.id=='rok')R.posList=rokPos(new Date().getMonth()+1);
+ $('#reading').innerHTML='';
+ $('#startb').disabled=true;
+ const ar=AR[sys],pw=Math.min(130,innerWidth*.3);
+ $('#sarea').innerHTML=`<div class="pile sh" style="--pw:${pw}px;--ph:${pw*ar}px">${Array.from({length:9},()=>`<div class="pc">${back(sys)}</div>`).join('')}</div>`;
+ $('#hint').innerHTML='Tasuję talię…';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ setTimeout(showFan,reduce?50:1800);
+ $('#stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function need(){return R.sp.xy.length}
+function showFan(){
+ const st=$('#stage'),W=st.clientWidth-24,n=R.deck.length,ar=AR[sys];
+ const fw=Math.max(44,Math.min(74,W/(n>40?8:6.5))),R0=fw*ar*3.8;
+ const span=Math.min(72,(W-fw*1.6)/R0*57.3);
+ const fh=fw*ar+R0*(1-Math.cos(span/2/57.3))+fw*Math.sin(span/2/57.3)+30;
+ const left=need()-R.picks.length;
+ $('#hint').innerHTML=`Wybierz <b>${left}</b> ${plural(left,'kartę','karty','kart')} z wachlarza. Kieruj się intuicją.`;
+ $('#sarea').innerHTML=`<div class="fan in" id="fan" style="--fw:${fw}px;--ar:${ar};--fh:${fh}px">${R.deck.map((d,i)=>`<button class="fc" data-i="${i}" style="--a:${(-span/2+span*i/(n-1)).toFixed(2)}deg;animation-delay:${(i*6)}ms" aria-label="Karta ${i+1}">${back(sys)}</button>`).join('')}</div><div class="picked" id="picked">${Array.from({length:need()},()=>'<i></i>').join('')}</div><div class="acts"><button class="btn ghost" id="autop" type="button">Wybierz za mnie</button></div>`;
+}
+function pick(i){
+ if(R.picks.includes(i)||R.picks.length>=need())return;
+ R.picks.push(i);
+ const b=$(`.fc[data-i="${i}"]`);if(b)b.classList.add('gone');
+ $$('#picked i').forEach((e,k)=>e.classList.toggle('on',k<R.picks.length));
+ const left=need()-R.picks.length;
+ if(left>0){$('#hint').innerHTML=`Jeszcze <b>${left}</b> ${plural(left,'karta','karty','kart')}.`}
+ else{$('#hint').innerHTML='Rozkładam karty…';setTimeout(()=>layBoard(false),500)}
+}
+function cardsOf(r){return r.picks.map(i=>r.deck[i])}
+function posOf(r){return r.posList||r.sp.pos}
+function layBoard(revealed){
+ const sp=R.sp,xy=sp.xy.slice(),ar=AR[R.sys],cards=cardsOf(R);
+ let items=cards.map((d,i)=>({d,i,x:xy[i][0],y:xy[i][1],cross:xy[i][2]}));
+ if(R.sig){items=items.map(it=>it);items.push({d:{card:R.sig,rev:false},i:-1,x:1,y:1,sig:true})}
+ const maxX=Math.max(...items.map(t=>t.x))+1,maxY=Math.max(...items.map(t=>t.y))+1;
+ const W=$('#stage').clientWidth-40,cap=sp.xy.length==1?(R.sys=='tarot'?170:180):(R.sys=='tarot'?128:118);
+ let cw=Math.min(cap,W/(maxX*1.14));
+ const maxH=Math.max(360,innerHeight*.75);if(cw*ar*1.08*maxY>maxH)cw=Math.max(40,maxH/(ar*1.08*maxY));
+ const ch=cw*ar,sx=cw*1.14,sy=ch*1.08,bw=sx*(maxX-1)+cw,bh=sy*(maxY-1)+ch;
+ $('#sarea').innerHTML=`<div class="board" id="board" style="width:${bw}px;height:${bh}px">${items.map((t,k)=>{const c=t.d.card;return `<button class="c${t.cross?' x':''}${t.sig?' sig up':''}${revealed?' up':''}" data-k="${t.i}" style="left:${t.x*sx}px;top:${t.y*sy}px;width:${cw}px;height:${ch}px;animation-delay:${k*110}ms" aria-label="${t.sig?'Twoja karta: '+esc(c.name):'Pozycja '+(t.i+1)+': '+esc(posOf(R)[t.i].n)}"><span class="no">${t.sig?'★':t.i+1}</span><span class="ci"><span class="face b">${back(R.sys)}</span><span class="face f${t.d.rev?' rv':''}">${face(c)}</span></span></button>`}).join('')}</div><div class="legend">${posOf(R).map((p,i)=>`<span><b>${i+1}</b> ${esc(p.n)}</span>`).join('')}${R.sig?`<span><b>★</b> Twoja karta: ${esc(R.sig.name)}</span>`:''}</div><div class="acts" id="bacts">${revealed?'':`<button class="btn" id="revall" type="button">Odkryj wszystkie</button>`}</div>`;
+ if(revealed)finish(false);else $('#hint').innerHTML=sp.xy.length==1?'Dotknij karty, aby ją odkryć.':'Odkrywaj karty po kolei, dotykając ich.';
+}
+function flip(btn){
+ if(!btn||btn.classList.contains('up'))return;
+ btn.classList.add('up');
+ const left=$$('#board .c:not(.up)').length;
+ if(!left){$('#revall')&&$('#revall').remove();setTimeout(()=>finish(true),700)}
+}
+function finish(isNew){
+ $('#hint').innerHTML='Oto twoja wróżba.';
+ $('#startb').disabled=false;$('#startb').textContent='Nowa wróżba';
+ const html=R.sys=='tarot'?interpTarot(R):interpClassic(R);
+ const je=S.journal.find(x=>x.t==R.t);
+ $('#reading').innerHTML=html+`<div class="note"><label for="jnote">Twoja notatka do tej wróżby</label><textarea id="jnote" maxlength="1000" placeholder="Co czujesz po tej wróżbie? Wróć tu, gdy sprawa się wyjaśni, i zapisz, jak się potoczyła.">${esc(je&&je.note||'')}</textarea><p class="small mut" style="margin:6px 0 0">Zapisuje się automatycznie w dzienniku.</p></div>`;
+ $('#bacts').innerHTML=`<button class="btn ghost" id="copyr" type="button">Kopiuj wróżbę</button><button class="btn" id="again" type="button">Nowa wróżba</button>`;
+ if(isNew){
+  S.journal.unshift({t:R.t,sys:R.sys,sp:R.sp.id,q:R.q,topic:R.topic,m0:R.m0,sig:R.sig?R.sig.id:null,cards:cardsOf(R).map(d=>[d.card.id,d.rev?1:0])});
+  S.journal=S.journal.slice(0,60);save();
+  setTimeout(()=>$('#reading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),200);
+ }
+}
+function detectTopic(){
+ if(topic!='ogolne')return topic;
+ const q=$('#q').value.toLowerCase();
+ if(/kocha|miłoś|milos|związ|zwiaz|partner|chłop|dziewczyn|mąż|męż|żon|randk|uczuc|był[ay]? |ślub|slub|serc|zdrad|wróci|wroci/.test(q))return 'milosc';
+ if(/prac|szef|firm|pieniąd|pienied|kas[aąy]|zarob|kredyt|biznes|karier|awans|egzamin|studi|rekrutac|umow|inwest|mieszkan/.test(q))return 'praca';
+ return 'ogolne';
+}
+
+/* ---------- INTERPRETATION ---------- */
+const val=d=>!d.rev?d.card.v:(d.card.v>0?-0.5:d.card.v*0.5);
+const TL={ogolne:'',milosc:'miłości',praca:'pracy i pieniędzy',rozwoj:'rozwoju osobistego'};
+function bridge(role,v){
+ const B={past:v>0?'Z przeszłości wynosisz siłę, na której możesz budować.':v<0?'To, co było, zostawiło ślad; warto to domknąć, zanim pójdziesz dalej.':'',
+ obstacle:v>0?'Jako przeszkoda ta przychylna karta oznacza, że opór będzie słaby albo że przeszkodą jest nadmiar czegoś dobrego.':'To realne wyzwanie, z którym trzeba się zmierzyć.',
+ future:v>0?'Nadchodzący wpływ jest pomyślny.':v<0?'Nadchodzący wpływ wymaga ostrożności, ale da się go złagodzić.':'',
+ outcome:v>0?'Jako wynik zapowiada pomyślny obrót sprawy.':v<0?'Jako wynik ostrzega: jeśli nic się nie zmieni, sprawa może pójść trudną drogą. Karty pokazują kierunek, nie wyrok.':'Wynik pozostaje otwarty i zależy od twoich decyzji.',
+ hope:'Tu karta pokazuje, czego naprawdę pragniesz albo się obawiasz.',advice:'Potraktuj ją jako wskazówkę.'};
+ return B[role]||'';
+}
+function lensT(c,rev,tp){
+ if(tp=='ogolne')return '';
+ if(rev){return {milosc:'W sprawach uczuć odwrócona karta sugeruje blokadę: to, co opisuje, jeszcze nie płynie swobodnie.',praca:'W pracy i finansach odwrócenie oznacza opóźnienie albo energię skierowaną w złą stronę.',rozwoj:'Dla twojego rozwoju to sygnał, by przyjrzeć się sobie, zanim ruszysz dalej.'}[tp]}
+ if(c.major)return {milosc:c.l,praca:c.w,rozwoj:c.a}[tp];
+ const s=SU[c.suit];return {milosc:s.l,praca:s.w,rozwoj:s.a}[tp];
+}
+function itemHTML(i,p,d,extra){
+ const c=d.card;
+ return `<article class="ri" style="--ar:${1/AR[c.sys]}"><button class="th${d.rev?' rv':''}" data-card="${c.id}" aria-label="Znaczenie karty ${esc(c.name)}">${face(c)}</button><div><div class="pos">${i}. ${esc(p.n)}</div><div class="pd">${esc(p.d)}</div><h4>${esc(c.name)}${d.rev?'<span class="rvtag">odwrócona</span>':''}</h4>${c.kw?`<div class="kw">${esc(c.kw)}</div>`:''}<p>${esc(d.rev?c.rv:c.up)}</p>${extra?`<p>${esc(extra)}</p>`:''}</div></article>`;
+}
+function qLine(r){return r.q?`<p class="q">„${esc(r.q)}”</p>`:''}
+function tone(avg){return avg>0.8?'Rozkład jest wyraźnie pomyślny.':avg>0.2?'Przeważają dobre znaki, choć nie wszystko przyjdzie samo.':avg>-0.3?'Obraz jest mieszany: dobre i trudne wpływy się równoważą, więc wiele zależy od ciebie.':'Karty ostrzegają i radzą ostrożność; to czas na rozwagę, nie na pośpiech.'}
+function interpTarot(r){
+ const ds=cardsOf(r),pos=posOf(r),sp=r.sp,tp=r.topic;
+ if(sp.yn){
+  const d=ds[0],c=d.card;let a=c.yn;if(d.rev)a=a=='nie'?'nie':'raczej nie';
+  const lab={tak:'Tak','nie':'Nie','raczej nie':'Raczej nie','może':'Może'}[a];
+  const ex={tak:'Karta sprzyja twojej sprawie.','nie':'Karta nie sprzyja twojej sprawie, przynajmniej nie teraz.','raczej nie':'Odwrócona karta wskazuje na przeszkody lub opóźnienie.','może':'Ta karta nie daje jednoznacznej odpowiedzi: sprawa jest w toku albo zależy od rzeczy, których jeszcze nie widać.'}[a];
+  return `<div class="yn"><div class="ans">${lab}</div></div><div class="synth">${qLine(r)}<p><b>${esc(c.name)}${d.rev?' (odwrócona)':''}.</b> ${ex}</p><p>${esc(d.rev?c.rv:c.up)}</p>${c.major?`<p><b>Rada:</b> ${esc(c.a)}</p>`:''}</div><p class="disc">Wróżby mają charakter rozrywkowy i refleksyjny.</p>`;
+ }
+ const vals=ds.map(val),avg=vals.reduce((a,b)=>a+b,0)/ds.length;
+ const maj=ds.filter(d=>d.card.major).length,revs=ds.filter(d=>d.rev).length,n=ds.length;
+ const sc={};ds.forEach(d=>{if(!d.card.major)sc[d.card.suit]=(sc[d.card.suit]||0)+1});
+ const dom=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+ const notes=[];
+ if(n>=3){
+  if(maj/n>=0.5)notes.push(`Aż ${maj} z ${n} kart to Wielkie Arkana: działają tu siły większe niż codzienne decyzje, to ważny etap w twoim życiu.`);
+  else if(maj==0)notes.push('Nie ma tu Wielkich Arkanów: sprawa dotyczy codzienności i w dużej mierze leży w twoich rękach.');
+  if(dom.length&&dom[0][1]>=2&&(dom.length==1||dom[0][1]>dom[1][1])){const s=SU[dom[0][0]];notes.push(`Przeważają ${s.name} (żywioł: ${s.el.toLowerCase()}): w centrum są ${s.dom}.`)}
+  if(revs/n>=0.5)notes.push('Wiele kart jest odwróconych: energia jest zablokowana, sprawy się opóźniają albo wymagają spojrzenia w głąb siebie.');
+  const courts=ds.filter(d=>!d.card.major&&d.card.r>=10).length;if(courts>=2)notes.push('Kilka kart dworskich: w sprawę zaangażowani są inni ludzie.');
+  const rc={};ds.forEach(d=>{if(!d.card.major)rc[d.card.r]=(rc[d.card.r]||0)+1});
+  Object.entries(rc).forEach(([k,v])=>{if(v>=3)notes.push(`${v==4?'Cztery':'Trzy'} karty o tej samej randze (${RANKS[k].toLowerCase()}): według Waite’a to ${REC[k][v==4?0:1]}.`)});
+ }
+ const last=ds[n-1],lc=last.card;
+ const adv=pos.findIndex(p=>p.r=='advice');
+ let rada='';
+ if(adv>=0){const c=ds[adv].card;rada=c.major?c.a:SU[c.suit].a}else{const m=ds.find(d=>d.card.major&&!d.rev);rada=m?m.card.a:(lc.major?lc.a:SU[lc.suit].a)}
+ let h=`<div class="synth"><h3>Odczytanie</h3>${qLine(r)}<p>${tone(avg)}${tp!='ogolne'?` Czytam rozkład w kluczu ${TL[tp]}.`:''}</p>${notes.map(t=>`<p>${esc(t)}</p>`).join('')}${n>1?`<p>Kluczowa jest ostatnia karta, <b>${esc(lc.name)}${last.rev?' (odwrócona)':''}</b>: ${esc(last.rev?lc.rv.split('.')[0].toLowerCase():lc.kw)}.</p>`:''}<p><b>Rada kart:</b> ${esc(rada)}</p></div>`;
+ h+=ds.map((d,i)=>itemHTML(i+1,pos[i],d,[bridge(pos[i].r,val(d)),lensT(d.card,d.rev,tp)].filter(Boolean).join(' '))).join('');
+ return h+'<p class="disc">Wróżby mają charakter rozrywkowy i refleksyjny. Nie zastępują porady lekarza, prawnika ani doradcy finansowego.</p>';
+}
+function interpClassic(r){
+ const ds=cardsOf(r),pos=posOf(r),sp=r.sp,tp=r.topic,n=ds.length;
+ const vals=ds.map(val),avg=vals.reduce((a,b)=>a+b,0)/n;
+ const notes=[];
+ const sc={};ds.forEach(d=>sc[d.card.suit]=(sc[d.card.suit]||0)+1);
+ const dom=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+ if(n>=3){
+  if(dom[0][1]>=2&&(dom.length==1||dom[0][1]>dom[1][1])){const s=CSU[dom[0][0]];notes.push(`Przeważają karty ${s.name}: w centrum są ${s.dom}.`)}
+  const red=ds.filter(d=>CSU[d.card.suit].red).length;
+  if(red/n>=0.66)notes.push('Przewaga kart czerwonych to znak pomyślny.');else if(red/n<=0.34)notes.push('Przewaga kart czarnych zapowiada trudności, ale i sprawy, które wymagają odwagi.');
+  const rc={};ds.forEach(d=>rc[d.card.r]=(rc[d.card.r]||0)+1);
+  Object.entries(rc).forEach(([k,v])=>{if(v>=2&&COMBO[k])notes.push(`${CLAB[k][v-2]}: tradycyjnie ${COMBO[k][4-v]}.`)});
+ }
+ const [sr,ss]=S.sig.split('-');
+ let sigHTML='';
+ if(r.sig){
+  const sc2=r.sig;const nb=[ds[0],ds[2],ds[3],ds[5]];const bv=nb.reduce((a,d)=>a+val(d),0);
+  sigHTML=`<p>Pośrodku leży twoja karta, <b>${esc(sc2.name)}</b>. Najbliższe jej karty (nad głową, po bokach, w kącie uczuć) ${bv>0?'są przychylne: otaczają cię dobre wpływy.':bv<0?'niosą napięcie: blisko ciebie jest coś, co cię niepokoi.':'równoważą się.'}</p>`;
+ }else{
+  const k=ds.findIndex(d=>d.card.r==sr&&d.card.suit==ss);
+  if(k>=0)sigHTML=`<p>W rozkładzie pojawiła się twoja karta (${esc(ds[k].card.name)}) na pozycji „${esc(pos[k].n)}”: ta sprawa dotyczy ciebie bezpośrednio.</p>`;
+ }
+ let wish='';
+ if(sp.wish){
+  const k=ds.findIndex(d=>d.card.r=='9'&&d.card.suit=='kier');
+  if(k<0){const kc=sc.kier||0;wish=`<div class="yn"><div class="ans">${kc>=3?'Jeszcze nie':'Nie tym razem'}</div></div><p>Dziewiątka kier, karta życzeń, nie pojawiła się. ${kc>=3?'Dużo kierów mówi jednak, że życzenie jest bliskie sercu i może spełnić się później.':'Tradycja mówi, że życzenie się nie spełni, przynajmniej nie w tej formie.'}</p>`}
+  else{const nb=[ds[k-1],ds[k+1],ds[k-3],ds[k+3]].filter(Boolean);const pk=nb.filter(d=>d.card.suit=='pik').length;wish=`<div class="yn"><div class="ans">${pk?'Tak, z trudem':'Tak'}</div></div><p>Pojawiła się dziewiątka kier, karta życzeń${d9rev(ds[k])}. ${pk?`Obok niej leży ${pk} ${plural(pk,'pik','piki','pików')}: życzenie się spełni, ale po drodze będą przeszkody.`:'Nie sąsiadują z nią piki, więc nic nie stoi na przeszkodzie.'}</p>`}
+ }
+ const lens=(c,rev)=>{if(tp=='milosc')return CSU[c.suit].l;if(tp=='praca')return CSU[c.suit].w;return ''};
+ let h=`<div class="synth"><h3>Odczytanie</h3>${qLine(r)}${wish}<p>${n>1?tone(avg):''}${tp!='ogolne'&&TL[tp]?` Czytam karty w kluczu ${TL[tp]}.`:''}</p>${sigHTML}${notes.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+ h+=ds.map((d,i)=>itemHTML(i+1,pos[i],d,[bridge(pos[i].r,val(d)),lens(d.card,d.rev)].filter(Boolean).join(' '))).join('');
+ return h+'<p class="disc">Wróżby mają charakter rozrywkowy i refleksyjny. Nie zastępują porady lekarza, prawnika ani doradcy finansowego.</p>';
+}
+const d9rev=d=>d.rev?' (odwrócona, więc spełnienie może się opóźnić)':'';
+function readingText(){
+ const ds=cardsOf(R),pos=posOf(R);
+ return `${R.sp.name}${R.q?' – „'+R.q+'”':''}\n`+ds.map((d,i)=>`${i+1}. ${pos[i].n}: ${d.card.name}${d.rev?' (odwrócona)':''} – ${d.rev?d.card.rv:d.card.up}`).join('\n');
+}
+
+/* ---------- ENCYCLOPEDIA ---------- */
+function renderEncy(){
+ $$('[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e==ency));
+ const tile=c=>`<button class="ec" data-card="${c.id}"><div class="fw">${face(c)}</div>${esc(c.name)}</button>`;
+ if(ency=='tarot'){
+  $('#ency').innerHTML=`<div class="esec"><h3>Wielkie Arkana</h3><div class="egrid" style="--ar:${1/AR.tarot}">${TAROT.filter(c=>c.major).map(tile).join('')}</div></div>`+SUITS.map(s=>`<div class="esec"><h3>${s.name}</h3><p class="mut small">Żywioł: ${s.el.toLowerCase()}. ${s.dom[0].toUpperCase()+s.dom.slice(1)}.</p><div class="egrid" style="--ar:${1/AR.tarot}">${TAROT.filter(c=>c.suit==s.k).map(tile).join('')}</div></div>`).join('');
+ }else{
+  $('#ency').innerHTML=`<p class="mut small" style="margin-top:14px">W polskiej talii 24 kart nie ma siódemek i ósemek.</p>`+CS.map(s=>`<div class="esec"><h3>${s.name[0].toUpperCase()+s.name.slice(1)}</h3><p class="mut small">${s.dom[0].toUpperCase()+s.dom.slice(1)}.</p><div class="egrid" style="--ar:${1/AR.classic}">${CLASSIC.filter(c=>c.suit==s.k).map(tile).join('')}</div></div>`).join('');
+ }
+}
+function openCard(id){
+ const c=TBY[id]||CBY[id];
+ $('#mdb').innerHTML=`<div class="mdc"><div class="fw" style="--ar:${1/AR[c.sys]}">${face(c)}</div><div><h3 id="mdt">${esc(c.name)}</h3>${c.kw?`<p class="kw" style="color:var(--acc)">${esc(c.kw)}</p>`:''}<p><b>Prosto:</b> ${esc(c.up)}</p><p><b>Odwrócona:</b> ${esc(c.rv)}</p>${c.major?`<p><b>Miłość:</b> ${esc(c.l)}</p><p><b>Praca:</b> ${esc(c.w)}</p><p><b>Rada:</b> ${esc(c.a)}</p>`:c.sys=='tarot'?`<p class="mut">${esc(SU[c.suit].name)}: ${esc(SU[c.suit].dom)}.</p>`:`<p class="mut">Kolor ${esc(c.suit)}: ${esc(CSU[c.suit].dom)}.</p>`}</div></div>`;
+ openOv();
+}
+function openOv(){$('#ov').classList.add('on');$('#mdx').focus()}
+function closeOv(){$('#ov').classList.remove('on')}
+
+/* ---------- JOURNAL ---------- */
+function renderJournal(){
+ if(!S.journal.length){$('#jl').innerHTML='<div class="empty">Nie masz jeszcze zapisanych wróżb. <a href="#tarot">Zacznij od trzech kart</a> albo wylosuj darmową kartę dnia.</div>';return}
+ $('#jl').innerHTML=S.journal.map((e,i)=>{const sp=SPREADS[e.sys].find(s=>s.id==e.sp);const d=new Date(e.t);const names=e.cards.map(([id,rv])=>((TBY[id]||CBY[id])||{}).name+(rv?' (odwr.)':'')).join(', ');
+  return `<button class="je" data-j="${i}"><span><span class="t">${esc(sp?sp.name:e.sp)}${e.q?' · „'+esc(e.q.slice(0,80))+'”':''}</span><br><span class="s">${d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}, ${d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})} · ${esc(names.slice(0,140))}</span>${e.note?`<span class="n">${esc(e.note.slice(0,120))}</span>`:''}</span><span class="cost">Otwórz</span></button>`}).join('')+`<div class="acts"><button class="btn ghost" id="jclear" type="button">Wyczyść dziennik</button></div>`;
+}
+function openJournal(i){
+ const e=S.journal[i];if(!e)return;
+ location.hash=e.sys=='tarot'?'#tarot':'#klasyczne';
+ setTimeout(()=>{
+  sys=e.sys;selectSpread(e.sp);
+  $('#q').value=e.q||'';
+  const deck=e.cards.map(([id,rv])=>({card:TBY[id]||CBY[id],rev:!!rv}));
+  R={sys:e.sys,sp:cur,q:e.q,topic:e.topic,deck,picks:deck.map((_,k)=>k),sig:e.sig?CBY[e.sig]:null,m0:e.m0,t:e.t};
+  if(cur.id=='rok')R.posList=rokPos(e.m0||1);
+  layBoard(true);
+ },30);
+}
+
+/* ---------- PRICING ---------- */
+const PACKS=[{n:5,p:9.99,name:'Na próbę'},{n:15,p:24.99,name:'Najczęściej wybierany',hot:1},{n:40,p:54.99,name:'Dla wtajemniczonych'}];
+const zl=x=>x.toFixed(2).replace('.',',')+' zł';
+function renderPricing(){
+ $('#plans').innerHTML=`<div class="plan"><h3>Za darmo</h3><div class="pr">0 zł</div><ul><li>Karta dnia z tarota i z kart klasycznych</li><li>„Tak czy nie” raz dziennie</li><li>3 gwiazdki na powitanie</li><li>Księga znaczeń wszystkich kart</li></ul></div>`+
+ PACKS.map((p,i)=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Najczęściej wybierany</span>':''}<h3>${p.n} gwiazdek</h3><div class="pr">${zl(p.p)}</div><p class="small mut" style="margin:0">${zl(p.p/p.n)} za gwiazdkę</p><ul><li>Trzy karty za 1 gwiazdkę</li><li>Krzyż Celtycki za 3</li><li>Nie wygasają</li></ul><button class="btn${p.hot?'':' ghost'}" data-buy="${i}">Kup pakiet</button></div>`).join('')+
+ `<div class="plan"><h3>Wtajemniczenie</h3><div class="pr">29,99 zł <small>/ miesiąc</small></div><p class="small mut" style="margin:0">albo 199 zł za rok</p><ul><li>Wszystkie rozkłady bez limitu</li><li>Dziennik na wszystkich urządzeniach (po zalogowaniu)</li><li>W przyszłości: pogłębiona, spersonalizowana interpretacja</li></ul><button class="btn ghost" data-buy="sub">${S.sub?'Wyłącz (demo)':'Wykup dostęp'}</button></div>`;
+ const all=[...SPREADS.tarot.map(s=>['Tarot',s]),...SPREADS.classic.map(s=>['Klasyczne',s])];
+ $('#costs').innerHTML=all.map(([k,s])=>`<div><span>${s.name} <span class="mut small">· ${k}</span></span>${s.daily?'<span class="cost free">codziennie za darmo</span>':`<span class="cost">${STAR}${s.cost}</span>`}</div>`).join('');
+ const mx=PACKS[0].p/PACKS[0].n;
+ $('#bars').innerHTML=PACKS.map(p=>`<div class="bar"><span>${p.n} gwiazdek</span><i style="width:${(p.p/p.n/mx*100).toFixed(0)}%"></i><span>${zl(p.p/p.n)}</span></div>`).join('');
+}
+function openPay(needN){
+ $('#mdb').innerHTML=`<h3 id="mdt">${needN?'Brakuje gwiazdek':'Doładuj gwiazdki'}</h3><p class="mut">${needN?`Ten rozkład kosztuje ${needN} ${plural(needN,'gwiazdkę','gwiazdki','gwiazdek')}, a masz ${S.credits}. `:''}Wybierz pakiet. <span class="demo">Wersja demonstracyjna: nic nie zostanie pobrane</span></p><div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${PACKS.map((p,i)=>`<div class="plan${p.hot?' hot':''}"><h3>${p.n} gwiazdek</h3><div class="pr" style="font-size:26px">${zl(p.p)}</div><button class="btn${p.hot?'':' ghost'}" data-buy="${i}">Wybierz</button></div>`).join('')}</div><p class="small mut" style="margin-top:14px">W wersji produkcyjnej: BLIK, karta, szybki przelew. Albo <a href="#cennik" id="tocen">abonament bez limitu</a>.</p>`;
+ openOv();
+}
+function buy(k){
+ if(k=='sub'){S.sub=!S.sub;toast(S.sub?'Abonament włączony (demo)':'Abonament wyłączony (demo)')}
+ else{const p=PACKS[+k];S.credits+=p.n;toast(`Dodano ${p.n} gwiazdek (płatność symulowana)`)}
+ save();updWallet();renderPricing();renderHome();if(cur)updCost();closeOv();
+ if(cur){$$('#picker .chip').forEach(b=>{const sp=SPREADS[sys].find(s=>s.id==b.dataset.sp);b.innerHTML=sp.name+' '+costLabel(sp,1)})}
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.quick){const [s,id]=t.dataset.quick.split(':');location.hash=s=='tarot'?'#tarot':'#klasyczne';setTimeout(()=>{sys=s;selectSpread(id);$('#q').focus({preventScroll:true})},20);return}
+ if(t.dataset.sp){selectSpread(t.dataset.sp);return}
+ if(t.dataset.t){topic=t.dataset.t;$$('#topics .chip').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(t.classList.contains('fc')){pick(+t.dataset.i);return}
+ if(t.id=='autop'){const free=R.deck.map((_,i)=>i).filter(i=>!R.picks.includes(i));let k=0;const go=()=>{if(R.picks.length<need()){pick(free.splice(rnd(free.length),1)[0]);setTimeout(go,180)}};go();return}
+ if(t.classList.contains('c')&&t.closest('#board')){flip(t);return}
+ if(t.id=='revall'){$$('#board .c:not(.up)').forEach((b,i)=>setTimeout(()=>flip(b),i*160));return}
+ if(t.id=='again'){resetStage();$('#reading').innerHTML='';$('#setup').scrollIntoView({block:'start'});return}
+ if(t.id=='copyr'){navigator.clipboard.writeText(readingText()).then(()=>toast('Skopiowano wróżbę'),()=>toast('Nie udało się skopiować'));return}
+ if(t.dataset.card){openCard(t.dataset.card);return}
+ if(t.dataset.e){ency=t.dataset.e;renderEncy();return}
+ if(t.dataset.j!==undefined){openJournal(+t.dataset.j);return}
+ if(t.id=='jclear'){S.journal=[];save();renderJournal();toast('Dziennik wyczyszczony');return}
+ if(t.dataset.buy!==undefined){buy(t.dataset.buy);return}
+ if(t.id=='wallet'){openPay(0);return}
+ if(t.id=='mdx'){closeOv();return}
+ if(t.id=='tocen'){closeOv();return}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id=='ov')closeOv()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeOv()});
+$('#setup').addEventListener('submit',e=>{e.preventDefault();startReading()});
+document.addEventListener('input',e=>{if(e.target.id=='jnote'&&R){let je=S.journal.find(x=>x.t==R.t);if(je){je.note=e.target.value;save()}}});
+$('#rev').addEventListener('change',e=>{if(sys=='tarot')S.rev=e.target.checked;else S.crev=e.target.checked;save()});
+$('#deck').addEventListener('change',e=>{S.deck=e.target.value;save()});
+$('#sig').addEventListener('change',e=>{S.sig=e.target.value;save()});
+addEventListener('hashchange',route);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R&&$('#board')){const up=$$('#board .c.up:not(.sig)').length==R.sp.xy.length;if(up)layBoard(true)}},250)});
+
+sigOpts();renderHome();renderPricing();updWallet();route();
+}
+</script>
+</body>
+</html>
